@@ -1,0 +1,898 @@
+{
+  "info": {
+    "name": "TalentCore Backend API",
+    "_postman_id": "f7a8c4de-31a5-49fd-a920-6f1a9266f2dd",
+    "description": "Complete Postman collection for TalentCore Backend (Auth, Public, CMS).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "gameId", "value": "" },
+    { "key": "gameRoleId", "value": "" },
+    { "key": "teamId", "value": "" },
+    { "key": "talentId", "value": "" },
+    { "key": "teamMemberId", "value": "" },
+    { "key": "matchId", "value": "" },
+    { "key": "newsId", "value": "" },
+    { "key": "newsSlug", "value": "" },
+    { "key": "mediaId", "value": "" },
+    { "key": "jobPostId", "value": "" },
+    { "key": "applicationId", "value": "" },
+    { "key": "inquiryId", "value": "" },
+    { "key": "programId", "value": "" },
+    { "key": "achievementId", "value": "" },
+    { "key": "sponsorId", "value": "" },
+    { "key": "faqId", "value": "" },
+    { "key": "officeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "auth": { "type": "noauth" },
+      "item": [
+        {
+          "name": "POST /auth/login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json = {};",
+                  "try { json = pm.response.json(); } catch (e) {}",
+                  "if (json?.data?.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "}",
+                  "if (json?.data?.user?.id) {",
+                  "  pm.collectionVariables.set('userId', json.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@talentcore.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "auth": { "type": "noauth" },
+      "item": [
+        { "name": "GET /games", "request": { "method": "GET", "url": "{{baseUrl}}/games" } },
+        {
+          "name": "GET /games/:id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/games/{{gameId}}" }
+        },
+        {
+          "name": "GET /teams",
+          "request": { "method": "GET", "url": "{{baseUrl}}/teams?game_id={{gameId}}" }
+        },
+        {
+          "name": "GET /teams/:id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/teams/{{teamId}}" }
+        },
+        {
+          "name": "GET /talents",
+          "request": { "method": "GET", "url": "{{baseUrl}}/talents?is_active=true" }
+        },
+        {
+          "name": "GET /talents/:id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/talents/{{talentId}}" }
+        },
+        {
+          "name": "GET /matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/matches?status=upcoming&team_id={{teamId}}"
+          }
+        },
+        {
+          "name": "GET /news",
+          "request": { "method": "GET", "url": "{{baseUrl}}/news?page=1&limit=10" }
+        },
+        {
+          "name": "GET /news/:slug",
+          "request": { "method": "GET", "url": "{{baseUrl}}/news/{{newsSlug}}" }
+        },
+        { "name": "GET /programs", "request": { "method": "GET", "url": "{{baseUrl}}/programs" } },
+        {
+          "name": "GET /achievements",
+          "request": { "method": "GET", "url": "{{baseUrl}}/achievements" }
+        },
+        { "name": "GET /sponsors", "request": { "method": "GET", "url": "{{baseUrl}}/sponsors" } },
+        { "name": "GET /faqs", "request": { "method": "GET", "url": "{{baseUrl}}/faqs" } },
+        { "name": "GET /offices", "request": { "method": "GET", "url": "{{baseUrl}}/offices" } },
+        {
+          "name": "GET /site-settings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/site-settings" }
+        },
+        {
+          "name": "POST /applications",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"talent\",\n  \"job_post_id\": null,\n  \"name\": \"Applicant Name\",\n  \"email\": \"applicant@mail.com\",\n  \"ign\": \"ProPlayer\",\n  \"rank\": \"Mythic\"\n}"
+            },
+            "url": "{{baseUrl}}/applications"
+          }
+        },
+        {
+          "name": "POST /inquiries",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Visitor\",\n  \"email\": \"visitor@mail.com\",\n  \"message\": \"Halo TalentCore\"\n}"
+            },
+            "url": "{{baseUrl}}/inquiries"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CMS",
+      "item": [
+        {
+          "name": "Users",
+          "item": [
+            {
+              "name": "GET /cms/users",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/users?page=1&limit=10&search=" }
+            },
+            {
+              "name": "GET /cms/users/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/users/{{userId}}" }
+            },
+            {
+              "name": "POST /cms/users",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"newadmin\",\n  \"email\": \"newadmin@mail.com\",\n  \"password\": \"password123\",\n  \"role\": \"admin\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/users"
+              }
+            },
+            {
+              "name": "PATCH /cms/users/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"username\": \"updated-name\"\n}" },
+                "url": "{{baseUrl}}/cms/users/{{userId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/users/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/users/{{userId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Games",
+          "item": [
+            {
+              "name": "GET /cms/games",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/games?page=1&limit=10&search=" }
+            },
+            {
+              "name": "GET /cms/games/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/games/{{gameId}}" }
+            },
+            {
+              "name": "POST /cms/games",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Mobile Legends\",\n  \"description\": \"MOBA Game\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/games"
+              }
+            },
+            {
+              "name": "PATCH /cms/games/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Updated description\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/games/{{gameId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/games/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/games/{{gameId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Game Roles",
+          "item": [
+            {
+              "name": "GET /cms/game-roles",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/game-roles?page=1&limit=10&game_id={{gameId}}"
+              }
+            },
+            {
+              "name": "GET /cms/game-roles/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/game-roles/{{gameRoleId}}" }
+            },
+            {
+              "name": "POST /cms/game-roles",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"game_id\": \"{{gameId}}\",\n  \"name\": \"Jungler\",\n  \"description\": \"Role Jungler\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/game-roles"
+              }
+            },
+            {
+              "name": "PATCH /cms/game-roles/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated role\"\n}" },
+                "url": "{{baseUrl}}/cms/game-roles/{{gameRoleId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/game-roles/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/game-roles/{{gameRoleId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Teams",
+          "item": [
+            {
+              "name": "GET /cms/teams",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/teams?page=1&limit=10&search=&game_id={{gameId}}"
+              }
+            },
+            {
+              "name": "GET /cms/teams/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/teams/{{teamId}}" }
+            },
+            {
+              "name": "POST /cms/teams",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"TalentCore Alpha\",\n  \"game_id\": \"{{gameId}}\",\n  \"description\": \"Main roster\",\n  \"logo_url\": \"https://example.com/logo.png\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/teams"
+              }
+            },
+            {
+              "name": "PATCH /cms/teams/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Updated team description\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/teams/{{teamId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/teams/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/teams/{{teamId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Talents",
+          "item": [
+            {
+              "name": "GET /cms/talents",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/talents?page=1&limit=10&search=&is_active=true"
+              }
+            },
+            {
+              "name": "GET /cms/talents/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/talents/{{talentId}}" }
+            },
+            {
+              "name": "POST /cms/talents",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ign\": \"ProPlayer01\",\n  \"rank\": \"Mythic\",\n  \"kda\": 4.1,\n  \"winrate\": 68.5,\n  \"bio\": \"TalentCore player\",\n  \"is_active\": true\n}"
+                },
+                "url": "{{baseUrl}}/cms/talents"
+              }
+            },
+            {
+              "name": "PATCH /cms/talents/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"rank\": \"Mythical Glory\"\n}" },
+                "url": "{{baseUrl}}/cms/talents/{{talentId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/talents/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/talents/{{talentId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Team Members",
+          "item": [
+            {
+              "name": "GET /cms/team-members",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/team-members?page=1&limit=10&team_id={{teamId}}"
+              }
+            },
+            {
+              "name": "GET /cms/team-members/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/team-members/{{teamMemberId}}" }
+            },
+            {
+              "name": "POST /cms/team-members",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"team_id\": \"{{teamId}}\",\n  \"talent_id\": \"{{talentId}}\",\n  \"game_role_id\": \"{{gameRoleId}}\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/team-members"
+              }
+            },
+            {
+              "name": "DELETE /cms/team-members/:id",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/cms/team-members/{{teamMemberId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Matches",
+          "item": [
+            {
+              "name": "GET /cms/matches",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/matches?page=1&limit=10&team_id={{teamId}}&status=upcoming"
+              }
+            },
+            {
+              "name": "GET /cms/matches/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/matches/{{matchId}}" }
+            },
+            {
+              "name": "POST /cms/matches",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"team_id\": \"{{teamId}}\",\n  \"title\": \"Scrim Week 1\",\n  \"match_date\": \"2026-04-01T19:00:00.000Z\",\n  \"opponent\": \"Team Rival\",\n  \"result\": null,\n  \"score\": null\n}"
+                },
+                "url": "{{baseUrl}}/cms/matches"
+              }
+            },
+            {
+              "name": "PATCH /cms/matches/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"result\": \"win\",\n  \"score\": \"2-1\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/matches/{{matchId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/matches/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/matches/{{matchId}}" }
+            }
+          ]
+        },
+        {
+          "name": "News",
+          "item": [
+            {
+              "name": "GET /cms/news",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/news?page=1&limit=10&search=&status=draft"
+              }
+            },
+            {
+              "name": "GET /cms/news/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/news/{{newsId}}" }
+            },
+            {
+              "name": "POST /cms/news",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"TalentCore Update\",\n  \"slug\": \"talentcore-update\",\n  \"content\": \"News content\",\n  \"thumbnail_url\": \"https://example.com/news.jpg\",\n  \"status\": \"draft\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/news"
+              }
+            },
+            {
+              "name": "PATCH /cms/news/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"status\": \"published\"\n}" },
+                "url": "{{baseUrl}}/cms/news/{{newsId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/news/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/news/{{newsId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Media",
+          "item": [
+            {
+              "name": "GET /cms/media",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/media?page=1&limit=10&type=image"
+              }
+            },
+            {
+              "name": "GET /cms/media/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/media/{{mediaId}}" }
+            },
+            {
+              "name": "POST /cms/media",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"image\",\n  \"url\": \"https://example.com/media.jpg\",\n  \"thumbnail_url\": \"https://example.com/thumb.jpg\",\n  \"title\": \"Media title\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/media"
+              }
+            },
+            {
+              "name": "DELETE /cms/media/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/media/{{mediaId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Job Posts",
+          "item": [
+            {
+              "name": "GET /cms/job-posts",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/job-posts?page=1&limit=10&search=&is_open=true"
+              }
+            },
+            {
+              "name": "GET /cms/job-posts/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/job-posts/{{jobPostId}}" }
+            },
+            {
+              "name": "POST /cms/job-posts",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Coach Analyst\",\n  \"description\": \"Need analyst for team\",\n  \"is_open\": true\n}"
+                },
+                "url": "{{baseUrl}}/cms/job-posts"
+              }
+            },
+            {
+              "name": "PATCH /cms/job-posts/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"is_open\": false\n}" },
+                "url": "{{baseUrl}}/cms/job-posts/{{jobPostId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/job-posts/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/job-posts/{{jobPostId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Applications",
+          "item": [
+            {
+              "name": "GET /cms/applications",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/applications?page=1&limit=10&type=talent&status=pending&job_post_id={{jobPostId}}"
+              }
+            },
+            {
+              "name": "GET /cms/applications/:id",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/applications/{{applicationId}}"
+              }
+            },
+            {
+              "name": "PATCH /cms/applications/:id/status",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"reviewed\",\n  \"notes\": \"Good profile\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/applications/{{applicationId}}/status"
+              }
+            },
+            {
+              "name": "DELETE /cms/applications/:id",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/cms/applications/{{applicationId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inquiries",
+          "item": [
+            {
+              "name": "GET /cms/inquiries",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/inquiries?page=1&limit=10&is_read=false"
+              }
+            },
+            {
+              "name": "GET /cms/inquiries/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/inquiries/{{inquiryId}}" }
+            },
+            {
+              "name": "PATCH /cms/inquiries/:id/read",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"is_read\": true\n}" },
+                "url": "{{baseUrl}}/cms/inquiries/{{inquiryId}}/read"
+              }
+            },
+            {
+              "name": "DELETE /cms/inquiries/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/inquiries/{{inquiryId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Programs",
+          "item": [
+            {
+              "name": "GET /cms/programs",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/programs?page=1&limit=10&search=&level=2"
+              }
+            },
+            {
+              "name": "GET /cms/programs/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/programs/{{programId}}" }
+            },
+            {
+              "name": "POST /cms/programs",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Pro Track\",\n  \"description\": \"Advanced training\",\n  \"benefits\": [\"Private coaching\", \"Tournament prep\"],\n  \"level\": 3\n}"
+                },
+                "url": "{{baseUrl}}/cms/programs"
+              }
+            },
+            {
+              "name": "PATCH /cms/programs/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"level\": 2\n}" },
+                "url": "{{baseUrl}}/cms/programs/{{programId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/programs/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/programs/{{programId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Achievements",
+          "item": [
+            {
+              "name": "GET /cms/achievements",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/achievements?page=1&limit=10&search="
+              }
+            },
+            {
+              "name": "GET /cms/achievements/:id",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/achievements/{{achievementId}}"
+              }
+            },
+            {
+              "name": "POST /cms/achievements",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Champion\",\n  \"description\": \"Won regional event\",\n  \"date\": \"2026-02-10T00:00:00.000Z\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/achievements"
+              }
+            },
+            {
+              "name": "PATCH /cms/achievements/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Updated achievement\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/achievements/{{achievementId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/achievements/:id",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/cms/achievements/{{achievementId}}"
+              }
+            },
+            {
+              "name": "POST /cms/achievements/:id/talents",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"talent_id\": \"{{talentId}}\"\n}" },
+                "url": "{{baseUrl}}/cms/achievements/{{achievementId}}/talents"
+              }
+            },
+            {
+              "name": "DELETE /cms/achievements/:id/talents/:talentId",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/cms/achievements/{{achievementId}}/talents/{{talentId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sponsors",
+          "item": [
+            {
+              "name": "GET /cms/sponsors",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/sponsors?page=1&limit=10&search=&type=sponsor&is_active=true"
+              }
+            },
+            {
+              "name": "GET /cms/sponsors/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/sponsors/{{sponsorId}}" }
+            },
+            {
+              "name": "POST /cms/sponsors",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Brand X\",\n  \"logo_url\": \"https://example.com/logo.png\",\n  \"website_url\": \"https://brandx.com\",\n  \"type\": \"sponsor\",\n  \"order\": 1,\n  \"is_active\": true\n}"
+                },
+                "url": "{{baseUrl}}/cms/sponsors"
+              }
+            },
+            {
+              "name": "PATCH /cms/sponsors/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"order\": 2\n}" },
+                "url": "{{baseUrl}}/cms/sponsors/{{sponsorId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/sponsors/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/sponsors/{{sponsorId}}" }
+            }
+          ]
+        },
+        {
+          "name": "FAQs",
+          "item": [
+            {
+              "name": "GET /cms/faqs",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/faqs?page=1&limit=10&search=&is_active=true"
+              }
+            },
+            {
+              "name": "GET /cms/faqs/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/faqs/{{faqId}}" }
+            },
+            {
+              "name": "POST /cms/faqs",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"question\": \"How to join?\",\n  \"answer\": \"Apply via form\",\n  \"order\": 1,\n  \"is_active\": true\n}"
+                },
+                "url": "{{baseUrl}}/cms/faqs"
+              }
+            },
+            {
+              "name": "PATCH /cms/faqs/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"order\": 2\n}" },
+                "url": "{{baseUrl}}/cms/faqs/{{faqId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/faqs/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/faqs/{{faqId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Offices",
+          "item": [
+            {
+              "name": "GET /cms/offices",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/cms/offices?page=1&limit=10&search=&city=jakarta&is_active=true"
+              }
+            },
+            {
+              "name": "GET /cms/offices/:id",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/offices/{{officeId}}" }
+            },
+            {
+              "name": "POST /cms/offices",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"TalentCore HQ\",\n  \"address\": \"Jl. Contoh No. 1\",\n  \"city\": \"Jakarta\",\n  \"lat\": -6.2,\n  \"lng\": 106.8,\n  \"is_head_office\": true,\n  \"is_future_plan\": false,\n  \"is_active\": true\n}"
+                },
+                "url": "{{baseUrl}}/cms/offices"
+              }
+            },
+            {
+              "name": "PATCH /cms/offices/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"is_active\": false\n}" },
+                "url": "{{baseUrl}}/cms/offices/{{officeId}}"
+              }
+            },
+            {
+              "name": "DELETE /cms/offices/:id",
+              "request": { "method": "DELETE", "url": "{{baseUrl}}/cms/offices/{{officeId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Site Settings",
+          "item": [
+            {
+              "name": "GET /cms/site-settings",
+              "request": { "method": "GET", "url": "{{baseUrl}}/cms/site-settings" }
+            },
+            {
+              "name": "PATCH /cms/site-settings",
+              "request": {
+                "method": "PATCH",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"site_name\": \"TalentCore\",\n  \"logo_url\": \"https://example.com/logo.png\",\n  \"address\": \"Jakarta\",\n  \"contact_email\": \"hello@talentcore.com\",\n  \"phone\": \"+628123456789\",\n  \"instagram_url\": \"https://instagram.com/talentcore\",\n  \"youtube_url\": \"https://youtube.com/@talentcore\",\n  \"tiktok_url\": \"https://tiktok.com/@talentcore\"\n}"
+                },
+                "url": "{{baseUrl}}/cms/site-settings"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
