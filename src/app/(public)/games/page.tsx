@@ -1,10 +1,5 @@
-import { Typography, Box } from '@mui/material';
+import GamesClient from './components/GamesClient';
+
 export default function GamesPage() {
-  return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Games
-      </Typography>
-    </Box>
-  );
+  return <GamesClient />;
 }

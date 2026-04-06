@@ -1,10 +1,5 @@
-import { Typography, Box } from '@mui/material';
+import MatchesClient from './components/MatchesClient';
+
 export default function MatchesPage() {
-  return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Matches
-      </Typography>
-    </Box>
-  );
+  return <MatchesClient />;
 }

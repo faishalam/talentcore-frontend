@@ -1,10 +1,10 @@
-import { Typography, Box } from '@mui/material';
+import { TalentApplicationProvider } from './hooks';
+import TalentForm from './components/TalentForm';
+
 export default function TalentApplicationPage() {
   return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Apply as Talent
-      </Typography>
-    </Box>
+    <TalentApplicationProvider>
+      <TalentForm />
+    </TalentApplicationProvider>
   );
 }

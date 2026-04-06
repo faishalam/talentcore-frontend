@@ -1,10 +1,10 @@
-import { Typography, Box } from '@mui/material';
+import { StaffApplicationProvider } from './hooks';
+import StaffForm from './components/StaffForm';
+
 export default function StaffApplicationPage() {
   return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Apply as Staff
-      </Typography>
-    </Box>
+    <StaffApplicationProvider>
+      <StaffForm />
+    </StaffApplicationProvider>
   );
 }

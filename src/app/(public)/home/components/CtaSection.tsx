@@ -1,0 +1,41 @@
+'use client';
+import NextLink from 'next/link';
+import { useReveal } from '@/utils/useReveal';
+
+export default function CtaSection() {
+  const containerRef = useReveal();
+  return (
+    <>
+      <section ref={containerRef} className="relative py-28 overflow-hidden w-screen -mx-[calc(50vw-50%)]">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B00] via-[#FF9900] to-[#F5E600]"></div>
+        <div className="absolute inset-0 bg-grid opacity-10"></div>
+        <div className="absolute top-8 left-8 w-24 h-24 border border-[#0A0A0A]/20 clip-corner-lg"></div>
+        <div className="absolute bottom-8 right-8 w-24 h-24 border border-[#0A0A0A]/20 clip-corner-lg"></div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.95] mb-8 reveal-scale">
+            READY TO START
+            <br />
+            YOUR LEGACY?
+          </h2>
+          <p className="text-[#0A0A0A]/70 text-base md:text-lg font-medium mb-10 max-w-xl mx-auto reveal delay-100">
+            Join the elite. Begin your professional esports journey with TalentCore Foundation.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4 reveal delay-200">
+            <NextLink
+              href="/career"
+              className="px-8 py-4 md:px-10 md:py-5 bg-[#0A0A0A] text-[#F5E600] clip-corner-lg font-black uppercase text-sm tracking-widest hover:bg-[#1C1C1C] transition-all shadow-2xl"
+            >
+              Apply Now
+            </NextLink>
+            <NextLink
+              href="/foundation"
+              className="px-8 py-4 md:px-10 md:py-5 bg-transparent border-2 border-[#0A0A0A]/30 text-[#0A0A0A] clip-corner-lg font-black uppercase text-sm tracking-widest hover:bg-[#0A0A0A]/10 transition-all"
+            >
+              Learn More
+            </NextLink>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,14 +1,15 @@
-'use client';
-import { Suspense } from 'react';
 import { PublicProvider } from './hooks';
-import { Box } from '@mui/material';
+import Navbar from '@/components/molecules/navbar';
+import Footer from '@/components/molecules/footer';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense>
-      <PublicProvider>
-        <Box sx={{ minHeight: '100vh' }}>{children}</Box>
-      </PublicProvider>
-    </Suspense>
+    <PublicProvider>
+      <Navbar />
+      <main className="mt-[68px]">
+        <div className="max-w-7xl w-full px-4 sm:px-6 lg:px-8 mx-auto">{children}</div>
+      </main>
+      <Footer />
+    </PublicProvider>
   );
 }

@@ -1,0 +1,52 @@
+'use client';
+import { Heart, Shield, Target } from 'lucide-react';
+import ValueCard from './CoreValue/ValueCard';
+import { useReveal } from '@/utils/useReveal';
+
+export default function CoreValuesSection() {
+  const containerRef = useReveal();
+  return (
+    <>
+      <section ref={containerRef} className="relative py-24 bg-[#0A0A0A] overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-20"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 reveal">
+            <div className="flex items-center justify-center space-x-3 mb-4">
+              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
+              <span className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em]">
+                Our DNA
+              </span>
+              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-black text-white uppercase mb-4 tracking-tight">
+              CORE <span className="text-[#FF6B00]">VALUES</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="reveal delay-100">
+              <ValueCard
+                icon={<Heart size={24} />}
+                title="Joyful Learning"
+                desc="We believe education is most effective when fueled by passion and enjoyment of the craft."
+              />
+            </div>
+            <div className="reveal delay-200">
+              <ValueCard
+                icon={<Shield size={24} />}
+                title="Community Spirit"
+                desc="Fostering a sense of belonging and mutual support within our diverse talent network."
+              />
+            </div>
+            <div className="reveal delay-300">
+              <ValueCard
+                icon={<Target size={24} />}
+                title="Excellence First"
+                desc="Upholding the highest standards of professional conduct and competitive performance."
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

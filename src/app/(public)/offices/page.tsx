@@ -1,10 +1,5 @@
-import { Typography, Box } from '@mui/material';
+import OfficesClient from './components/OfficesClient';
+
 export default function OfficesPage() {
-  return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Our Offices
-      </Typography>
-    </Box>
-  );
+  return <OfficesClient />;
 }

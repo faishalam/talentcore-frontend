@@ -1,10 +1,5 @@
-import { Typography, Box } from '@mui/material';
+import NewsClient from './components/NewsClient';
+
 export default function NewsPage() {
-  return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        News
-      </Typography>
-    </Box>
-  );
+  return <NewsClient />;
 }
