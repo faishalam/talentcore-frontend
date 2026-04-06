@@ -25,7 +25,7 @@ export default function FeaturesSection() {
               </h2>
             </div>
             <p className="text-[#666] max-w-md text-sm leading-relaxed reveal delay-100">
-              We don't just find players — we build professionals. Our ecosystem is designed to
+              We don&apos;t just find players — we build professionals. Our ecosystem is designed to
               nurture talent from the ground up.
             </p>
           </div>

@@ -84,15 +84,6 @@ const FUTURE_OFFICES: TOffice[] = [
   },
 ];
 
-const EXPANSION_TIMELINE = [
-  { year: '2023', label: 'Founded', city: 'Jakarta' },
-  { year: '2024', label: 'Regional Unit', city: 'Surabaya' },
-  { year: 'Q2 2026', label: 'Coming Soon', city: 'Bandung' },
-  { year: 'Q3 2026', label: 'Coming Soon', city: 'Bali' },
-  { year: '2027', label: 'Planned', city: 'Medan' },
-  { year: '2027', label: 'Planned', city: 'Makassar' },
-];
-
 export default function OfficesClient() {
   const containerRef = useReveal();
   return (

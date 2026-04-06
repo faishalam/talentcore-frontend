@@ -1,6 +1,3 @@
-import { Award, Heart, Rocket, Shield, Target } from 'lucide-react';
-import ProgramLevel from './components/ProgramLevel';
-import ValueCard from './components/CoreValue/ValueCard';
 import HeroSection from './components/HeroSection';
 import CoreValuesSection from './components/CoreValuesSection';
 import TrainingStructureSection from './components/TrainingStructure/TrainingStructureSection';

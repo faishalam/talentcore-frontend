@@ -1,2 +1,1 @@
-#!/usr/bin/env sh
-npm run precommit
+npx lint-staged

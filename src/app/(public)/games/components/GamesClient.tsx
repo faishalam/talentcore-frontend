@@ -74,6 +74,7 @@ export default function GamesClient() {
               {/* Image */}
               <div className={`w-full lg:w-1/2 ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'}`}>
                 <div className="relative group overflow-hidden border border-[#2A2A2A] hover:border-[#FF6B00]/30 transition-all h-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={game.image}
                     alt={game.title}

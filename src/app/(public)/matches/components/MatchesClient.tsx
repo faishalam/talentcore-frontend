@@ -1,6 +1,6 @@
 'use client';
 
-import { Activity, ArrowRight, Calendar, ChevronRight, Clock, Swords, Trophy } from 'lucide-react';
+import { Calendar, ChevronRight, Clock, Swords, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
 
@@ -151,6 +151,7 @@ function MatchCard({ match }: { match: TMatch }) {
         {/* Opponent */}
         <div className="flex flex-col items-center space-y-3 flex-1">
           <div className="w-14 h-14 md:w-16 md:h-16 bg-[#2A2A2A] clip-corner p-2 flex items-center justify-center overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={match.opponentLogo}
               alt={match.opponent}

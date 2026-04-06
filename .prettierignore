@@ -1,8 +1,28 @@
-node_modules
-.next
-out
-build
-coverage
-public
+# Build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Dependencies
+node_modules/
+
+# Auto-generated
+next-env.d.ts
+*.min.js
+*.min.css
 *.log
+
+# Public assets (binary / third-party)
+public/
+
+# Lock files
 package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Environment files — never format, may contain secrets
+.env
+.env.*
+!.env.example

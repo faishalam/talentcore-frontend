@@ -151,6 +151,7 @@ function NewsCard({ article }: { article: TNewsList }) {
       <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#FF6B00]/10 group-hover:border-[#F5E600]/30 transition-colors z-10"></div>
       {/* Thumbnail */}
       <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0A] flex-shrink-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={article.thumbnail_url}
           alt={article.title}
@@ -162,7 +163,9 @@ function NewsCard({ article }: { article: TNewsList }) {
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center gap-2 mb-3">
           <Calendar size={11} className="text-[#FF6B00]" />
-          <span className="text-[10px] text-[#666] font-medium">{formatDate(article.created_at)}</span>
+          <span className="text-[10px] text-[#666] font-medium">
+            {formatDate(article.created_at)}
+          </span>
         </div>
         <h3 className="text-white font-black text-sm leading-snug mb-3 line-clamp-2 group-hover:text-[#F5E600] transition-colors flex-1">
           {article.title}
@@ -201,6 +204,7 @@ function GalleryGrid() {
           key={idx}
           className="break-inside-avoid group relative overflow-hidden bg-[#1C1C1C] border border-[#2A2A2A] hover:border-[#FF6B00]/30 transition-all"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={img.url}
             alt={img.caption}
@@ -226,6 +230,7 @@ function VideoCard({ video }: { video: (typeof VIDEOS)[0] }) {
       className="group relative block bg-[#1C1C1C] border border-[#2A2A2A] hover:border-[#FF6B00]/30 hover-lift transition-all overflow-hidden"
     >
       <div className="relative aspect-video overflow-hidden bg-[#0A0A0A]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={thumbUrl}
           alt={video.title}

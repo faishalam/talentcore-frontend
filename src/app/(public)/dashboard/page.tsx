@@ -141,12 +141,12 @@ function FeatureCard({
    PublicHome
    ══════════════════════════════════════════════= */
 export default function PublicHome() {
-  const stats = useInView(0.3);
-  const features = useInView(0.1);
-  const featureTitle = useInView(0.2);
-  const quote = useInView(0.15);
-  const partners = useInView(0.2);
-  const cta = useInView(0.15);
+  const { ref: statsRef, visible: statsVisible } = useInView(0.3);
+  const { ref: featuresRef, visible: featuresVisible } = useInView(0.1);
+  const { ref: featureTitleRef, visible: featureTitleVisible } = useInView(0.2);
+  const { ref: quoteRef, visible: quoteVisible } = useInView(0.15);
+  const { ref: partnersRef, visible: partnersVisible } = useInView(0.2);
+  const { ref: ctaRef, visible: ctaVisible } = useInView(0.15);
 
   return (
     <div className="space-y-20 pb-20">
@@ -203,12 +203,12 @@ export default function PublicHome() {
 
             {/* Stat numbers with count-up */}
             <div
-              ref={stats.ref}
+              ref={statsRef}
               className="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/50"
             >
-              <StatCard value="250+" label="Talents Binaan" active={stats.visible} delay={0} />
-              <StatCard value="15+" label="Active Pro" active={stats.visible} delay={120} />
-              <StatCard value="5" label="Game Divisions" active={stats.visible} delay={240} />
+              <StatCard value="250+" label="Talents Binaan" active={statsVisible} delay={0} />
+              <StatCard value="15+" label="Active Pro" active={statsVisible} delay={120} />
+              <StatCard value="5" label="Game Divisions" active={statsVisible} delay={240} />
             </div>
           </div>
 
@@ -220,6 +220,7 @@ export default function PublicHome() {
             }}
           >
             <div className="relative z-10 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl hover:shadow-cyan-500/20 hover:shadow-2xl transition-all duration-700 group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://picsum.photos/seed/esport/800/600"
                 alt="Talent Training"
@@ -264,36 +265,36 @@ export default function PublicHome() {
 
       {/* ── WHY TALENTCORE — Feature Cards ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={featureTitle.ref} className="text-center max-w-3xl mx-auto mb-16">
+        <div ref={featureTitleRef} className="text-center max-w-3xl mx-auto mb-16">
           <h2
             className="text-3xl md:text-5xl font-black text-white mb-6 tracking-tight"
-            style={fadeUp(featureTitle.visible, 0)}
+            style={fadeUp(featureTitleVisible, 0)}
           >
             WHY TALENTCORE?
           </h2>
-          <p className="text-slate-400 leading-relaxed" style={fadeUp(featureTitle.visible, 120)}>
-            We don't just find players; we build professionals. Our ecosystem is designed to nurture
-            talent from the ground up.
+          <p className="text-slate-400 leading-relaxed" style={fadeUp(featureTitleVisible, 120)}>
+            We don&apos;t just find players; we build professionals. Our ecosystem is designed to
+            nurture talent from the ground up.
           </p>
         </div>
 
-        <div ref={features.ref} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div ref={featuresRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <FeatureCard
-            visible={features.visible}
+            visible={featuresVisible}
             delay={0}
             icon={<Target size={24} />}
             title="Professional Curriculum"
             desc="Structured training programs from Basic to Pro levels, led by industry veterans and ex-professionals."
           />
           <FeatureCard
-            visible={features.visible}
+            visible={featuresVisible}
             delay={150}
             icon={<ShieldCheck size={24} />}
             title="Talent Welfare"
             desc="Priority on physical health, mental wellbeing, and sustainable career development for all our athletes."
           />
           <FeatureCard
-            visible={features.visible}
+            visible={featuresVisible}
             delay={300}
             icon={<Globe size={24} />}
             title="Global Pipeline"
@@ -308,11 +309,12 @@ export default function PublicHome() {
           <Quote size={200} className="text-cyan-400" />
         </div>
 
-        <div ref={quote.ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+        <div ref={quoteRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-12">
             {/* Photo — slides in from left */}
-            <div style={fadeLeft(quote.visible, 0)} className="flex-shrink-0">
+            <div style={fadeLeft(quoteVisible, 0)} className="flex-shrink-0">
               <div className="w-48 h-48 rounded-full border-4 border-cyan-500/20 p-2 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://picsum.photos/seed/founder/200/200"
                   alt="Founder"
@@ -322,15 +324,15 @@ export default function PublicHome() {
             </div>
 
             {/* Text — slides in from right */}
-            <div className="flex-grow" style={fadeRight(quote.visible, 120)}>
+            <div className="flex-grow" style={fadeRight(quoteVisible, 120)}>
               <Quote size={48} className="text-cyan-400 mb-6 opacity-40" />
               <p className="text-2xl md:text-3xl font-medium text-slate-200 leading-relaxed mb-8 italic">
-                "Esports is no longer just a hobby; it's a future. Our mission is to ensure that
-                every passionate gamer has the foundation they need to turn that dream into a
-                reality."
+                &quot;Esports is no longer just a hobby; it&apos;s a future. Our mission is to
+                ensure that every passionate gamer has the foundation they need to turn that dream
+                into a reality.&quot;
               </p>
               <div>
-                <h4 className="text-white font-bold text-lg">Alex 'Core' Pratama</h4>
+                <h4 className="text-white font-bold text-lg">Alex &apos;Core&apos; Pratama</h4>
                 <p className="text-cyan-400 text-sm font-bold uppercase tracking-widest">
                   Founder &amp; Chairman, TalentCore Foundation
                 </p>
@@ -342,10 +344,10 @@ export default function PublicHome() {
 
       {/* ── PARTNERS ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={partners.ref} className="text-center mb-12">
+        <div ref={partnersRef} className="text-center mb-12">
           <p
             className="text-slate-500 text-xs font-bold uppercase tracking-[0.3em] mb-8"
-            style={fadeUp(partners.visible, 0)}
+            style={fadeUp(partnersVisible, 0)}
           >
             Trusted by Global Leaders
           </p>
@@ -355,9 +357,9 @@ export default function PublicHome() {
                 key={brand}
                 className="text-2xl font-black text-white italic tracking-tighter"
                 style={{
-                  ...scaleIn(partners.visible, i * 80),
-                  opacity: partners.visible ? 0.4 : 0,
-                  filter: partners.visible ? 'grayscale(1)' : 'grayscale(1)',
+                  ...scaleIn(partnersVisible, i * 80),
+                  opacity: partnersVisible ? 0.4 : 0,
+                  filter: partnersVisible ? 'grayscale(1)' : 'grayscale(1)',
                 }}
               >
                 {brand}
@@ -369,7 +371,7 @@ export default function PublicHome() {
 
       {/* ── CTA ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={cta.ref} style={scaleIn(cta.visible, 0)}>
+        <div ref={ctaRef} style={scaleIn(ctaVisible, 0)}>
           <div className="bg-gradient-to-r from-cyan-600 to-purple-600 rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
             {/* Background detail lines */}
             <div className="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
@@ -382,14 +384,14 @@ export default function PublicHome() {
 
             <h2
               className="text-4xl md:text-6xl font-black text-white mb-8 relative z-10 leading-tight"
-              style={fadeUp(cta.visible, 100)}
+              style={fadeUp(ctaVisible, 100)}
             >
               READY TO START YOUR <br /> PROFESSIONAL JOURNEY?
             </h2>
 
             <div
               className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 relative z-10"
-              style={fadeUp(cta.visible, 240)}
+              style={fadeUp(ctaVisible, 240)}
             >
               <Link
                 href="/career/talent"

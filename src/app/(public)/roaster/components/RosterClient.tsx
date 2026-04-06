@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronRight, Crosshair, Eye, Shield, Star, Trophy, X } from 'lucide-react';
+import { Crosshair, Eye, Shield, Star, Trophy, X } from 'lucide-react';
 import { useReveal } from '@/utils/useReveal';
 
 type TPlayer = {
@@ -71,6 +71,7 @@ function PlayerCard({ player, onClick }: { player: TPlayer; onClick: () => void 
       <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-[#FF6B00]/20 z-10 group-hover:border-[#F5E600]/40 transition-colors"></div>
 
       <div className="aspect-[4/5] overflow-hidden relative">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={player.image}
           alt={player.ign}
@@ -131,10 +132,7 @@ function PlayerCard({ player, onClick }: { player: TPlayer; onClick: () => void 
 function PlayerModal({ player, onClose }: { player: TPlayer; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-[#0A0A0A]/90 backdrop-blur-sm"
-        onClick={onClose}
-      ></div>
+      <div className="absolute inset-0 bg-[#0A0A0A]/90 backdrop-blur-sm" onClick={onClose}></div>
       <div className="relative bg-[#1C1C1C] border border-[#2A2A2A] w-full max-w-4xl overflow-hidden flex flex-col md:flex-row">
         {/* Corner accents */}
         <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-[#F5E600]/30 z-20"></div>
@@ -149,6 +147,7 @@ function PlayerModal({ player, onClose }: { player: TPlayer; onClose: () => void
 
         {/* Image */}
         <div className="w-full md:w-2/5 h-[300px] md:h-auto relative flex-shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={player.image} alt={player.ign} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#1C1C1C]/50 hidden md:block"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C] to-transparent md:hidden"></div>
@@ -219,9 +218,7 @@ export default function RosterClient() {
   const [selectedPlayer, setSelectedPlayer] = useState<TPlayer | null>(null);
 
   const filteredPlayers =
-    activeFilter === 'All'
-      ? MOCK_PLAYERS
-      : MOCK_PLAYERS.filter((p) => p.division === activeFilter);
+    activeFilter === 'All' ? MOCK_PLAYERS : MOCK_PLAYERS.filter((p) => p.division === activeFilter);
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-[#0A0A0A]">
@@ -269,7 +266,10 @@ export default function RosterClient() {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredPlayers.map((player, idx) => (
-            <div key={player.id} className={`reveal ${['delay-100', 'delay-200', 'delay-300', 'delay-400'][idx % 4]}`}>
+            <div
+              key={player.id}
+              className={`reveal ${['delay-100', 'delay-200', 'delay-300', 'delay-400'][idx % 4]}`}
+            >
               <PlayerCard player={player} onClick={() => setSelectedPlayer(player)} />
             </div>
           ))}

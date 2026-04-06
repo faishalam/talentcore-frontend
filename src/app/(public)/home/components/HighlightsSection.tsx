@@ -102,6 +102,7 @@ export default function HighlightsSection() {
           {/* Featured card */}
           <div className="group relative overflow-hidden bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#F5E600]/30 transition-all hover-lift flex flex-col reveal-left">
             <div className="h-64 overflow-hidden relative flex-shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={featured.img}
                 alt={featured.title}
@@ -144,6 +145,7 @@ export default function HighlightsSection() {
               >
                 {/* Thumbnail */}
                 <div className="flex-shrink-0 w-20 h-20 overflow-hidden relative clip-corner">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.img}
                     alt={item.title}

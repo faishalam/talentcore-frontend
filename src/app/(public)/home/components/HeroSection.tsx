@@ -8,7 +8,10 @@ export default function HeroSection() {
   const containerRef = useReveal();
   return (
     <>
-      <section ref={containerRef} className="relative min-h-svh flex items-start lg:items-center overflow-hidden bg-[#0A0A0A] w-screen -mx-[calc(50vw-50%)]">
+      <section
+        ref={containerRef}
+        className="relative min-h-svh flex items-start lg:items-center overflow-hidden bg-[#0A0A0A] w-screen -mx-[calc(50vw-50%)]"
+      >
         <div className="absolute inset-0 bg-grid"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#FF6B00]/5 via-transparent to-[#0A0A0A]"></div>
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF6B00]/5 blur-[150px] rounded-full"></div>
@@ -73,6 +76,7 @@ export default function HeroSection() {
 
             <div className="relative hidden lg:block reveal-right delay-200">
               <div className="relative clip-corner-lg overflow-hidden border border-[#2A2A2A]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://picsum.photos/seed/esport/800/600"
                   alt="Talent Training"
@@ -120,9 +124,15 @@ export default function HeroSection() {
           </div>
 
           <div className="grid lg:grid-cols-3 grid-cols-1 gap-4 lg:gap-8 w-full">
-            <div className="reveal delay-100"><StatCard value="250+" label="Talents Binaan" /></div>
-            <div className="reveal delay-200"><StatCard value="15+" label="Active Pro" /></div>
-            <div className="reveal delay-300"><StatCard value="5" label="Game Divisions" /></div>
+            <div className="reveal delay-100">
+              <StatCard value="250+" label="Talents Binaan" />
+            </div>
+            <div className="reveal delay-200">
+              <StatCard value="15+" label="Active Pro" />
+            </div>
+            <div className="reveal delay-300">
+              <StatCard value="5" label="Game Divisions" />
+            </div>
           </div>
         </div>
       </section>
