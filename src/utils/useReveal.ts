@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 
 const REVEAL_SELECTOR = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-fade';
 
-export function useReveal() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function useReveal(deps: any[] = []) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -29,10 +30,14 @@ export function useReveal() {
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
     );
 
-    targets.forEach((target) => observer.observe(target));
+    targets.forEach((target) => {
+      target.classList.remove('visible');
+      observer.observe(target);
+    });
 
     return () => observer.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
 
   return containerRef;
 }

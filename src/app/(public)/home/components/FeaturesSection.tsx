@@ -2,9 +2,11 @@
 import { Globe, ShieldCheck, Target } from 'lucide-react';
 import FeatureCard from './featuresSection/FeatureCard';
 import { useReveal } from '@/utils/useReveal';
+import { useHomePublicContext } from '../hooks';
 
 export default function FeaturesSection() {
-  const containerRef = useReveal();
+  const { landingHomeData } = useHomePublicContext();
+  const containerRef = useReveal([landingHomeData?.advantage]);
   return (
     <>
       <section ref={containerRef} className="relative bg-[#0A0A0A] py-24 overflow-hidden">
@@ -15,18 +17,19 @@ export default function FeaturesSection() {
               <div className="flex items-center space-x-3 mb-4 reveal-scale">
                 <div className="w-8 h-[2px] bg-[#FF6B00]"></div>
                 <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.3em]">
-                  Why Choose Us
+                  {landingHomeData?.advantage?.label}
                 </span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight reveal">
-                THE TALENTCORE
+                {landingHomeData?.advantage?.title?.split(' ').slice(0, -1).join(' ')}
                 <br />
-                <span className="text-[#F5E600]">ADVANTAGE</span>
+                <span className="text-[#F5E600]">
+                  {landingHomeData?.advantage?.title?.split(' ').at(-1)}
+                </span>
               </h2>
             </div>
             <p className="text-[#666] max-w-md text-sm leading-relaxed reveal delay-100">
-              We don&apos;t just find players — we build professionals. Our ecosystem is designed to
-              nurture talent from the ground up.
+              {landingHomeData?.advantage?.description}
             </p>
           </div>
 
@@ -34,24 +37,24 @@ export default function FeaturesSection() {
             <div className="reveal delay-100">
               <FeatureCard
                 icon={<Target size={24} />}
-                title="Professional Curriculum"
-                desc="Structured training programs from Basic to Pro levels, led by industry veterans and ex-professionals."
+                title={`${landingHomeData?.advantage?.items?.[0]?.title}`}
+                desc={`${landingHomeData?.advantage?.items?.[0]?.description}`}
                 index={1}
               />
             </div>
             <div className="reveal delay-200">
               <FeatureCard
                 icon={<ShieldCheck size={24} />}
-                title="Talent Welfare"
-                desc="Priority on physical health, mental wellbeing, and sustainable career development for all our athletes."
+                title={`${landingHomeData?.advantage?.items?.[1]?.title}`}
+                desc={`${landingHomeData?.advantage?.items?.[1]?.description}`}
                 index={2}
               />
             </div>
             <div className="reveal delay-300">
               <FeatureCard
                 icon={<Globe size={24} />}
-                title="Global Pipeline"
-                desc="Direct pathways to top-tier organizations and professional leagues across Asia and beyond."
+                title={`${landingHomeData?.advantage?.items?.[2]?.title}`}
+                desc={`${landingHomeData?.advantage?.items?.[2]?.description}`}
                 index={3}
               />
             </div>

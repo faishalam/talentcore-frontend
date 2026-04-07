@@ -1,11 +1,14 @@
 'use client';
-import { ChevronRight, Crosshair, Flame, Trophy, Users } from 'lucide-react';
+import { ChevronRight, Crosshair, Flame, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import StatCard from './heroSection/StatCard';
 import { useReveal } from '@/utils/useReveal';
+import { useHomePublicContext } from '../hooks';
 
 export default function HeroSection() {
   const containerRef = useReveal();
+
+  const { landingHomeData } = useHomePublicContext();
   return (
     <>
       <section
@@ -35,21 +38,12 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[0.95] tracking-tighter uppercase reveal">
-                IGNITE
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5E600] via-[#FF6B00] to-[#FF9900] text-glow">
-                  YOUR
-                </span>
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9900] to-[#FF6B00]">
-                  LEGACY
-                </span>
+              <h1 className="text-3xl md:text-5xl lg:text-7xl font-black text-white leading-[0.95] tracking-tighter uppercase reveal">
+                {landingHomeData?.headlines?.[0]?.title}
               </h1>
 
               <p className="text-[#888] max-w-lg md:max-w-none lg:max-w-lg leading-relaxed text-lg reveal delay-100">
-                Professional-grade training, structured coaching, and sustainable career paths for
-                the next generation of competitive gaming champions.
+                {landingHomeData?.headlines?.[0]?.description}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 reveal delay-200">
@@ -78,7 +72,7 @@ export default function HeroSection() {
               <div className="relative clip-corner-lg overflow-hidden border border-[#2A2A2A]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://picsum.photos/seed/esport/800/600"
+                  src={landingHomeData?.headlines?.[0]?.photo_url}
                   alt="Talent Training"
                   className="w-full h-[500px] object-cover opacity-60 hover:opacity-80 transition-all duration-700"
                 />
@@ -94,29 +88,31 @@ export default function HeroSection() {
                   SYS://TALENTCORE_v3.2
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-6">
+                <div className="absolute bottom-8 left-0 right-0 p-6">
                   <div className="flex items-center space-x-2 mb-3">
                     <Trophy className="text-[#F5E600]" size={18} />
                     <span className="text-[#F5E600] font-black uppercase tracking-widest text-[10px]">
-                      Featured Moment
+                      TalentCore
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-white uppercase tracking-tight">
-                    Delta Force: National Invitational Winner 2024
+                  <h3 className="text-xl font-black uppercase text-white tracking-tight">
+                    {landingHomeData?.headlines?.[0]?.photo_description}
                   </h3>
                 </div>
               </div>
 
-              <div className="absolute -bottom-8 -left-8 bg-[#1C1C1C] border border-[#F5E600]/20 p-5 clip-corner z-20 glow-pulse">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#FF6B00] to-[#F5E600] clip-corner flex items-center justify-center">
-                    <Users className="text-[#0A0A0A]" size={20} />
+              <div className="absolute -bottom-10 -left-8 bg-[#1C1C1C] border border-[#F5E600]/20 p-5 clip-corner z-20 glow-pulse max-w-[260px]">
+                <div className="flex items-start space-x-4">
+                  <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-[#FF6B00] to-[#F5E600] clip-corner flex items-center justify-center">
+                    <Trophy className="text-[#0A0A0A]" size={16} />
                   </div>
                   <div>
-                    <p className="text-[9px] text-[#888] uppercase font-black tracking-[0.2em]">
-                      Active Members
+                    <p className="text-[9px] text-[#FF9900] uppercase font-black tracking-[0.2em]">
+                      Esports
                     </p>
-                    <p className="text-2xl font-black text-white tracking-tight">1,200+</p>
+                    <p className="text-sm font-black text-white tracking-tight leading-tight line-clamp-2">
+                      Foundation
+                    </p>
                   </div>
                 </div>
               </div>
@@ -125,13 +121,16 @@ export default function HeroSection() {
 
           <div className="grid lg:grid-cols-3 grid-cols-1 gap-4 lg:gap-8 w-full">
             <div className="reveal delay-100">
-              <StatCard value="250+" label="Talents Binaan" />
+              <StatCard
+                value={`${landingHomeData?.stats?.total_talents}+`}
+                label="Talents Binaan"
+              />
             </div>
             <div className="reveal delay-200">
-              <StatCard value="15+" label="Active Pro" />
+              <StatCard value={`${landingHomeData?.stats?.total_games}+`} label="Total Games" />
             </div>
             <div className="reveal delay-300">
-              <StatCard value="5" label="Game Divisions" />
+              <StatCard value={`${landingHomeData?.stats?.total_teams}+`} label="Total Teams" />
             </div>
           </div>
         </div>

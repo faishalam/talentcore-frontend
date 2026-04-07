@@ -2,43 +2,12 @@
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { useState } from 'react';
 import { useReveal } from '@/utils/useReveal';
-
-const FAQ_ITEMS = [
-  {
-    question: 'Siapa saja yang bisa mendaftar sebagai talent TalentCore?',
-    answer:
-      'Semua gamer berusia minimal 15 tahun yang memiliki passion dan dedikasi di dunia esports kompetitif. Tidak diperlukan pengalaman profesional sebelumnya — kami menerima pemain dari semua level, dari pemula hingga semi-pro.',
-  },
-  {
-    question: 'Game apa saja yang tersedia di TalentCore?',
-    answer:
-      'Saat ini kami memiliki divisi aktif untuk Mobile Legends, Valorant, PUBG Mobile, Free Fire, dan Honor of Kings. Divisi baru akan dibuka sesuai perkembangan ekosistem esports nasional.',
-  },
-  {
-    question: 'Apakah ada biaya untuk mengikuti program training?',
-    answer:
-      'Program dasar kami sepenuhnya gratis. Talent yang berhasil masuk ke program lanjutan (Pro Pipeline) akan mendapatkan fasilitas penuh termasuk perangkat, koneksi, dan coaching profesional tanpa biaya.',
-  },
-  {
-    question: 'Bagaimana proses seleksi talent berlangsung?',
-    answer:
-      'Proses seleksi terdiri dari 3 tahap: (1) Pendaftaran online dan review profil, (2) Tryout gameplay selama 2 minggu, (3) Wawancara dengan tim coaching. Keputusan final akan dikirim via email dalam 7 hari kerja setelah tahap akhir.',
-  },
-  {
-    question: 'Apakah ada jaminan karir profesional setelah program?',
-    answer:
-      'Kami memiliki jaringan langsung dengan organisasi esports tier-1 di Asia Tenggara. Talent terbaik kami aktif dijembatani untuk trial dan kontrak profesional. Namun hasil akhir bergantung pada performa dan komitmen masing-masing talent.',
-  },
-  {
-    question: 'Berapa lama durasi program training berlangsung?',
-    answer:
-      'Program Basic berlangsung selama 3 bulan. Talent yang lolos evaluasi akan dilanjutkan ke program Advanced selama 6 bulan. Total pipeline dari pemula hingga siap profesional dirancang dalam 12 bulan.',
-  },
-];
+import { useHomePublicContext } from '../hooks';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const containerRef = useReveal();
+  const { landingHomeData } = useHomePublicContext();
   return (
     <section ref={containerRef} className="relative bg-[#0A0A0A] py-24 overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-20"></div>
@@ -89,7 +58,7 @@ export default function FaqSection() {
           {/* Right — accordion */}
           <div className="reveal-right delay-100">
             <div className="space-y-3">
-              {FAQ_ITEMS.map((item, i) => {
+              {landingHomeData?.faqs.map((item, i) => {
                 const isOpen = openIndex === i;
                 return (
                   <div

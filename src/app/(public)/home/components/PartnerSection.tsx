@@ -1,24 +1,12 @@
 'use client';
 import { useReveal } from '@/utils/useReveal';
-
-const brands = [
-  'RAZER',
-  'LOGITECH',
-  'NVIDIA',
-  'INTEL',
-  'ASUS',
-  'MICROSOFT',
-  'SONY',
-  'APPLE',
-  'SAMSUNG',
-  'DELL',
-  'HP',
-];
+import { useHomePublicContext } from '../hooks';
 
 export default function PartnerSection() {
   const containerRef = useReveal();
+  const { landingHomeData } = useHomePublicContext();
   return (
-    <section ref={containerRef} className="py-24 w-screen -mx-[calc(50vw-50%)] overflow-hidden">
+    <section ref={containerRef} className="pt-24 w-screen -mx-[calc(50vw-50%)] overflow-hidden">
       <p className="text-slate-500 text-xs font-bold uppercase tracking-[0.3em] mb-8 text-center reveal-fade">
         Trusted by Global Leaders
       </p>
@@ -28,14 +16,16 @@ export default function PartnerSection() {
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0A0A0A] to-transparent z-10" />
 
         <div className="flex animate-marquee whitespace-nowrap opacity-40 grayscale hover:opacity-60 transition-opacity duration-500">
-          {[...brands, ...brands, ...brands, ...brands].map((brand, i) => (
-            <span
-              key={`${brand}-${i}`}
-              className="mx-8 md:mx-12 text-2xl font-black text-white italic tracking-tighter inline-block"
-            >
-              {brand}
-            </span>
-          ))}
+          {[...(landingHomeData?.sponsors ?? []), ...(landingHomeData?.sponsors ?? [])].map(
+            (brand, i) => (
+              <span
+                key={`${brand.id}-${i}`}
+                className="mx-8 md:mx-12 text-2xl font-black text-white italic tracking-tighter inline-block"
+              >
+                {brand?.name}
+              </span>
+            ),
+          )}
         </div>
       </div>
     </section>

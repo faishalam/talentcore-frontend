@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+'use client';
 
 export default function FeatureCard({
   icon,
@@ -27,10 +27,10 @@ export default function FeatureCard({
         </div>
         <h3 className="text-lg font-black text-white mb-3 uppercase tracking-wide">{title}</h3>
         <p className="text-[#666] text-sm leading-relaxed">{desc}</p>
-        <div className="mt-6 flex items-center text-[#FF6B00] text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+        {/* <div className="mt-6 flex items-center text-[#FF6B00] text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
           <span>Learn More</span>
           <ArrowRight size={12} className="ml-2" />
-        </div>
+        </div> */}
       </div>
     </div>
   );
