@@ -1,8 +1,32 @@
 'use client';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
+import { useDebounce } from '@/utils/useDebounce';
+import useLandingGame from '@/services/landing/useLandingGames';
+
+const LIMIT = 2;
 
 const useGamesPublic = () => {
-  return {};
+  const [page, setPage] = useState<number>(1);
+  const [search, setSearch] = useState<string>('');
+  const debouncedSearch = useDebounce(search, 500);
+
+  const { data: gamesDataList, isPending: isLoadingGamesDataList } = useLandingGame({
+    params: { page, limit: LIMIT, search: debouncedSearch },
+  });
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1);
+  };
+
+  return {
+    isLoadingGamesDataList,
+    gamesDataList,
+    page,
+    setPage,
+    search,
+    handleSearchChange,
+  };
 };
 
 const GamesPublicContext = createContext<ReturnType<typeof useGamesPublic> | undefined>(undefined);

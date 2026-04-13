@@ -2,18 +2,16 @@ export type TResponseType<T> = {
   success: boolean;
   data: T;
   message?: string;
+  meta: TMeta;
 };
 
-export type TResponsePaginated<T> = {
-  success: boolean;
-  data: {
-    items: T[];
-    total: number;
-    page: number;
-    limit: number;
-    total_pages: number;
-  };
-  message?: string;
+export type TMeta = {
+  has_next: boolean;
+  has_previous: boolean;
+  limit: number;
+  page: number;
+  total: number;
+  total_pages: number;
 };
 
 export type NetworkAPIError = {

@@ -10,14 +10,14 @@ export default function FoundationPage() {
       {/* Hero */}
       <HeroSection />
 
+      {/* Mission & Vision */}
+      <VisiMissionSection />
+
       {/* Core Values */}
       <CoreValuesSection />
 
       {/* Training Structure */}
       <TrainingStructureSection />
-
-      {/* Mission & Vision */}
-      <VisiMissionSection />
 
       {/* Founder Quote */}
       <FounderQuoteSection />

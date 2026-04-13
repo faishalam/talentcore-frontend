@@ -1,15 +1,28 @@
+'use client';
+
 import React, { useId } from 'react';
-import { TextFieldProps, TextField, InputAdornment, MenuItem } from '@mui/material';
+import { X } from 'lucide-react';
 
 type CInputProps = {
   icon?: React.ReactNode;
+  label?: string | React.ReactNode;
   unit?: string;
   unitOptions?: string[];
   onUnitChange?: (unit: string) => void;
-  inputClassName?: string;
   required?: boolean;
-  inputFontSize?: string | number; // ✅ added
-} & TextFieldProps;
+  className?: string;
+  inputClassName?: string;
+  placeholder?: string;
+  value?: string | number;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
+  type?: string;
+  error?: boolean;
+  helperText?: string;
+  maxLength?: number;
+  onClear?: () => void;
+  showClearButton?: boolean;
+};
 
 const CInput: React.FC<CInputProps> = ({
   icon,
@@ -17,92 +30,132 @@ const CInput: React.FC<CInputProps> = ({
   unit,
   unitOptions,
   onUnitChange,
-  inputClassName,
   required,
-  inputFontSize, // ✅ only used if provided
+  className = '',
+  inputClassName = '',
+  placeholder = '',
+  value = '',
+  onChange,
+  disabled = false,
+  type = 'text',
+  error = false,
+  helperText,
+  maxLength = 257,
+  onClear,
+  showClearButton = false,
   ...props
 }) => {
-  const reactId = useId();
-  const id = reactId;
+  const id = useId();
+
+  const handleClear = () => {
+    if (onClear) {
+      onClear();
+    } else if (onChange) {
+      onChange({ target: { value: '' } } as React.ChangeEvent<HTMLInputElement>);
+    }
+  };
 
   return (
-    <div className={props.className}>
-      {typeof label === 'string' ? (
-        <small>
-          <label htmlFor={id} className="font-medium">
-            {label.replace(/\*$/, '')}
-            {(required || label.endsWith('*')) && <span style={{ color: 'red' }}>*</span>}
-          </label>
-        </small>
-      ) : (
-        <small>
-          <label htmlFor={id} className="font-medium">
-            {label}
-          </label>
-        </small>
+    <div className={`w-full ${className}`}>
+      {/* Label */}
+      {label && (
+        <div className="mb-2">
+          {typeof label === 'string' ? (
+            <label htmlFor={id} className="text-xs font-medium text-white uppercase tracking-wide">
+              {label.replace(/\*$/, '')}
+              {(required || label.endsWith('*')) && <span className="text-[#FF6B00] ml-1">*</span>}
+            </label>
+          ) : (
+            <label htmlFor={id} className="text-xs font-medium text-white">
+              {label}
+            </label>
+          )}
+        </div>
       )}
 
-      <TextField
-        id={id}
-        className={inputClassName}
-        variant="outlined"
-        inputProps={{ maxLength: 257 }}
-        slotProps={{
-          input: {
-            startAdornment: icon && <InputAdornment position="start">{icon}</InputAdornment>,
-            endAdornment: unit && (
-              <InputAdornment position="end">
-                {unitOptions ? (
-                  <TextField
-                    select
-                    value={unit}
-                    onChange={(e) => onUnitChange && onUnitChange(e.target.value)}
-                    variant="standard"
-                    sx={{
-                      minWidth: 90,
-                      '& .MuiInputBase-root': {
-                        height: '36px',
-                      },
-                      '& fieldset': { border: 'none' },
-                    }}
-                  >
-                    {unitOptions.map((option) => (
-                      <MenuItem key={option} value={option}>
-                        {option}
-                      </MenuItem>
-                    ))}
-                  </TextField>
-                ) : (
-                  <span style={{ fontSize: '0.75em' }}>{unit}</span>
-                )}
-              </InputAdornment>
-            ),
-          },
-        }}
-        sx={{
-          backgroundColor: props?.disabled ? '#F3F4F6' : 'white',
-          width: '100%',
-          '& .MuiInputBase-root': { height: '36px' },
-          '& input': { height: '36px', padding: '0 14px' },
+      {/* Input Container */}
+      <div className="relative group">
+        {/* Icon Left */}
+        {icon && (
+          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-[#444] group-focus-within:text-[#FF6B00] transition-colors">
+            {icon}
+          </div>
+        )}
 
-          '& .MuiInputBase-input': {
-            fontSize: inputFontSize ?? '12px',
-            height: '36px',
-          },
+        {/* Input Field */}
+        <input
+          id={id}
+          type={type}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          disabled={disabled}
+          maxLength={maxLength}
+          className={`
+    w-full 
+    bg-[#1C1C1C] 
+    border 
+    ${error ? 'border-red-500' : 'border-[#2A2A2A]'}
+    text-white 
+    text-xs 
+    font-bold 
+    tracking-widest 
+    ${icon ? 'pl-10' : 'pl-10'}
+    ${showClearButton || unit ? 'pr-10' : 'pr-4'}
+    py-3 
+    outline-none 
+    ${error ? 'focus:border-red-500/50' : 'focus:border-[#FF6B00]/50'}
+    transition-colors 
+    clip-corner
+    disabled:opacity-50 
+    disabled:cursor-not-allowed
+    ${inputClassName}
+  `}
+          style={{
+            textTransform: '',
+            letterSpacing: '0.1em',
+          }}
+          {...props}
+        />
 
-          '& .MuiOutlinedInput-root': {
-            borderRadius: '6px',
-          },
-          '& input:-webkit-autofill': {
-            WebkitBoxShadow: '0 0 0 1000px white inset',
-            WebkitTextFillColor: 'black',
-            transition: '5000s ease-in-out 0s',
-          },
-          ...props.sx,
-        }}
-        {...props}
-        value={props.value || ''}
-      />
+        {/* Clear Button */}
+        {showClearButton && value && !disabled && (
+          <button
+            type="button"
+            onClick={handleClear}
+            className="absolute inset-y-0 right-4 flex items-center text-[#444] hover:text-[#FF6B00] transition-colors"
+          >
+            <X size={14} />
+          </button>
+        )}
+
+        {/* Unit Display */}
+        {unit && !showClearButton && (
+          <div className="absolute inset-y-0 right-4 flex items-center">
+            {unitOptions ? (
+              <select
+                value={unit}
+                onChange={(e) => onUnitChange && onUnitChange(e.target.value)}
+                className="bg-transparent text-[#444] text-xs font-normal uppercase tracking-wide outline-none border-none cursor-pointer hover:text-[#FF6B00] transition-colors"
+                disabled={disabled}
+              >
+                {unitOptions.map((option) => (
+                  <option key={option} value={option} className="bg-[#1C1C1C] text-white">
+                    {option}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <span className="text-[#444] text-xs font-normal uppercase">{unit}</span>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Helper Text / Error Message */}
+      {helperText && (
+        <p className={`mt-1 text-xs ${error ? 'text-red-500' : 'text-[#444]'}`}>{helperText}</p>
+      )}
     </div>
   );
 };

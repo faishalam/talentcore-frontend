@@ -2,9 +2,11 @@
 import { Heart, Shield, Target } from 'lucide-react';
 import ValueCard from './CoreValue/ValueCard';
 import { useReveal } from '@/utils/useReveal';
+import { useFoundationPublicContext } from '../hooks';
 
 export default function CoreValuesSection() {
   const containerRef = useReveal();
+  const { landingFoundationData } = useFoundationPublicContext();
   return (
     <>
       <section ref={containerRef} className="relative py-24 bg-[#0A0A0A] overflow-hidden">
@@ -26,22 +28,22 @@ export default function CoreValuesSection() {
             <div className="reveal delay-100">
               <ValueCard
                 icon={<Heart size={24} />}
-                title="Joyful Learning"
-                desc="We believe education is most effective when fueled by passion and enjoyment of the craft."
+                title={`${landingFoundationData?.headline?.core_values?.[0]?.title}`}
+                desc={`${landingFoundationData?.headline?.core_values?.[0]?.description}`}
               />
             </div>
             <div className="reveal delay-200">
               <ValueCard
                 icon={<Shield size={24} />}
-                title="Community Spirit"
-                desc="Fostering a sense of belonging and mutual support within our diverse talent network."
+                title={`${landingFoundationData?.headline?.core_values?.[1]?.title}`}
+                desc={`${landingFoundationData?.headline?.core_values?.[1]?.description}`}
               />
             </div>
             <div className="reveal delay-300">
               <ValueCard
                 icon={<Target size={24} />}
-                title="Excellence First"
-                desc="Upholding the highest standards of professional conduct and competitive performance."
+                title={`${landingFoundationData?.headline?.core_values?.[2]?.title}`}
+                desc={`${landingFoundationData?.headline?.core_values?.[2]?.description}`}
               />
             </div>
           </div>

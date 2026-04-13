@@ -1,16 +1,20 @@
+export type TGameRole = {
+  id: string;
+  game_id: string;
+  name: string;
+  description: string;
+  created_by: string;
+};
+
 export type TGameList = {
   id: string;
   name: string;
   description: string;
-  logo_url: string;
+  photo_url: string;
+  relevance_curriculum: string;
+  created_by: string;
   created_at: string;
-  updated_at: string;
+  game_roles: TGameRole[];
 };
 
-export type TGameDetail = TGameList & {
-  game_roles: {
-    id: string;
-    name: string;
-    description: string;
-  }[];
-};
+export type TGameDetail = TGameList;

@@ -1,25 +1,24 @@
 import { useQuery } from '@tanstack/react-query';
-import { NetworkAPIError, TResponseType } from '@/utils/response-type';
+import { NetworkAPIError, TResponseWithMeta } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TGameList } from './types';
 
 type TUseGameList = {
-  onSuccess?: (data: TGameList[]) => void;
+  onSuccess?: (data: TResponseWithMeta<TGameList>) => void;
   onError?: (error: unknown) => void;
   params: {
     page: number;
     limit: number;
     search?: string;
   };
-  enabled?: boolean;
 };
 
 const useGameList = (props?: TUseGameList) => {
   const useGameListFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseType<TGameList[]>>(`/cms/games`, {
+      const response = await HeroServices.get<TResponseWithMeta<TGameList>>(`/games`, {
         params: {
           page: props?.params?.page,
           limit: props?.params?.limit,
@@ -40,7 +39,7 @@ const useGameList = (props?: TUseGameList) => {
   const query = useQuery({
     queryKey: ['useGameList', props?.params],
     queryFn: useGameListFn,
-    enabled: props?.enabled ?? !!props?.params,
+    enabled: !!props?.params,
   });
 
   return { ...query };

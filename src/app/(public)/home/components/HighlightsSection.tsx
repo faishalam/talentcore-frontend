@@ -3,7 +3,7 @@ import { ArrowRight, Flame, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
 import useHomePublicContext from '../hooks';
-import { TLandingHighlight } from '@/services/landing/types';
+import { TLandingHighlight, TLandingProgram } from '@/services/landing/types';
 
 const categoryColor: Record<string, string> = {
   program: 'text-[#FF6B00] border-[#FF6B00]/30 bg-[#FF6B00]/10',
@@ -34,9 +34,15 @@ function formatDate(dateStr: string | null) {
 
 export default function HighlightsSection() {
   const { landingHomeData } = useHomePublicContext();
-  const containerRef = useReveal([landingHomeData?.posts]);
+  const containerRef = useReveal([landingHomeData?.posts, landingHomeData?.programs]);
 
-  const highlights = landingHomeData?.posts ?? [];
+  const programHighlights: TLandingHighlight[] = (landingHomeData?.programs ?? []).map(
+    (p: TLandingProgram) => ({
+      ...p,
+      slug: null,
+    }),
+  );
+  const highlights = [...programHighlights, ...(landingHomeData?.posts ?? [])];
   const featured = highlights[0];
   const rest = highlights.slice(1);
 
@@ -147,6 +153,9 @@ export default function HighlightsSection() {
                       <h3 className="text-sm font-black text-white uppercase tracking-tight leading-snug line-clamp-2">
                         {item.title}
                       </h3>
+                      <p className="text-[#666] text-[10px] leading-relaxed mt-1 line-clamp-2">
+                        {item.description}
+                      </p>
                     </div>
                     <Link
                       href={getHref(item)}

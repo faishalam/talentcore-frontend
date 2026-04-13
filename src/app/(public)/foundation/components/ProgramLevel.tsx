@@ -24,9 +24,11 @@ export default function ProgramLevel({
       <div className="relative z-10">
         <div className="flex items-center gap-3 mb-6">
           <span className="px-2 py-1 bg-[#FF6B00]/10 border border-[#FF6B00]/20 text-[#FF6B00] text-[8px] font-black uppercase tracking-widest">
-            Level {index}
+            {index}
           </span>
-          <span className="text-[#666] text-[10px] font-bold uppercase tracking-widest">{duration}</span>
+          <span className="text-[#666] text-[10px] font-bold uppercase tracking-widest">
+            {duration}
+          </span>
         </div>
         <h3 className="text-2xl font-black text-white uppercase mb-3 tracking-tight">{level}</h3>
         <p className="text-[#666] text-sm mb-8 leading-relaxed">{desc}</p>

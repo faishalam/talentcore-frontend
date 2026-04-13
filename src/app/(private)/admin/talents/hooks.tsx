@@ -20,7 +20,6 @@ const useTalentManagement = () => {
 
   const { data: dataTalentList, isPending: isLoadingTalentList } = useTalentList({
     params: { page, limit, search: debouncedSearch },
-    enabled: true,
   });
 
   const { mutate: mutateDeleteTalent, isPending: isLoadingDeleteTalent } = useDeleteTalent({

@@ -1,8 +1,17 @@
 'use client';
+import useLandingMatches from '@/services/landing/useLandingMatches';
 import { createContext, useContext } from 'react';
 
 const useMatchesPublic = () => {
-  return {};
+  const { data: matchesData, isPending: isLoadingMatches } = useLandingMatches();
+
+  return {
+    matchesData,
+    isLoadingMatches,
+    liveMatches: matchesData?.live ?? [],
+    upcomingMatches: matchesData?.upcoming ?? [],
+    pastMatches: matchesData?.past ?? [],
+  };
 };
 
 const MatchesPublicContext = createContext<ReturnType<typeof useMatchesPublic> | undefined>(

@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { NetworkAPIError, TResponseType } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
-import { TApplicationForm } from '@/app/(public)/career/talent/validator';
+import { TApplicationForm } from '@/app/(public)/career/validator';
 
 type TUseCreateApplication = {
   onSuccess?: (data: TApplicationForm) => void;
@@ -22,7 +22,7 @@ const useCreateApplication = (props?: TUseCreateApplication) => {
       return response?.data?.data;
     } catch (error) {
       const err = error as AxiosError<NetworkAPIError>;
-      throw err?.response?.data;
+      throw err?.response?.data?.message;
     }
   };
 

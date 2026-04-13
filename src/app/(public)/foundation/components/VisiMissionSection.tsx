@@ -1,16 +1,31 @@
 'use client';
 import { Award, Rocket } from 'lucide-react';
 import { useReveal } from '@/utils/useReveal';
+import useFoundationPublicContext from '../hooks';
 
 export default function VisiMissionSection() {
   const containerRef = useReveal();
+  const { landingFoundationData } = useFoundationPublicContext();
   return (
     <>
-      <section ref={containerRef} className="relative py-24 bg-[#0A0A0A] overflow-hidden">
+      <section ref={containerRef} className="relative pt-24 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-20"></div>
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#F5E600]/5 blur-[120px] rounded-full"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 reveal">
+            <div className="flex items-center justify-center space-x-3 mb-4">
+              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
+              <span className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em]">
+                Our
+              </span>
+              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-black text-white uppercase mb-4 tracking-tight">
+              Vission <span className="text-[#FF6B00]">Mission</span>
+            </h2>
+          </div>
+          {/* border pembatas */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Mission */}
             <div className="bg-[#1C1C1C] border border-[#2A2A2A] p-8 md:p-10 relative overflow-hidden group hover:border-[#FF6B00]/30 transition-all reveal-left">
@@ -24,9 +39,7 @@ export default function VisiMissionSection() {
                 </h3>
               </div>
               <p className="text-[#ccc] text-lg leading-relaxed">
-                To democratize access to professional esports infrastructure, ensuring every
-                talented individual has the resources and mentorship needed to compete at the
-                highest level.
+                {landingFoundationData?.headline?.mission}
               </p>
             </div>
 
@@ -42,12 +55,14 @@ export default function VisiMissionSection() {
                 </h3>
               </div>
               <p className="text-[#ccc] text-lg leading-relaxed">
-                To become Southeast Asia&apos;s leading esports talent development foundation,
-                recognized globally for producing champions who are both skilled athletes and
-                responsible professionals.
+                {landingFoundationData?.headline?.vision}
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="relative z-10 mt-16 w-screen -mx-[calc(50vw-50%)]">
+          <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#F5E600]/40 to-transparent" />
         </div>
       </section>
     </>

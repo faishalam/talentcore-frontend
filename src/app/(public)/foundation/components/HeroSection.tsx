@@ -1,11 +1,16 @@
 'use client';
 import { useReveal } from '@/utils/useReveal';
+import { useFoundationPublicContext } from '../hooks';
 
 export default function HeroSection() {
   const containerRef = useReveal();
+  const { landingFoundationData } = useFoundationPublicContext();
   return (
     <>
-      <section ref={containerRef} className="relative py-24 bg-[#1C1C1C] border-b border-[#2A2A2A] overflow-hidden w-screen -mx-[calc(50vw-50%)]">
+      <section
+        ref={containerRef}
+        className="relative py-24 bg-[#1C1C1C] border-b border-[#2A2A2A] overflow-hidden w-screen -mx-[calc(50vw-50%)]"
+      >
         <div className="absolute inset-0 bg-grid opacity-10"></div>
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#FF6B00]/5 blur-[120px] rounded-full"></div>
 
@@ -18,14 +23,14 @@ export default function HeroSection() {
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] tracking-tighter mb-8 reveal">
-              BUILDING THE
+              {landingFoundationData?.headline?.title}
               <br />
-              <span className="text-[#F5E600]">FUTURE</span>
+              <span className="text-[#F5E600]">
+                {landingFoundationData?.headline?.title_highlight}
+              </span>
             </h1>
             <p className="text-lg text-[#888] leading-relaxed mb-12 max-w-2xl reveal delay-100">
-              TalentCore Foundation is a philanthropic initiative dedicated to professionalizing the
-              esport ecosystem by providing structured education, financial aid, and career
-              mentorship to deserving talents.
+              {landingFoundationData?.headline?.description}
             </p>
 
             {/* Stats row */}

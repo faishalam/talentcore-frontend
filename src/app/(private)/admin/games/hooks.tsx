@@ -19,7 +19,6 @@ const useGameManagement = () => {
 
   const { data: dataGameList, isPending: isLoadingGameList } = useGameList({
     params: { page, limit, search: debouncedSearch },
-    enabled: true,
   });
 
   const { mutate: mutateDeleteGame, isPending: isLoadingDeleteGame } = useDeleteGame({
