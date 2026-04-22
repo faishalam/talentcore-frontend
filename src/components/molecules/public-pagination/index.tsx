@@ -51,12 +51,12 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
       className={`flex flex-col md:flex-row md:items-center justify-between gap-4 mt-16 ${className}`}
     >
       {/* Info */}
-      <div className="text-[#444] text-[10px] font-black uppercase tracking-widest">
+      <div className="text-ignite-gray-800 text-[10px] font-black uppercase tracking-widest">
         <span className="text-white">{startItem}</span>
         <span className="mx-1">—</span>
         <span className="text-white">{endItem}</span>
         <span className="mx-2">of</span>
-        <span className="text-[#FF6B00]">{total}</span>
+        <span className="text-ignite-primary">{total}</span>
       </div>
 
       {/* Navigation */}
@@ -65,7 +65,7 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
         <button
           onClick={() => handlePageChange(1)}
           disabled={!has_previous}
-          className="p-2 bg-[#1C1C1C] border border-[#2A2A2A] text-[#666] transition-all hover:border-[#FF6B00]/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
+          className="p-2 bg-ignite-800 border border-ignite-700 text-ignite-gray-600 transition-all hover:border-ignite-primary/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
           title="Halaman pertama"
         >
           <ChevronsLeft size={14} />
@@ -75,7 +75,7 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
         <button
           onClick={() => handlePageChange(page - 1)}
           disabled={!has_previous}
-          className="p-2 bg-[#1C1C1C] border border-[#2A2A2A] text-[#666] transition-all hover:border-[#FF6B00]/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
+          className="p-2 bg-ignite-800 border border-ignite-700 text-ignite-gray-600 transition-all hover:border-ignite-primary/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
           title="Halaman sebelumnya"
         >
           <ChevronLeft size={14} />
@@ -85,7 +85,7 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
         <div className="flex items-center gap-1">
           {getPageNumbers().map((p, idx) =>
             p === 'ellipsis' ? (
-              <span key={`ellipsis-${idx}`} className="px-2 text-[#444] text-xs font-black">
+              <span key={`ellipsis-${idx}`} className="px-2 text-ignite-gray-800 text-xs font-black">
                 ···
               </span>
             ) : (
@@ -94,8 +94,8 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
                 onClick={() => handlePageChange(p as number)}
                 className={`w-9 h-9 text-xs font-black clip-corner transition-all border ${
                   page === p
-                    ? 'bg-[#FF6B00] border-[#FF6B00] text-white cursor-default'
-                    : 'bg-[#1C1C1C] border-[#2A2A2A] text-[#666] hover:border-[#FF6B00]/40 hover:text-white'
+                    ? 'bg-ignite-primary border-ignite-primary text-white cursor-default'
+                    : 'bg-ignite-800 border-ignite-700 text-ignite-gray-600 hover:border-ignite-primary/40 hover:text-white'
                 }`}
               >
                 {p}
@@ -108,7 +108,7 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
         <button
           onClick={() => handlePageChange(page + 1)}
           disabled={!has_next}
-          className="p-2 bg-[#1C1C1C] border border-[#2A2A2A] text-[#666] transition-all hover:border-[#FF6B00]/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
+          className="p-2 bg-ignite-800 border border-ignite-700 text-ignite-gray-600 transition-all hover:border-ignite-primary/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
           title="Halaman selanjutnya"
         >
           <ChevronRight size={14} />
@@ -118,7 +118,7 @@ const PublicPagination: React.FC<PublicPaginationProps> = ({
         <button
           onClick={() => handlePageChange(total_pages)}
           disabled={!has_next}
-          className="p-2 bg-[#1C1C1C] border border-[#2A2A2A] text-[#666] transition-all hover:border-[#FF6B00]/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
+          className="p-2 bg-ignite-800 border border-ignite-700 text-ignite-gray-600 transition-all hover:border-ignite-primary/40 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed clip-corner"
           title="Halaman terakhir"
         >
           <ChevronsRight size={14} />

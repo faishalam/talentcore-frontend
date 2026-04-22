@@ -5,9 +5,9 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TOfficeList } from './types';
 
-type TUseOfficeList = {
-  onSuccess?: (data: TOfficeList[]) => void;
-  onError?: (error: unknown) => void;
+type TUseOfficeListProps = {
+  onSuccess?: (data: TResponseType<TOfficeList[]>) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     page: number;
     limit: number;
@@ -18,7 +18,7 @@ type TUseOfficeList = {
   enabled?: boolean;
 };
 
-const useOfficeList = (props?: TUseOfficeList) => {
+const useOfficeList = (props?: TUseOfficeListProps) => {
   const useOfficeListFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TOfficeList[]>>(`/cms/offices`, {

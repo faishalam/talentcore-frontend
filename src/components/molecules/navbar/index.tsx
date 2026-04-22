@@ -46,13 +46,7 @@ type TAdminLink = {
   icon: React.ReactNode;
 };
 
-function DropdownMenu({
-  item,
-  pathname,
-}: {
-  item: TNavDropdown;
-  pathname: string;
-}) {
+function DropdownMenu({ item, pathname }: { item: TNavDropdown; pathname: string }) {
   const isActive = item.items.some((i) => pathname.startsWith(i.path));
   const [open, setOpen] = useState(false);
 
@@ -64,11 +58,11 @@ function DropdownMenu({
     >
       <button
         className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
-          isActive ? 'text-[#F5E600]' : 'text-[#888] hover:text-white'
+          isActive ? 'text-ignite-accent' : 'text-ignite-gray-400 hover:text-white'
         }`}
       >
         {isActive && (
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-[#F5E600] to-transparent"></div>
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-ignite-accent to-transparent"></div>
         )}
         {item.icon}
         <span>{item.name}</span>
@@ -81,16 +75,18 @@ function DropdownMenu({
       {/* Dropdown panel */}
       <div
         className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-200 ${
-          open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-1 pointer-events-none'
+          open
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-1 pointer-events-none'
         }`}
         style={{ minWidth: '200px' }}
       >
         {/* Arrow */}
-        <div className="absolute top-[7px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#1C1C1C] border-l border-t border-[#2A2A2A] rotate-45 z-10"></div>
+        <div className="absolute top-[7px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-ignite-800 border-l border-t border-ignite-700 rotate-45 z-10"></div>
 
-        <div className="relative bg-[#1C1C1C] border border-[#2A2A2A] overflow-hidden">
+        <div className="relative bg-ignite-800 border border-ignite-700 overflow-hidden">
           {/* top accent */}
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FF6B00]/60 to-transparent"></div>
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-ignite-primary/60 to-transparent"></div>
 
           {item.items.map((child, idx) => {
             const childActive = pathname.startsWith(child.path);
@@ -99,12 +95,12 @@ function DropdownMenu({
                 key={child.path}
                 href={child.path}
                 className={`flex items-start gap-3 px-4 py-3 transition-all group ${
-                  idx < item.items.length - 1 ? 'border-b border-[#2A2A2A]' : ''
-                } ${childActive ? 'bg-[#FF6B00]/8' : 'hover:bg-[#0A0A0A]/60'}`}
+                  idx < item.items.length - 1 ? 'border-b border-ignite-700' : ''
+                } ${childActive ? 'bg-ignite-primary/8' : 'hover:bg-ignite-900/60'}`}
               >
                 <div
                   className={`mt-0.5 flex-shrink-0 transition-colors ${
-                    childActive ? 'text-[#FF6B00]' : 'text-[#555] group-hover:text-[#FF6B00]'
+                    childActive ? 'text-ignite-primary' : 'text-ignite-gray-700 group-hover:text-ignite-primary'
                   }`}
                 >
                   {child.icon}
@@ -112,17 +108,17 @@ function DropdownMenu({
                 <div>
                   <p
                     className={`text-xs font-bold uppercase tracking-wider leading-none mb-0.5 ${
-                      childActive ? 'text-[#F5E600]' : 'text-[#ccc] group-hover:text-white'
+                      childActive ? 'text-ignite-accent' : 'text-ignite-gray-100 group-hover:text-white'
                     }`}
                   >
                     {child.name}
                   </p>
-                  <p className="text-[11px] text-[#555] group-hover:text-[#666] transition-colors">
+                  <p className="text-[11px] text-ignite-gray-700 group-hover:text-ignite-gray-600 transition-colors">
                     {child.desc}
                   </p>
                 </div>
                 {childActive && (
-                  <div className="ml-auto w-1 self-stretch bg-[#FF6B00] flex-shrink-0"></div>
+                  <div className="ml-auto w-1 self-stretch bg-ignite-primary flex-shrink-0"></div>
                 )}
               </Link>
             );
@@ -148,9 +144,19 @@ const Navbar: React.FC = () => {
       name: 'Competitive',
       icon: <Trophy size={14} />,
       items: [
-        { name: 'Games', path: '/games', icon: <Gamepad2 size={14} />, desc: 'Daftar game & program' },
+        {
+          name: 'Games',
+          path: '/games',
+          icon: <Gamepad2 size={14} />,
+          desc: 'Daftar game & program',
+        },
         { name: 'Roster', path: '/roaster', icon: <Users size={14} />, desc: 'Tim & talent aktif' },
-        { name: 'Matches', path: '/matches', icon: <Swords size={14} />, desc: 'Jadwal & hasil pertandingan' },
+        {
+          name: 'Matches',
+          path: '/matches',
+          icon: <Swords size={14} />,
+          desc: 'Jadwal & hasil pertandingan',
+        },
       ],
     },
     { type: 'link', name: 'News', path: '/news', icon: <Newspaper size={14} /> },
@@ -159,9 +165,24 @@ const Navbar: React.FC = () => {
       name: 'Join Us',
       icon: <Briefcase size={14} />,
       items: [
-        { name: 'Career', path: '/career', icon: <Briefcase size={14} />, desc: 'Talent & staff rekrutmen' },
-        { name: 'Offices', path: '/offices', icon: <Building2 size={14} />, desc: 'Lokasi kantor kami' },
-        { name: 'Contact', path: '/contact', icon: <MessageSquare size={14} />, desc: 'Hubungi kami' },
+        {
+          name: 'Career',
+          path: '/career',
+          icon: <Briefcase size={14} />,
+          desc: 'Talent & staff rekrutmen',
+        },
+        {
+          name: 'Offices',
+          path: '/offices',
+          icon: <Building2 size={14} />,
+          desc: 'Lokasi kantor kami',
+        },
+        {
+          name: 'Contact',
+          path: '/contact',
+          icon: <MessageSquare size={14} />,
+          desc: 'Hubungi kami',
+        },
       ],
     },
   ];
@@ -178,26 +199,26 @@ const Navbar: React.FC = () => {
   return (
     <nav className="fixed top-0 w-full z-50 transition-all duration-300">
       {/* Top accent line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#F5E600] to-transparent opacity-60"></div>
+      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-ignite-accent to-transparent opacity-60"></div>
 
       <div
-        className={`${isAdmin ? 'bg-[#1C1C1C]/95' : 'bg-[#0A0A0A]/90'} backdrop-blur-xl border-b border-[#F5E600]/10`}
+        className={`${isAdmin ? 'bg-ignite-800/95' : 'bg-ignite-900/90'} backdrop-blur-xl border-b border-ignite-accent/10`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-3 group flex-shrink-0">
               <div className="relative">
-                <div className="w-9 h-9 bg-gradient-to-br from-[#FF6B00] to-[#F5E600] clip-corner flex items-center justify-center font-black text-lg text-[#0A0A0A] tracking-tighter">
+                <div className="w-9 h-9 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner flex items-center justify-center font-black text-lg text-ignite-900 tracking-tighter">
                   TC
                 </div>
-                <div className="absolute -inset-0.5 bg-gradient-to-br from-[#FF6B00] to-[#F5E600] clip-corner opacity-30 blur-sm -z-10 group-hover:opacity-50 transition-opacity"></div>
+                <div className="absolute -inset-0.5 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner opacity-30 blur-sm -z-10 group-hover:opacity-50 transition-opacity"></div>
               </div>
               <div className="flex flex-col">
                 <span className="text-base font-black tracking-wider text-white leading-none uppercase">
                   TALENTCORE
                 </span>
-                <span className="text-[8px] uppercase tracking-[0.3em] text-[#FF6B00] font-bold">
+                <span className="text-[8px] uppercase tracking-[0.3em] text-ignite-primary font-bold">
                   Esports Foundation
                 </span>
               </div>
@@ -211,11 +232,11 @@ const Navbar: React.FC = () => {
                       key={link.path}
                       href={link.path}
                       className={`relative px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                        pathname === link.path ? 'text-[#F5E600]' : 'text-[#888] hover:text-white'
+                        pathname === link.path ? 'text-ignite-accent' : 'text-ignite-gray-400 hover:text-white'
                       }`}
                     >
                       {pathname === link.path && (
-                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-[#F5E600] to-transparent"></div>
+                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-ignite-accent to-transparent"></div>
                       )}
                       {link.icon}
                       <span>{link.name}</span>
@@ -227,11 +248,13 @@ const Navbar: React.FC = () => {
                         key={item.path}
                         href={item.path}
                         className={`relative px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                          pathname.startsWith(item.path) ? 'text-[#F5E600]' : 'text-[#888] hover:text-white'
+                          pathname.startsWith(item.path)
+                            ? 'text-ignite-accent'
+                            : 'text-ignite-gray-400 hover:text-white'
                         }`}
                       >
                         {pathname.startsWith(item.path) && (
-                          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-[#F5E600] to-transparent"></div>
+                          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-ignite-accent to-transparent"></div>
                         )}
                         {item.icon}
                         <span>{item.name}</span>
@@ -241,11 +264,11 @@ const Navbar: React.FC = () => {
                     ),
                   )}
 
-              <div className="ml-3 pl-3 border-l border-[#2A2A2A] flex items-center">
+              <div className="ml-3 pl-3 border-l border-ignite-700 flex items-center">
                 {isAdmin ? (
                   <Link
                     href="/"
-                    className="px-3 py-1.5 bg-[#2A2A2A] hover:bg-[#3A3A3A] text-white clip-corner text-xs font-bold uppercase tracking-wider transition-colors flex items-center space-x-1.5"
+                    className="px-3 py-1.5 bg-ignite-700 hover:bg-ignite-600 text-white clip-corner text-xs font-bold uppercase tracking-wider transition-colors flex items-center space-x-1.5"
                   >
                     <LogOut size={14} />
                     <span>Exit</span>
@@ -253,7 +276,7 @@ const Navbar: React.FC = () => {
                 ) : (
                   <Link
                     href="/admin"
-                    className="relative px-4 py-2 bg-gradient-to-r from-[#FF6B00] to-[#FF9900] hover:from-[#FF9900] hover:to-[#F5E600] text-[#0A0A0A] clip-corner text-xs font-black uppercase tracking-wider transition-all glow-pulse"
+                    className="relative px-4 py-2 bg-gradient-to-r from-ignite-primary to-ignite-secondary hover:from-ignite-secondary hover:to-ignite-accent text-ignite-900 clip-corner text-xs font-black uppercase tracking-wider transition-all glow-pulse"
                   >
                     Admin Portal
                   </Link>
@@ -265,7 +288,7 @@ const Navbar: React.FC = () => {
             <div className="md:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 text-[#888] hover:text-[#F5E600] transition-colors"
+                className="p-2 text-ignite-gray-400 hover:text-ignite-accent transition-colors"
               >
                 {isOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -276,7 +299,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Nav */}
       <div
-        className={`md:hidden absolute top-[calc(100%-2px)] w-full bg-[#1C1C1C]/98 backdrop-blur-xl border-b border-[#F5E600]/10 transition-all duration-300 transform ${
+        className={`md:hidden absolute top-[calc(100%-2px)] w-full bg-ignite-800/98 backdrop-blur-xl border-b border-ignite-accent/10 transition-all duration-300 transform ${
           isOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         }`}
       >
@@ -289,8 +312,8 @@ const Navbar: React.FC = () => {
                   onClick={() => setIsOpen(false)}
                   className={`flex items-center space-x-3 px-4 py-3 text-sm font-bold uppercase tracking-wider ${
                     pathname === link.path
-                      ? 'text-[#F5E600] border-l-2 border-[#F5E600] bg-[#F5E600]/5'
-                      : 'text-[#888] hover:text-white border-l-2 border-transparent'
+                      ? 'text-ignite-accent border-l-2 border-ignite-accent bg-ignite-accent/5'
+                      : 'text-ignite-gray-400 hover:text-white border-l-2 border-transparent'
                   }`}
                 >
                   {link.icon}
@@ -305,8 +328,8 @@ const Navbar: React.FC = () => {
                     onClick={() => setIsOpen(false)}
                     className={`flex items-center space-x-3 px-4 py-3 text-sm font-bold uppercase tracking-wider ${
                       pathname.startsWith(item.path)
-                        ? 'text-[#F5E600] border-l-2 border-[#F5E600] bg-[#F5E600]/5'
-                        : 'text-[#888] hover:text-white border-l-2 border-transparent'
+                        ? 'text-ignite-accent border-l-2 border-ignite-accent bg-ignite-accent/5'
+                        : 'text-ignite-gray-400 hover:text-white border-l-2 border-transparent'
                     }`}
                   >
                     {item.icon}
@@ -320,8 +343,8 @@ const Navbar: React.FC = () => {
                       }
                       className={`w-full flex items-center justify-between px-4 py-3 text-sm font-bold uppercase tracking-wider border-l-2 ${
                         item.items.some((i) => pathname.startsWith(i.path))
-                          ? 'text-[#F5E600] border-[#F5E600] bg-[#F5E600]/5'
-                          : 'text-[#888] hover:text-white border-transparent'
+                          ? 'text-ignite-accent border-ignite-accent bg-ignite-accent/5'
+                          : 'text-ignite-gray-400 hover:text-white border-transparent'
                       }`}
                     >
                       <div className="flex items-center space-x-3">
@@ -336,7 +359,7 @@ const Navbar: React.FC = () => {
                       />
                     </button>
                     {mobileExpanded === item.name && (
-                      <div className="ml-4 border-l border-[#2A2A2A] pl-3 space-y-1 mt-1 mb-2">
+                      <div className="ml-4 border-l border-ignite-700 pl-3 space-y-1 mt-1 mb-2">
                         {item.items.map((child) => (
                           <Link
                             key={child.path}
@@ -347,8 +370,8 @@ const Navbar: React.FC = () => {
                             }}
                             className={`flex items-center gap-3 px-3 py-2.5 text-sm font-bold uppercase tracking-wider ${
                               pathname.startsWith(child.path)
-                                ? 'text-[#FF6B00]'
-                                : 'text-[#666] hover:text-white'
+                                ? 'text-ignite-primary'
+                                : 'text-ignite-gray-600 hover:text-white'
                             }`}
                           >
                             {child.icon}
@@ -361,11 +384,11 @@ const Navbar: React.FC = () => {
                 ),
               )}
 
-          <div className="pt-4 mt-2 border-t border-[#2A2A2A]">
+          <div className="pt-4 mt-2 border-t border-ignite-700">
             <Link
               href={isAdmin ? '/' : '/admin'}
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-[#FF6B00] to-[#FF9900] text-[#0A0A0A] clip-corner font-black uppercase tracking-wider text-sm"
+              className="flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-ignite-primary to-ignite-secondary text-ignite-900 clip-corner font-black uppercase tracking-wider text-sm"
             >
               {isAdmin ? 'Exit CMS' : 'Admin Portal'}
             </Link>

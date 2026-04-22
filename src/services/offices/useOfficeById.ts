@@ -5,15 +5,15 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TOfficeDetail } from './types';
 
-type TUseOfficeById = {
+type TUseOfficeByIdProps = {
   onSuccess?: (data: TOfficeDetail) => void;
-  onError?: (error: unknown) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     id?: string | null;
   };
 };
 
-const useOfficeById = (props?: TUseOfficeById) => {
+const useOfficeById = (props?: TUseOfficeByIdProps) => {
   const useOfficeByIdFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TOfficeDetail>>(

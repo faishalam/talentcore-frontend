@@ -1,111 +1,133 @@
 'use client';
 
-import { createContext, useContext, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { toast } from 'sonner';
 import useProfile from '@/services/auth/useProfile';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { z } from 'zod';
 
-import { TNotification } from '@/services/notification/types';
-
-const changePasswordSchema = z
-  .object({
-    current_password: z.string().min(1, 'Kata sandi saat ini harus diisi'),
-    new_password: z.string().min(6, 'Kata sandi baru minimal 6 karakter'),
-    confirm_password: z.string().min(6, 'Konfirmasi kata sandi minimal 6 karakter'),
-  })
-  .refine((data) => data.new_password === data.confirm_password, {
-    message: 'Kata sandi tidak cocok',
-    path: ['confirm_password'],
-  });
-
-type TChangePasswordForm = z.infer<typeof changePasswordSchema>;
+type FormMode = 'create' | 'update' | 'view' | '';
 
 const useGlobal = () => {
-  const [openModalProfile, setOpenModalProfile] = useState(false);
-  const [openModalChangePassword, setOpenModalChangePassword] = useState(false);
-  const [openModalUpdateProfile, setOpenModalUpdateProfile] = useState(false);
-  const [contractMode, setContractMode] = useState('');
-  const [merchantMode, setMerchantMode] = useState('');
-  const [userMode, setUserMode] = useState('');
-  const [isLoadingChangePassword, setIsLoadingChangePassword] = useState(false);
+  const [talentFormMode, setTalentFormMode] = useState<FormMode>('');
+  const [gameFormMode, setGameFormMode] = useState<FormMode>('');
+  const [teamFormMode, setTeamFormMode] = useState<FormMode>('');
+  const [matchFormMode, setMatchFormMode] = useState<FormMode>('');
+  const [newsFormMode, setNewsFormMode] = useState<FormMode>('');
+  const [sponsorFormMode, setSponsorFormMode] = useState<FormMode>('');
+  const [faqFormMode, setFaqFormMode] = useState<FormMode>('');
+  const [userFormMode, setUserFormMode] = useState<FormMode>('');
+  const [officeFormMode, setOfficeFormMode] = useState<FormMode>('');
 
   const { data: dataProfile, isPending: isLoadingDataProfile } = useProfile();
 
-  const {
-    control: controlChangePassword,
-    handleSubmit: handleSubmitChangePassword,
-    formState: { errors: errorsChangePassword },
-    reset: resetChangePassword,
-  } = useForm<TChangePasswordForm>({
-    resolver: zodResolver(changePasswordSchema),
-    defaultValues: {
-      current_password: '',
-      new_password: '',
-      confirm_password: '',
-    },
-  });
-
-  const onSubmitChangePassword = async (data: TChangePasswordForm) => {
-    setIsLoadingChangePassword(true);
-    try {
-      // TODO: integrate with change password API
-      console.log('Change password:', data);
-      toast.success('Kata sandi berhasil diubah');
-      setOpenModalChangePassword(false);
-      resetChangePassword();
-    } catch {
-      toast.error('Gagal mengubah kata sandi');
-    } finally {
-      setIsLoadingChangePassword(false);
-    }
+  const persistFormMode = (key: string, mode: FormMode) => {
+    if (!['create', 'update', 'view'].includes(mode)) return;
+    localStorage.setItem(key, mode);
   };
 
-  const onInvalidChangePassord = () => {
-    toast.error('Form tidak valid');
+  const setTalentMode = (mode: FormMode) => {
+    setTalentFormMode(mode);
+    persistFormMode('talent-form-mode', mode);
   };
 
-  // Notification stubs — will be connected once notification service is available
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const mutateReadNotification = (_payload: { user_id: string; notification_ids: string[] }) => {};
-  const dataNotificationList = null as {
-    pages: { data: { notifications: TNotification[]; unread_count: number } }[];
-  } | null;
-  const fetchNextPageNotification = () => {};
-  const hasNextPageNotification = false;
-  const isFetchingNextPageNotification = false;
-  const isLoadingDataNotificationList = false;
-  const isErrorNotificationList = false;
+  const setGameMode = (mode: FormMode) => {
+    setGameFormMode(mode);
+    persistFormMode('game-form-mode', mode);
+  };
+
+  const setTeamMode = (mode: FormMode) => {
+    setTeamFormMode(mode);
+    persistFormMode('team-form-mode', mode);
+  };
+
+  const setMatchMode = (mode: FormMode) => {
+    setMatchFormMode(mode);
+    persistFormMode('match-form-mode', mode);
+  };
+
+  const setNewsMode = (mode: FormMode) => {
+    setNewsFormMode(mode);
+    persistFormMode('news-form-mode', mode);
+  };
+
+  const setSponsorMode = (mode: FormMode) => {
+    setSponsorFormMode(mode);
+    persistFormMode('sponsor-form-mode', mode);
+  };
+
+  const setFaqMode = (mode: FormMode) => {
+    setFaqFormMode(mode);
+    persistFormMode('faq-form-mode', mode);
+  };
+
+  const setUserMode = (mode: FormMode) => {
+    setUserFormMode(mode);
+    persistFormMode('user-form-mode', mode);
+  };
+
+  const setOfficeMode = (mode: FormMode) => {
+    setOfficeFormMode(mode);
+    persistFormMode('office-form-mode', mode);
+  };
+
+  useEffect(() => {
+    const user = localStorage.getItem('talent-form-mode') as FormMode;
+    if (user) setTalentFormMode(user);
+
+    const game = localStorage.getItem('game-form-mode') as FormMode;
+    if (game) setGameFormMode(game);
+
+    const team = localStorage.getItem('team-form-mode') as FormMode;
+    if (team) setTeamFormMode(team);
+
+    const match = localStorage.getItem('match-form-mode') as FormMode;
+    if (match) setMatchFormMode(match);
+
+    const news = localStorage.getItem('news-form-mode') as FormMode;
+    if (news) setNewsFormMode(news);
+
+    const sponsor = localStorage.getItem('sponsor-form-mode') as FormMode;
+    if (sponsor) setSponsorFormMode(sponsor);
+
+    const faq = localStorage.getItem('faq-form-mode') as FormMode;
+    if (faq) setFaqFormMode(faq);
+
+    const userMode = localStorage.getItem('user-form-mode') as FormMode;
+    if (userMode) setUserFormMode(userMode);
+
+    const officeMode = localStorage.getItem('office-form-mode') as FormMode;
+    if (officeMode) setOfficeFormMode(officeMode);
+  }, []);
 
   return {
+    talentFormMode,
+    gameFormMode,
+    teamFormMode,
+    matchFormMode,
+    newsFormMode,
     dataProfile,
     isLoadingDataProfile,
-    openModalProfile,
-    setOpenModalProfile,
-    openModalChangePassword,
-    setOpenModalChangePassword,
-    openModalUpdateProfile,
-    setOpenModalUpdateProfile,
-    contractMode,
-    setContractMode,
-    merchantMode,
-    setMerchantMode,
-    userMode,
+    setTalentFormMode,
+    setTalentMode,
+    setGameFormMode,
+    setGameMode,
+    setTeamFormMode,
+    setTeamMode,
+    setMatchFormMode,
+    setMatchMode,
+    setNewsFormMode,
+    setNewsMode,
+    sponsorFormMode,
+    setSponsorFormMode,
+    setSponsorMode,
+    faqFormMode,
+    setFaqFormMode,
+    setFaqMode,
+    userFormMode,
+    setUserFormMode,
     setUserMode,
-    controlChangePassword,
-    handleSubmitChangePassword,
-    errorsChangePassword,
-    onSubmitChangePassword,
-    onInvalidChangePassord,
-    isLoadingChangePassword,
-    mutateReadNotification,
-    dataNotificationList,
-    fetchNextPageNotification,
-    hasNextPageNotification,
-    isFetchingNextPageNotification,
-    isLoadingDataNotificationList,
-    isErrorNotificationList,
+    officeFormMode,
+    setOfficeFormMode,
+    setOfficeMode,
   };
 };
 

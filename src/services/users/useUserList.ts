@@ -5,9 +5,9 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TUserList } from './types';
 
-type TUseUserList = {
-  onSuccess?: (data: TUserList[]) => void;
-  onError?: (error: unknown) => void;
+type TUseUserListProps = {
+  onSuccess?: (data: TResponseType<TUserList[]>) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     page: number;
     limit: number;
@@ -16,7 +16,7 @@ type TUseUserList = {
   enabled?: boolean;
 };
 
-const useUserList = (props?: TUseUserList) => {
+const useUserList = (props?: TUseUserListProps) => {
   const useUserListFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TUserList[]>>(`/cms/users`, {

@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { NetworkAPIError, TResponseWithMeta } from '@/utils/response-type';
+import { NetworkAPIError, TResponseType } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TGameList } from './types';
 
-type TUseGameList = {
-  onSuccess?: (data: TResponseWithMeta<TGameList>) => void;
-  onError?: (error: unknown) => void;
+type TUseGameListProps = {
+  onSuccess?: (data: TResponseType<TGameList[]>) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     page: number;
     limit: number;
@@ -15,10 +15,10 @@ type TUseGameList = {
   };
 };
 
-const useGameList = (props?: TUseGameList) => {
+const useGameList = (props?: TUseGameListProps) => {
   const useGameListFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseWithMeta<TGameList>>(`/games`, {
+      const response = await HeroServices.get<TResponseType<TGameList[]>>(`/cms/games`, {
         params: {
           page: props?.params?.page,
           limit: props?.params?.limit,

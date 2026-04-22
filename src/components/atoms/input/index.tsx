@@ -61,9 +61,11 @@ const CInput: React.FC<CInputProps> = ({
       {label && (
         <div className="mb-2">
           {typeof label === 'string' ? (
-            <label htmlFor={id} className="text-xs font-medium text-white uppercase tracking-wide">
+            <label htmlFor={id} className="text-xs font-medium text-white tracking-wide">
               {label.replace(/\*$/, '')}
-              {(required || label.endsWith('*')) && <span className="text-[#FF6B00] ml-1">*</span>}
+              {(required || label.endsWith('*')) && (
+                <span className="text-ignite-primary ml-1">*</span>
+              )}
             </label>
           ) : (
             <label htmlFor={id} className="text-xs font-medium text-white">
@@ -77,7 +79,7 @@ const CInput: React.FC<CInputProps> = ({
       <div className="relative group">
         {/* Icon Left */}
         {icon && (
-          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-[#444] group-focus-within:text-[#FF6B00] transition-colors">
+          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-ignite-gray-800 group-focus-within:text-ignite-primary transition-colors">
             {icon}
           </div>
         )}
@@ -93,18 +95,17 @@ const CInput: React.FC<CInputProps> = ({
           maxLength={maxLength}
           className={`
     w-full 
-    bg-[#1C1C1C] 
+    bg-ignite-800 
     border 
-    ${error ? 'border-red-500' : 'border-[#2A2A2A]'}
+    ${error ? 'border-ignite-primary/30' : 'border-ignite-700'}
     text-white 
     text-xs 
-    font-bold 
     tracking-widest 
     ${icon ? 'pl-10' : 'pl-10'}
     ${showClearButton || unit ? 'pr-10' : 'pr-4'}
     py-3 
     outline-none 
-    ${error ? 'focus:border-red-500/50' : 'focus:border-[#FF6B00]/50'}
+    ${error ? 'focus:border-red-500/50' : 'focus:border-ignite-primary/50'}
     transition-colors 
     clip-corner
     disabled:opacity-50 
@@ -123,7 +124,7 @@ const CInput: React.FC<CInputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute inset-y-0 right-4 flex items-center text-[#444] hover:text-[#FF6B00] transition-colors"
+            className="absolute inset-y-0 right-4 flex items-center text-ignite-gray-800 hover:text-ignite-primary transition-colors"
           >
             <X size={14} />
           </button>
@@ -136,17 +137,17 @@ const CInput: React.FC<CInputProps> = ({
               <select
                 value={unit}
                 onChange={(e) => onUnitChange && onUnitChange(e.target.value)}
-                className="bg-transparent text-[#444] text-xs font-normal uppercase tracking-wide outline-none border-none cursor-pointer hover:text-[#FF6B00] transition-colors"
+                // className="bg-transparent text-ignite-gray-800 text-xs font-normal uppercase tracking-wide outline-none border-none cursor-pointer hover:text-ignite-primary transition-colors"
                 disabled={disabled}
               >
                 {unitOptions.map((option) => (
-                  <option key={option} value={option} className="bg-[#1C1C1C] text-white">
+                  <option key={option} value={option} className="bg-ignite-800 text-white">
                     {option}
                   </option>
                 ))}
               </select>
             ) : (
-              <span className="text-[#444] text-xs font-normal uppercase">{unit}</span>
+              <span className="text-ignite-gray-800 text-xs font-normal uppercase">{unit}</span>
             )}
           </div>
         )}
@@ -154,7 +155,9 @@ const CInput: React.FC<CInputProps> = ({
 
       {/* Helper Text / Error Message */}
       {helperText && (
-        <p className={`mt-1 text-xs ${error ? 'text-red-500' : 'text-[#444]'}`}>{helperText}</p>
+        <p className={`mt-1 text-xs ${error ? 'text-ignite-primary' : 'text-ignite-primary'}`}>
+          *{helperText}
+        </p>
       )}
     </div>
   );

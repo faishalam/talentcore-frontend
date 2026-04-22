@@ -8,8 +8,8 @@ import formatDate from '@/utils/formatDate';
 import CInput from '@/components/atoms/input';
 
 const categoryColor: Record<string, string> = {
-  program: 'text-[#FF6B00] border-[#FF6B00]/30 bg-[#FF6B00]/10',
-  news: 'text-[#F5E600] border-[#F5E600]/30 bg-[#F5E600]/10',
+  program: 'text-ignite-primary border-ignite-primary/30 bg-ignite-primary/10',
+  news: 'text-ignite-accent border-ignite-accent/30 bg-ignite-accent/10',
 };
 
 const categoryLabel: Record<string, string> = {
@@ -42,7 +42,7 @@ function FeaturedCard({ article }: { article: TLandingNews }) {
   return (
     <Link
       href={`/news/${article.id}`}
-      className="group relative block overflow-hidden bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#F5E600]/40 transition-all hover-lift"
+      className="group relative block overflow-hidden bg-ignite-900 border border-ignite-700 hover:border-ignite-accent/40 transition-all hover-lift"
     >
       <div className="relative aspect-[16/7] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,18 +55,18 @@ function FeaturedCard({ article }: { article: TLandingNews }) {
         <div className="absolute inset-0 p-6 flex flex-col justify-end">
           <div className="flex items-center gap-3 mb-3">
             <CategoryBadge type={article.type} />
-            <span className="text-[#888] text-[9px] font-mono flex items-center gap-1">
+            <span className="text-ignite-gray-400 text-[9px] font-mono flex items-center gap-1">
               <Calendar size={9} />
               {formatDate(article.published_at ?? article.created_at)}
             </span>
           </div>
-          <h2 className="text-white font-black text-xl md:text-2xl leading-snug mb-2 group-hover:text-[#F5E600] transition-colors line-clamp-2 uppercase tracking-tight">
+          <h2 className="text-white font-black text-xl md:text-2xl leading-snug mb-2 group-hover:text-ignite-accent transition-colors line-clamp-2 uppercase tracking-tight">
             {article.title}
           </h2>
-          <p className="text-[#aaa] text-xs leading-relaxed line-clamp-2 mb-4 max-w-2xl">
+          <p className="text-ignite-gray-200 text-xs leading-relaxed line-clamp-2 mb-4 max-w-2xl">
             {article.description}
           </p>
-          <span className="inline-flex items-center gap-1.5 text-[#FF6B00] text-[10px] font-black uppercase tracking-widest group-hover:gap-2.5 transition-all">
+          <span className="inline-flex items-center gap-1.5 text-ignite-primary text-[10px] font-black uppercase tracking-widest group-hover:gap-2.5 transition-all">
             Baca Selengkapnya <ChevronRight size={10} />
           </span>
         </div>
@@ -79,7 +79,7 @@ function SideCard({ article }: { article: TLandingNews }) {
   return (
     <Link
       href={`/news/${article.id}`}
-      className="group flex gap-3 bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#FF6B00]/30 transition-all p-3 hover-lift"
+      className="group flex gap-3 bg-ignite-900 border border-ignite-700 hover:border-ignite-primary/30 transition-all p-3 hover-lift"
     >
       <div className="flex-shrink-0 w-24 h-20 overflow-hidden relative clip-corner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,11 +94,11 @@ function SideCard({ article }: { article: TLandingNews }) {
           <div className="flex items-center gap-2 mb-1.5">
             <CategoryBadge type={article.type} />
           </div>
-          <h3 className="text-white font-black text-xs leading-snug line-clamp-2 group-hover:text-[#F5E600] transition-colors uppercase tracking-tight">
+          <h3 className="text-white font-black text-xs leading-snug line-clamp-2 group-hover:text-ignite-accent transition-colors uppercase tracking-tight">
             {article.title}
           </h3>
         </div>
-        <span className="text-[#555] text-[9px] font-mono flex items-center gap-1 mt-1">
+        <span className="text-ignite-gray-700 text-[9px] font-mono flex items-center gap-1 mt-1">
           <Calendar size={8} />
           {formatDate(article.published_at ?? article.created_at)}
         </span>
@@ -111,9 +111,9 @@ function SmallCard({ article }: { article: TLandingNews }) {
   return (
     <Link
       href={`/news/${article.id}`}
-      className="group relative bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#FF6B00]/30 transition-all overflow-hidden hover-lift flex flex-col"
+      className="group relative bg-ignite-900 border border-ignite-700 hover:border-ignite-primary/30 transition-all overflow-hidden hover-lift flex flex-col"
     >
-      <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-[#FF6B00]/10 group-hover:border-[#F5E600]/30 transition-colors z-10" />
+      <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-ignite-primary/10 group-hover:border-ignite-accent/30 transition-colors z-10" />
       <div className="relative aspect-[16/9] overflow-hidden bg-[#111] flex-shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -121,20 +121,20 @@ function SmallCard({ article }: { article: TLandingNews }) {
           alt={article.title}
           className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ignite-900 via-transparent to-transparent" />
       </div>
       <div className="p-4 flex flex-col flex-1">
         <div className="flex items-center gap-2 mb-2">
           <CategoryBadge type={article.type} />
-          <span className="text-[#555] text-[9px] font-mono flex items-center gap-1">
+          <span className="text-ignite-gray-700 text-[9px] font-mono flex items-center gap-1">
             <Calendar size={8} />
             {formatDate(article.published_at ?? article.created_at)}
           </span>
         </div>
-        <h3 className="text-white font-black text-xs leading-snug line-clamp-2 group-hover:text-[#F5E600] transition-colors flex-1 uppercase tracking-tight mb-2">
+        <h3 className="text-white font-black text-xs leading-snug line-clamp-2 group-hover:text-ignite-accent transition-colors flex-1 uppercase tracking-tight mb-2">
           {article.title}
         </h3>
-        <p className="text-[#555] text-[10px] leading-relaxed line-clamp-2">
+        <p className="text-ignite-gray-700 text-[10px] leading-relaxed line-clamp-2">
           {article.description}
         </p>
       </div>
@@ -177,7 +177,7 @@ export default function NewsSection() {
       </div>
 
       {articles.length === 0 ? (
-        <div className="text-center py-24 text-[#444] text-sm font-black uppercase tracking-widest">
+        <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
           Tidak ada artikel
         </div>
       ) : (
@@ -196,7 +196,7 @@ export default function NewsSection() {
           {/* Row 2: remaining articles */}
           {rest.length > 0 && (
             <>
-              <div className="w-full h-[1px] bg-[#2A2A2A]" />
+              <div className="w-full h-[1px] bg-ignite-700" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal delay-100">
                 {rest.map((article) => (
                   <SmallCard key={article.id} article={article} />

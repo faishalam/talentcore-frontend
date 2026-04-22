@@ -68,7 +68,7 @@ const CInputImageUpload: React.FC<CInputImageUploadProps> = ({
                 if (!file) return;
 
                 if (file.size > MAX_FILE_SIZE) {
-                  toast.error('Ukuran file maksimal 2MB');
+                  toast.error('File size must be at most 2MB');
                   e.target.value = '';
                   return;
                 }
@@ -168,7 +168,7 @@ const CInputImageUpload: React.FC<CInputImageUploadProps> = ({
                   <div className="font-semibold text-xs text-gray-900 mb-0.5">
                     Sedang mengunggah file...
                   </div>
-                  <div className="text-gray-600 text-xs">Mohon tunggu sebentar</div>
+                  <div className="text-gray-600 text-xs">Please wait a moment</div>
                 </div>
               </div>
             ) : value ? (
@@ -185,7 +185,7 @@ const CInputImageUpload: React.FC<CInputImageUploadProps> = ({
                   <div
                     className={`font-semibold text-xs mb-0.5 ${isDisabled ? 'text-gray-700' : 'text-gray-900'}`}
                   >
-                    File berhasil diunggah
+                    File uploaded successfully
                   </div>
                   {/* {!isDisabled && (
                     <div
@@ -238,8 +238,8 @@ const CInputImageUpload: React.FC<CInputImageUploadProps> = ({
             </div>
             <ul className="list-disc list-inside space-y-1 ml-5">
               <li className="text-gray-600 text-xs">{subDescription || 'Format: JPG, PNG'}</li>
-              <li className="text-gray-600 text-xs">Ukuran maksimal: 2MB</li>
-              <li className="text-gray-600 text-xs">Resolusi minimal: 200x200px</li>
+              <li className="text-gray-600 text-xs">Maximum size: 2MB</li>
+              <li className="text-gray-600 text-xs">Minimum resolution: 200x200px</li>
             </ul>
           </div>
 
@@ -259,7 +259,7 @@ const CInputImageUpload: React.FC<CInputImageUploadProps> = ({
       {error && !isDisabled && (
         <Typography variant="caption" className="text-red-500 mt-2 block flex items-center gap-1">
           <span className="inline-block w-1 h-1 bg-red-500 rounded-full"></span>
-          File wajib diunggah
+          File is required
         </Typography>
       )}
     </div>

@@ -9,26 +9,26 @@ export default function FeaturesSection() {
   const containerRef = useReveal([landingHomeData?.advantage]);
   return (
     <>
-      <section ref={containerRef} className="relative bg-[#0A0A0A] py-24 overflow-hidden">
+      <section ref={containerRef} className="relative bg-ignite-900 py-24 overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-20"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <div className="flex items-center space-x-3 mb-4 reveal-scale">
-                <div className="w-8 h-[2px] bg-[#FF6B00]"></div>
-                <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.3em]">
+                <div className="w-8 h-[2px] bg-ignite-primary"></div>
+                <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
                   {landingHomeData?.advantage?.label}
                 </span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight reveal">
                 {landingHomeData?.advantage?.title?.split(' ').slice(0, -1).join(' ')}
                 <br />
-                <span className="text-[#F5E600]">
+                <span className="text-ignite-accent">
                   {landingHomeData?.advantage?.title?.split(' ').at(-1)}
                 </span>
               </h2>
             </div>
-            <p className="text-[#666] max-w-md text-sm leading-relaxed reveal delay-100">
+            <p className="text-ignite-gray-600 max-w-md text-sm leading-relaxed reveal delay-100">
               {landingHomeData?.advantage?.description}
             </p>
           </div>

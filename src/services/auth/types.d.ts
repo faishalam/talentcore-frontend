@@ -4,7 +4,8 @@ export type TLoginPayload = {
 };
 
 export type TLoginResponse = {
-  accessToken: string;
+  access_token: string;
+  refresh_token: string;
   user: TUserProfile;
 };
 
@@ -12,13 +13,11 @@ export type TUserProfile = {
   id: string;
   username: string;
   email: string;
-  first_name: string;
-  last_name: string;
-  photo: string | null;
   role: string;
-  merchant_features?: { feature_code: string; is_enabled: boolean }[];
+  created_at: string;
+  updated_at: string;
 };
 
 export type TRefreshResponse = {
-  accessToken: string;
+  access_token: string;
 };

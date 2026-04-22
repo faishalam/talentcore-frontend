@@ -1002,3 +1002,4 @@ export type NetworkAPIError = {
 - ❌ Jangan gunakan `'use client'` di `page.tsx` — semua interaktivitas ada di komponen child
 - ❌ Jangan simpan `accessToken` di `localStorage`
 - ❌ Jangan hardcode URL API — selalu gunakan `process.env.NEXT_PUBLIC_API_URL`
+

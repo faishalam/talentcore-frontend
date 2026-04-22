@@ -1,20 +1,42 @@
 export type TMatchList = {
   id: string;
-  team_id: string;
   title: string;
+  team_id: string;
+  game_id: string;
   match_date: string;
   opponent: string;
-  result: string | null;
-  score: string | null;
-  status: string;
+  status: 'upcoming' | 'live' | 'past';
+  score_us: number | null;
+  score_opponent: number | null;
+  created_by: string;
   created_at: string;
-  updated_at: string;
-};
-
-export type TMatchDetail = TMatchList & {
   team: {
     id: string;
     name: string;
-    logo_url: string;
+    logo_url: string | null;
   };
+  game: {
+    id: string;
+    name: string;
+    photo_url: string | null;
+  };
+};
+
+export type TMatchStatistics = {
+  total_matches: number;
+  upcoming: number;
+  live: number;
+  past: number;
+};
+
+export type TMatchDetail = {
+  id: string;
+  title: string;
+  team_id: string;
+  game_id: string;
+  match_date: string;
+  opponent: string;
+  status: string;
+  score_us?: number | null;
+  score_opponent?: number | null;
 };

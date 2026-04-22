@@ -5,7 +5,7 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TApplicationList } from './types';
 
-type TUseApplicationList = {
+type TUseApplicationListProps = {
   onSuccess?: (data: TApplicationList[]) => void;
   onError?: (error: unknown) => void;
   params: {
@@ -15,11 +15,12 @@ type TUseApplicationList = {
     type?: string;
     status?: string;
     job_post_id?: string;
+    is_read?: boolean;
   };
   enabled?: boolean;
 };
 
-const useApplicationList = (props?: TUseApplicationList) => {
+const useApplicationList = (props?: TUseApplicationListProps) => {
   const useApplicationListFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TApplicationList[]>>(
@@ -32,6 +33,7 @@ const useApplicationList = (props?: TUseApplicationList) => {
             ...(props?.params?.type && { type: props.params.type }),
             ...(props?.params?.status && { status: props.params.status }),
             ...(props?.params?.job_post_id && { job_post_id: props.params.job_post_id }),
+            ...(props?.params?.is_read !== undefined && { is_read: props.params.is_read }),
           },
         },
       );

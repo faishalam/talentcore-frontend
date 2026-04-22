@@ -1,59 +1,141 @@
 'use client';
-import { createContext, useContext } from 'react';
+import useFormPersist from 'react-hook-form-persist';
+import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import useUserById from '@/services/users/useUserById';
-import useCreateUser from '@/services/users/useCreateUser';
-import useUpdateUser from '@/services/users/useUpdateUser';
-import { userFormSchema, TUserForm } from './validator';
+import useUserCreate from '@/services/users/useUserCreate';
+import useUserUpdate from '@/services/users/useUserUpdate';
+import {
+  userCreateFormSchema,
+  userUpdateFormSchema,
+  TUserCreateForm,
+  TUserUpdateForm,
+} from './validator';
+import useGlobalContext from '@/app/(private)/hooks';
+import { useModalWarningInfo } from '@/components/atoms/modal-warning';
+
+type TUserForm = TUserCreateForm | TUserUpdateForm;
 
 const useUserDetail = () => {
-  const params = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const id = params?.id as string;
-  const isEdit = id !== 'create';
-  const form = useForm<TUserForm>({
-    resolver: zodResolver(userFormSchema),
-    defaultValues: {},
+  const { id } = useParams() as { id: string };
+  const { userFormMode: mode } = useGlobalContext();
+  const isCreate = mode === 'create';
+  const isUpdate = mode === 'update';
+  const isView = mode === 'view';
+  const modalWarningInfo = useModalWarningInfo();
+
+  const {
+    handleSubmit: handleSubmitUserForm,
+    setValue: setValueUserForm,
+    watch: watchUserForm,
+    control: controlUserForm,
+    reset: resetUserForm,
+    formState: { errors: errorsUserForm },
+  } = useForm<TUserForm>({
+    resolver: zodResolver(isCreate ? userCreateFormSchema : userUpdateFormSchema),
+    defaultValues: {
+      username: '',
+      email: '',
+      password: '',
+      role: 'editor',
+    },
   });
-  const { data: dataUserById, isPending: isLoadingUserById } = useUserById({
-    params: { id: isEdit ? id : null },
+
+  const PERSIST_KEY = 'create-user-form';
+
+  useFormPersist(PERSIST_KEY, {
+    watch: watchUserForm,
+    setValue: setValueUserForm,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+    exclude: ['password'],
   });
-  const { mutate: mutateCreateUser, isPending: isLoadingCreateUser } = useCreateUser({
+
+  const { data: dataUserById, isPending: isLoadingUserById } = useUserById(
+    isUpdate || isView ? { params: { id } } : undefined,
+  );
+
+  const { mutate: mutateCreateUser, isPending: isLoadingCreateUser } = useUserCreate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useUserList'] });
-      toast.success('User berhasil dibuat');
+      queryClient.invalidateQueries({ queryKey: ['useUserStatistics'] });
+      toast.success('User created successfully');
+      if (typeof window !== 'undefined') localStorage.removeItem(PERSIST_KEY);
       router.push('/admin/users');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
-  const { mutate: mutateUpdateUser, isPending: isLoadingUpdateUser } = useUpdateUser({
+
+  const { mutate: mutateUpdateUser, isPending: isLoadingUpdateUser } = useUserUpdate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useUserList'] });
+      queryClient.invalidateQueries({ queryKey: ['useUserStatistics'] });
       queryClient.invalidateQueries({ queryKey: ['useUserById', id] });
-      toast.success('User berhasil diperbarui');
+      toast.success('User updated successfully');
       router.push('/admin/users');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
-  const onSubmit = (data: TUserForm) => {
-    if (isEdit) mutateUpdateUser({ id, payload: data });
-    else mutateCreateUser(data);
+
+  const onSubmitUserForm = (data: TUserForm) => {
+    modalWarningInfo.open({
+      title: isCreate ? 'Create User' : 'Update User',
+      message: isCreate
+        ? 'Are you sure you want to create user ini?'
+        : 'Are you sure you want to update user ini?',
+      onConfirm: () => {
+        if (isCreate) {
+          mutateCreateUser(data as TUserCreateForm);
+        } else if (isUpdate && id) {
+          const payload: Partial<TUserUpdateForm> = { ...(data as TUserUpdateForm) };
+          if (!payload.password) delete payload.password;
+          mutateUpdateUser({ id, payload });
+        }
+      },
+    });
   };
+
+  useEffect(() => {
+    if (dataUserById && (isUpdate || isView)) {
+      resetUserForm({
+        username: dataUserById.username ?? '',
+        email: dataUserById.email ?? '',
+        password: '',
+        role: (dataUserById.role as 'admin' | 'editor') ?? 'editor',
+      });
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(PERSIST_KEY);
+      }
+    }
+  }, [dataUserById, isUpdate, isView, resetUserForm]);
+
   return {
     id,
-    isEdit,
-    form,
+    isCreate,
+    isUpdate,
+    isView,
     dataUserById,
     isLoadingUserById,
     isLoadingCreateUser,
     isLoadingUpdateUser,
-    onSubmit,
+    onSubmitUserForm,
     router,
+    mode,
+    modalWarningInfo,
+    handleSubmitUserForm,
+    setValueUserForm,
+    controlUserForm,
+    errorsUserForm,
+    watchUserForm,
   };
 };
 

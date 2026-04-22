@@ -1,56 +1,140 @@
 'use client';
-import { createContext, useContext } from 'react';
+import useFormPersist from 'react-hook-form-persist';
+import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import useGameById from '@/services/games/useGameById';
-import useCreateGame from '@/services/games/useCreateGame';
-import useUpdateGame from '@/services/games/useUpdateGame';
+import useCreateGame from '@/services/games/useGameCreate';
+import useUpdateGame from '@/services/games/useGameUpdate';
 import { gameFormSchema, TGameForm } from './validator';
+import useGlobalContext from '@/app/(private)/hooks';
+import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 
 const useGameDetail = () => {
-  const params = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const id = params?.id as string;
-  const isEdit = id !== 'create';
-  const form = useForm<TGameForm>({ resolver: zodResolver(gameFormSchema), defaultValues: {} });
-  const { data: dataGameById, isPending: isLoadingGameById } = useGameById({
-    params: { id: isEdit ? id : null },
+  const { id } = useParams() as { id: string };
+  const { gameFormMode: mode } = useGlobalContext();
+  const isUpdate = mode === 'update';
+  const isView = mode === 'view';
+  const modalWarningInfo = useModalWarningInfo();
+
+  const {
+    handleSubmit: handleSubmitGameForm,
+    setValue: setValueGameForm,
+    watch: watchGameForm,
+    control: controlGameForm,
+    reset: resetGameForm,
+    formState: { errors: errorsGameForm },
+  } = useForm<TGameForm>({
+    resolver: zodResolver(gameFormSchema),
   });
+
+  const PERSIST_KEY = 'create-game-form';
+
+  useFormPersist(PERSIST_KEY, {
+    watch: watchGameForm,
+    setValue: setValueGameForm,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+  });
+
+  const { data: dataGameById, isPending: isLoadingGameById } = useGameById(
+    isUpdate || isView ? { params: { id } } : undefined,
+  );
+
   const { mutate: mutateCreateGame, isPending: isLoadingCreateGame } = useCreateGame({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useGameList'] });
-      toast.success('Game berhasil dibuat');
+      queryClient.invalidateQueries({ queryKey: ['useTeamStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useGameStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useTalentStatistics'] });
+      toast.success('Game created successfully');
+      if (typeof window !== 'undefined') localStorage.removeItem(PERSIST_KEY);
       router.push('/admin/games');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
+
   const { mutate: mutateUpdateGame, isPending: isLoadingUpdateGame } = useUpdateGame({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useGameList'] });
       queryClient.invalidateQueries({ queryKey: ['useGameById', id] });
-      toast.success('Game berhasil diperbarui');
+      queryClient.invalidateQueries({ queryKey: ['useTeamStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useGameStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useTalentStatistics'] });
+      toast.success('Game updated successfully');
       router.push('/admin/games');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
-  const onSubmit = (data: TGameForm) => {
-    if (isEdit) mutateUpdateGame({ id, payload: data });
-    else mutateCreateGame(data);
+
+  const {
+    fields: gameRoleFields,
+    append: appendGameRole,
+    remove: removeGameRole,
+  } = useFieldArray({
+    control: controlGameForm,
+    name: 'game_roles',
+  });
+
+  const onAddGameRoleRow = () => {
+    appendGameRole({ name: '', description: '' });
   };
+
+  const onSubmitGameForm = (data: TGameForm) => {
+    modalWarningInfo.open({
+      title: mode === 'create' ? 'Create Game' : 'Update Game',
+      message:
+        mode === 'create'
+          ? 'Are you sure you want to create game ini?'
+          : 'Are you sure you want to update game ini?',
+      onConfirm: () => {
+        if (mode === 'create') {
+          mutateCreateGame(data);
+        } else if (mode === 'update' && id) {
+          mutateUpdateGame({ id, payload: data });
+        }
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (dataGameById && (mode === 'view' || mode === 'update')) {
+      resetGameForm(dataGameById as unknown as TGameForm);
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(PERSIST_KEY);
+      }
+    }
+  }, [dataGameById, mode]);
+
   return {
     id,
-    isEdit,
-    form,
+    isUpdate,
+    isView,
     dataGameById,
     isLoadingGameById,
     isLoadingCreateGame,
     isLoadingUpdateGame,
-    onSubmit,
+    onSubmitGameForm,
     router,
+    mode,
+    modalWarningInfo,
+    handleSubmitGameForm,
+    setValueGameForm,
+    controlGameForm,
+    errorsGameForm,
+    watchGameForm,
+    gameRoleFields,
+    appendGameRole,
+    removeGameRole,
+    onAddGameRoleRow,
   };
 };
 

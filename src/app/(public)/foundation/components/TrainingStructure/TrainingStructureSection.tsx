@@ -6,21 +6,21 @@ export default function TrainingStructureSection() {
   const containerRef = useReveal();
   return (
     <>
-      <section ref={containerRef} className="relative py-24 bg-[#1C1C1C] border-y border-[#2A2A2A] overflow-hidden w-screen -mx-[calc(50vw-50%)]">
+      <section ref={containerRef} className="relative py-24 bg-ignite-800 border-y border-ignite-700 overflow-hidden w-screen -mx-[calc(50vw-50%)]">
         <div className="absolute inset-0 bg-grid opacity-10"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="mb-16">
             <div className="flex items-center space-x-3 mb-4 reveal-scale">
-              <div className="w-8 h-[2px] bg-[#FF9900]"></div>
-              <span className="text-[#FF9900] text-[10px] font-black uppercase tracking-[0.3em]">
+              <div className="w-8 h-[2px] bg-ignite-secondary"></div>
+              <span className="text-ignite-secondary text-[10px] font-black uppercase tracking-[0.3em]">
                 Progression System
               </span>
             </div>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
-                TRAINING <span className="text-[#FF9900]">STRUCTURE</span>
+                TRAINING <span className="text-ignite-secondary">STRUCTURE</span>
               </h2>
-              <p className="text-[#666] max-w-md text-sm leading-relaxed">
+              <p className="text-ignite-gray-600 max-w-md text-sm leading-relaxed">
                 A tiered progression system designed to take you from a casual enthusiast to a
                 professional athlete.
               </p>

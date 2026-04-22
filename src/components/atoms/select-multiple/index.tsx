@@ -104,7 +104,7 @@ const CSelectMultiple: React.FC<TProps> = ({
                     fontSize: inputFontSize ?? '12px',
                   }}
                 >
-                  {placeholder || 'Pilih...'}
+                  {placeholder || 'Select...'}
                 </span>
               );
             }

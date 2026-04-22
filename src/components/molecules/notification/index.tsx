@@ -88,9 +88,9 @@ export default function NotificationDropdown() {
     const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
     if (diffInSeconds < 60) return 'Baru saja';
-    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} menit lalu`;
-    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} jam lalu`;
-    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} hari lalu`;
+    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
 
     return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
   };
@@ -205,12 +205,12 @@ export default function NotificationDropdown() {
             {isLoadingDataNotificationList ? (
               <div className="flex flex-col items-center justify-center p-8">
                 <CircularProgress size={40} />
-                <p className="text-sm text-gray-500 mt-3">Memuat notifikasi...</p>
+                <p className="text-sm text-gray-500 mt-3">Loading notifications...</p>
               </div>
             ) : isErrorNotificationList ? (
               <div className="flex flex-col items-center justify-center p-8 text-gray-500">
                 <NotificationIcon style={{ fontSize: '3rem' }} className="mb-2 text-red-300" />
-                <p className="text-sm">Gagal memuat notifikasi</p>
+                <p className="text-sm">Failed to load notifications</p>
                 <button
                   onClick={() => window.location.reload()}
                   className="mt-2 text-xs text-blue-600 hover:text-blue-800"

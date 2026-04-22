@@ -17,11 +17,11 @@ export default function PlayerCard() {
           <div
             key={player.id}
             onClick={() => setSelectedPlayer(player)}
-            className={`reveal ${['delay-100', 'delay-200', 'delay-300', 'delay-400'][idx % 4]} group relative bg-[#1C1C1C] border border-[#2A2A2A] overflow-hidden cursor-pointer hover:border-[#FF6B00]/40 transition-all hover-lift`}
+            className={`reveal ${['delay-100', 'delay-200', 'delay-300', 'delay-400'][idx % 4]} group relative bg-ignite-800 border border-ignite-700 overflow-hidden cursor-pointer hover:border-ignite-primary/40 transition-all hover-lift`}
           >
             {/* Corner decorations */}
-            <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#FF6B00]/20 z-10 group-hover:border-[#F5E600]/40 transition-colors"></div>
-            <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-[#FF6B00]/20 z-10 group-hover:border-[#F5E600]/40 transition-colors"></div>
+            <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-ignite-primary/20 z-10 group-hover:border-ignite-accent/40 transition-colors"></div>
+            <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-ignite-primary/20 z-10 group-hover:border-ignite-accent/40 transition-colors"></div>
 
             <div className="aspect-[4/5] overflow-hidden relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -30,18 +30,18 @@ export default function PlayerCard() {
                 alt={player.ign}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-70 group-hover:opacity-90"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-ignite-900 via-ignite-900/30 to-transparent"></div>
 
               {roleName && (
                 <div className="absolute top-3 left-3 z-10">
-                  <div className="px-2 py-1 bg-[#0A0A0A]/80 border border-[#FF6B00]/30 text-[#FF6B00] text-[8px] font-black uppercase tracking-widest">
+                  <div className="px-2 py-1 bg-ignite-900/80 border border-ignite-primary/30 text-ignite-primary text-[8px] font-black uppercase tracking-widest">
                     {roleName}
                   </div>
                 </div>
               )}
               {gameName && (
                 <div className="absolute top-3 right-3 z-10">
-                  <div className="px-2 py-1 bg-[#0A0A0A]/80 border border-[#F5E600]/20 text-[#F5E600] text-[8px] font-black uppercase tracking-widest">
+                  <div className="px-2 py-1 bg-ignite-900/80 border border-ignite-accent/20 text-ignite-accent text-[8px] font-black uppercase tracking-widest">
                     {gameName}
                   </div>
                 </div>
@@ -54,29 +54,29 @@ export default function PlayerCard() {
                   <h3 className="text-2xl font-black text-white uppercase tracking-tight leading-none mb-1 text-glow">
                     {player.ign}
                   </h3>
-                  <p className="text-[#666] text-xs font-medium">{player.fullname}</p>
+                  <p className="text-ignite-gray-600 text-xs font-medium">{player.fullname}</p>
                 </div>
                 <div className="flex gap-3">
                   <div className="text-right">
-                    <span className="text-[7px] text-[#666] font-black uppercase tracking-widest block">
+                    <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
                       KDA
                     </span>
-                    <span className="text-sm font-black text-[#F5E600]">{player.kda}</span>
+                    <span className="text-sm font-black text-ignite-accent">{player.kda}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[7px] text-[#666] font-black uppercase tracking-widest block">
+                    <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
                       WR
                     </span>
-                    <span className="text-sm font-black text-[#F5E600]">{player.winrate}%</span>
+                    <span className="text-sm font-black text-ignite-accent">{player.winrate}%</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-3 pt-3 border-t border-[#2A2A2A] flex items-center justify-between">
-                <span className="text-[8px] text-[#666] font-black uppercase tracking-widest">
+              <div className="mt-3 pt-3 border-t border-ignite-700 flex items-center justify-between">
+                <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">
                   {player.total_match} matches played
                 </span>
-                <div className="flex items-center text-[#FF6B00] text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex items-center text-ignite-primary text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                   <Eye size={10} className="mr-1" />
                   Profile
                 </div>

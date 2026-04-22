@@ -7,24 +7,15 @@ import Sidebar from '@/components/molecules/sidebar';
 
 export default function PrivateLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense>
-      <GlobalProvider>
-        <Box sx={{ display: 'flex', minHeight: '100vh' }}>
-          <Sidebar />
-          <Box
-            component="main"
-            sx={{
-              flexGrow: 1,
-              p: 3,
-              bgcolor: 'background.default',
-              minHeight: '100vh',
-              overflow: 'auto',
-            }}
-          >
-            {children}
-          </Box>
-        </Box>
-      </GlobalProvider>
-    </Suspense>
+    <GlobalProvider>
+      <div className="h-screen overflow-hidden flex ">
+        <Sidebar />
+        <div className="flex flex-col flex-1 min-w-0 ">
+          <main className="flex-1 overflow-y-auto">
+            <div className="p-6 min-h-full">{children}</div>
+          </main>
+        </div>
+      </div>
+    </GlobalProvider>
   );
 }

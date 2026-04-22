@@ -5,19 +5,19 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TTalentDetail } from './types';
 
-type TUseTalentById = {
+type TUseTalentByIdProps = {
   onSuccess?: (data: TTalentDetail) => void;
   onError?: (error: unknown) => void;
   params: {
-    id?: string | null;
+    id: string;
   };
 };
 
-const useTalentById = (props?: TUseTalentById) => {
+const useTalentById = (props?: TUseTalentByIdProps) => {
   const useTalentByIdFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TTalentDetail>>(
-        `/talents/${props?.params?.id}`,
+        `/cms/talents/${props?.params?.id}`,
       );
 
       if (response.status !== 200) return;

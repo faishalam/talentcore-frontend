@@ -10,25 +10,29 @@ module.exports = {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['var(--font-inter)', 'Arial', 'sans-serif'],
-      },
+      // fontFamily: {
+      //   // sans: ['var(--font-inter)', 'Arial', 'sans-serif'],
+      // },
       colors: {
-        slate: {
-          950: '#0A0A0A',
-          900: '#1C1C1C',
-          800: '#2A2A2A',
-          700: '#3A3A3A',
+        ignite: {
+          primary: '#FF6B00',     // Action & Logo
+          secondary: '#FF9900',   // Status & Live
+          accent: '#F5E600',      // Highlight & Text
+          900: '#0A0A0A',         // Primary Background
+          800: '#1C1C1C',         // Secondary Base
+          700: '#2A2A2A',         // Border
+          600: '#3A3A3A',         // Muted
         },
-        cyan: {
-          400: '#F5E600',
-          500: '#FF6B00',
-          600: '#E05500',
-        },
-        purple: {
-          400: '#FF9900',
-          500: '#FF9900',
-          600: '#FF6B00',
+        'ignite-gray': {
+          950: '#222222',
+          900: '#333333',
+          800: '#444444',
+          700: '#555555',
+          600: '#666666',
+          400: '#888888',
+          300: '#999999',
+          200: '#aaaaaa',
+          100: '#cccccc',
         },
       },
       animation: {

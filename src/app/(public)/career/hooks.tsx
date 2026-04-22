@@ -1,121 +1,163 @@
 'use client';
-import { createContext, useContext, useState } from 'react';
+
+import { createContext, useContext, useMemo, useState } from 'react';
 import { FieldErrors, SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import useCreateApplication from '@/services/applications/useCreateApplication';
-import useGameList from '@/services/games/useGameList';
+import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/utils/useDebounce';
-import useGameRoleList from '@/services/game-roles/useGameRoleList';
-import { applicationFormSchema, TApplicationForm } from './validator';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
+import useCreateApplication from '@/services/applications/useApplicationCreate';
+import useGameList from '@/services/games/useGameList';
+import { TGameList, TGameRole } from '@/services/games/types';
+import { applicationFormTalentSchema, applicationFormStaffSchema } from './validator';
+import type { z } from 'zod';
 
-const useTalentApplication = () => {
-  const [page, setPage] = useState<number>(1);
-  const [search, setSearch] = useState<string>('');
-  const debouncedSearch = useDebounce(search, 500);
+type TTalentForm = z.infer<typeof applicationFormTalentSchema>;
+type TStaffForm = z.infer<typeof applicationFormStaffSchema>;
+
+const useCareerApplication = () => {
+  const router = useRouter();
   const modalWarningInfo = useModalWarningInfo();
 
-  const {
-    control,
-    handleSubmit,
-    watch,
-    formState: { errors },
-    reset,
-    getValues,
-    setValue,
-    clearErrors,
-    setError,
-  } = useForm<TApplicationForm>({
-    resolver: zodResolver(applicationFormSchema),
+  const [gameSearch, setGameSearch] = useState('');
+  const debouncedGameSearch = useDebounce(gameSearch, 500);
+
+  const { data: dataGameList, isPending: isLoadingDataGameList } = useGameList({
+    params: { page: 1, limit: 50, search: debouncedGameSearch },
+  });
+
+  const gameOptions = useMemo<TGameList[]>(() => dataGameList?.data ?? [], [dataGameList]);
+
+  const talentForm = useForm<TTalentForm>({
+    resolver: zodResolver(applicationFormTalentSchema),
     mode: 'onChange',
+    defaultValues: {
+      type: 'talent',
+    },
   });
 
-  const { data: gamesData, isPending: isLoadingGamesData } = useGameList({
-    params: { page, limit: 10, search: debouncedSearch },
-  });
+  const watchedGameId = talentForm.watch('game_id');
+  const watchedRoleId = talentForm.watch('role_id');
 
-  const { data: gamesRolesData, isPending: isLoadingGamesRolesData } = useGameRoleList({
-    params: { page, limit: 10, search: debouncedSearch },
-  });
+  const selectedGame = useMemo<TGameList | null>(
+    () => gameOptions.find((g) => g.id === watchedGameId) ?? null,
+    [gameOptions, watchedGameId],
+  );
 
-  const onSubmit: SubmitHandler<TApplicationForm> = (data) => {
-    modalWarningInfo.open({
-      title: 'Konfirmasi',
-      message: (
-        <div>
-          <p>Apakah anda yakin ingin mengirim aplikasi ini?</p>
-        </div>
-      ),
-      onConfirm: () => {
-        mutateCreateApplication(data);
-      },
-    });
+  const roleOptions = useMemo<TGameRole[]>(() => selectedGame?.game_roles ?? [], [selectedGame]);
+
+  const onGameChange = (game: TGameList | null) => {
+    talentForm.setValue('game_id', game?.id ?? '', { shouldValidate: true });
+    talentForm.setValue('role_id', '', { shouldValidate: true });
   };
 
-  const onInvalid = (errors: FieldErrors<TApplicationForm>) => {
-    Object.entries(errors).forEach(([, error]) => {
-      if (error?.message) {
-        toast.error(error.message);
-      }
-    });
+  const onRoleChange = (role: TGameRole | null) => {
+    talentForm.setValue('role_id', role?.id ?? '', { shouldValidate: true });
   };
 
+  // ── Staff form ───────────────────────────────────────────────────
+  const staffForm = useForm<TStaffForm>({
+    resolver: zodResolver(applicationFormStaffSchema),
+    mode: 'onChange',
+    defaultValues: {
+      type: 'staff',
+    },
+  });
+
+  // ── Mutation ─────────────────────────────────────────────────────
   const { mutate: mutateCreateApplication, isPending: isLoadingCreateApplication } =
     useCreateApplication({
       onSuccess: () => {
         toast.success('Aplikasi berhasil dikirim');
-        reset();
+        talentForm.reset({
+          type: 'talent',
+          game_id: '',
+          role_id: '',
+          fullname: '',
+          email: '',
+          phone: '',
+          ign: '',
+          rank: '',
+          experience: '',
+        });
+        staffForm.reset({
+          type: 'staff',
+          fullname: '',
+          email: '',
+          phone: '',
+          experience: '',
+          cv_url: '',
+        });
+        router.push('/career');
       },
       onError: (error) => {
-        toast.error(error as string);
+        toast.error((error as string) ?? 'Gagal mengirim aplikasi');
       },
     });
 
+  // ── Submit handlers ──────────────────────────────────────────────
+  const onSubmitTalent: SubmitHandler<TTalentForm> = (data) => {
+    modalWarningInfo.open({
+      title: 'Konfirmasi Pengiriman',
+      message: 'Apakah anda yakin ingin mengirim aplikasi talent ini?',
+      confirmText: 'Kirim',
+      cancelText: 'Batal',
+      onConfirm: () => mutateCreateApplication({ ...data, type: 'talent' }),
+    });
+  };
+
+  const onSubmitStaff: SubmitHandler<TStaffForm> = (data) => {
+    modalWarningInfo.open({
+      title: 'Konfirmasi Pengiriman',
+      message: 'Apakah anda yakin ingin mengirim aplikasi staff ini?',
+      confirmText: 'Kirim',
+      cancelText: 'Batal',
+      onConfirm: () => mutateCreateApplication({ ...data, type: 'staff' }),
+    });
+  };
+
   return {
-    handleSubmit,
-    onSubmit,
-    onInvalid,
-    errors,
-    mutateCreateApplication,
+    // talent
+    talentForm,
+    onSubmitTalent,
+    gameOptions,
+    isLoadingDataGameList,
+    selectedGame,
+    roleOptions,
+    watchedRoleId,
+    onGameChange,
+    onRoleChange,
+    gameSearch,
+    setGameSearch,
+    // staff
+    staffForm,
+    onSubmitStaff,
+    // shared
     isLoadingCreateApplication,
-    control,
-    watch,
-    reset,
-    getValues,
-    setValue,
-    clearErrors,
-    setError,
-    gamesData,
-    isLoadingGamesData,
-    gamesRolesData,
-    isLoadingGamesRolesData,
-    search,
-    setSearch,
-    page,
-    setPage,
+    router,
   };
 };
 
-const TalentApplicationContext = createContext<ReturnType<typeof useTalentApplication> | undefined>(
+const CareerApplicationContext = createContext<ReturnType<typeof useCareerApplication> | undefined>(
   undefined,
 );
 
-export const TalentApplicationProvider: React.FC<{ children: React.ReactNode }> = ({
+export const CareerApplicationProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const value = useTalentApplication();
+  const value = useCareerApplication();
   return (
-    <TalentApplicationContext.Provider value={value}>{children}</TalentApplicationContext.Provider>
+    <CareerApplicationContext.Provider value={value}>{children}</CareerApplicationContext.Provider>
   );
 };
 
-export const useTalentApplicationContext = () => {
-  const context = useContext(TalentApplicationContext);
+export const useCareerApplicationContext = () => {
+  const context = useContext(CareerApplicationContext);
   if (context === undefined) {
-    throw new Error('TalentApplicationContext must be used within TalentApplicationProvider');
+    throw new Error('CareerApplicationContext must be used within CareerApplicationProvider');
   }
   return context;
 };
 
-export default useTalentApplicationContext;
+export default useCareerApplicationContext;

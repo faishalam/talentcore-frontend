@@ -23,14 +23,14 @@ function LightboxModal({
       <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={onClose}
-          className="absolute -top-10 right-0 text-[#888] hover:text-white text-[10px] font-black uppercase tracking-widest transition-colors"
+          className="absolute -top-10 right-0 text-ignite-gray-400 hover:text-white text-[10px] font-black uppercase tracking-widest transition-colors"
         >
           Tutup ×
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} className="w-full max-h-[80vh] object-contain" />
         {title && (
-          <p className="text-[#888] text-xs font-bold mt-3 text-center tracking-wide">{title}</p>
+          <p className="text-ignite-gray-400 text-xs font-bold mt-3 text-center tracking-wide">{title}</p>
         )}
       </div>
     </div>
@@ -77,12 +77,12 @@ export default function ImageSection() {
           {Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className={`break-inside-avoid bg-[#1C1C1C] animate-pulse ${i % 3 === 0 ? 'aspect-[4/3]' : i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-square'}`}
+              className={`break-inside-avoid bg-ignite-800 animate-pulse ${i % 3 === 0 ? 'aspect-[4/3]' : i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-square'}`}
             />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="text-center py-24 text-[#444] text-sm font-black uppercase tracking-widest">
+        <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
           Tidak ada foto
         </div>
       ) : (
@@ -93,7 +93,7 @@ export default function ImageSection() {
               <button
                 key={item.id}
                 type="button"
-                className="break-inside-avoid group relative w-full overflow-hidden bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#FF6B00]/40 transition-all block"
+                className="break-inside-avoid group relative w-full overflow-hidden bg-ignite-900 border border-ignite-700 hover:border-ignite-primary/40 transition-all block"
                 onClick={() =>
                   setLightbox({ src: item.thumbnail_url, alt: item.title, title: item.title })
                 }
@@ -114,7 +114,7 @@ export default function ImageSection() {
                   </p>
                 </div>
                 {/* Corner accent */}
-                <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-[#FF6B00]/20 group-hover:border-[#F5E600]/60 transition-colors" />
+                <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-ignite-primary/20 group-hover:border-ignite-accent/60 transition-colors" />
               </button>
             ))}
           </div>

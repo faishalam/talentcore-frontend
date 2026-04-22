@@ -3,20 +3,20 @@ import { NetworkAPIError, TResponseType } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
-import { TNewsDetail } from './types';
+import { TNewSList } from './types';
 
-type TUseNewsById = {
-  onSuccess?: (data: TNewsDetail) => void;
-  onError?: (error: unknown) => void;
+type TUseNewsByIdProps = {
+  onSuccess?: (data: TNewSList) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     id?: string | null;
   };
 };
 
-const useNewsById = (props?: TUseNewsById) => {
+const useNewsById = (props?: TUseNewsByIdProps) => {
   const useNewsByIdFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseType<TNewsDetail>>(
+      const response = await HeroServices.get<TResponseType<TNewSList>>(
         `/cms/news/${props?.params?.id}`,
       );
 

@@ -1,10 +1,5 @@
-import { Typography, Box } from '@mui/material';
+import AchievementListClient from './components/achievementListClient';
+
 export default function AchievementsPage() {
-  return (
-    <Box>
-      <Typography variant="h4" fontWeight={700}>
-        Achievement Management
-      </Typography>
-    </Box>
-  );
+  return <AchievementListClient />;
 }

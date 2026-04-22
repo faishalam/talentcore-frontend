@@ -1,59 +1,119 @@
 'use client';
-import { createContext, useContext } from 'react';
+import useFormPersist from 'react-hook-form-persist';
+import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import useSponsorById from '@/services/sponsors/useSponsorById';
-import useCreateSponsor from '@/services/sponsors/useCreateSponsor';
-import useUpdateSponsor from '@/services/sponsors/useUpdateSponsor';
+import useSponsorById from '@/services/sponsor/useSponsorById';
+import useSponsorCreate from '@/services/sponsor/useSponsorCreate';
+import useSponsorUpdate from '@/services/sponsor/useSponsorUpdate';
 import { sponsorFormSchema, TSponsorForm } from './validator';
+import useGlobalContext from '@/app/(private)/hooks';
+import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 
 const useSponsorDetail = () => {
-  const params = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const id = params?.id as string;
-  const isEdit = id !== 'create';
-  const form = useForm<TSponsorForm>({
+  const { id } = useParams() as { id: string };
+  const { sponsorFormMode: mode } = useGlobalContext();
+  const isUpdate = mode === 'update';
+  const isView = mode === 'view';
+  const modalWarningInfo = useModalWarningInfo();
+
+  const {
+    handleSubmit: handleSubmitSponsorForm,
+    setValue: setValueSponsorForm,
+    watch: watchSponsorForm,
+    control: controlSponsorForm,
+    reset: resetSponsorForm,
+    formState: { errors: errorsSponsorForm },
+  } = useForm<TSponsorForm>({
     resolver: zodResolver(sponsorFormSchema),
-    defaultValues: {},
   });
-  const { data: dataSponsorById, isPending: isLoadingSponsorById } = useSponsorById({
-    params: { id: isEdit ? id : null },
+
+  const PERSIST_KEY = 'create-sponsor-form';
+
+  useFormPersist(PERSIST_KEY, {
+    watch: watchSponsorForm,
+    setValue: setValueSponsorForm,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
   });
-  const { mutate: mutateCreateSponsor, isPending: isLoadingCreateSponsor } = useCreateSponsor({
+
+  const { data: dataSponsorById, isPending: isLoadingSponsorById } = useSponsorById(
+    isUpdate || isView ? { params: { id } } : undefined,
+  );
+
+  const { mutate: mutateCreateSponsor, isPending: isLoadingCreateSponsor } = useSponsorCreate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useSponsorList'] });
-      toast.success('Sponsor berhasil dibuat');
+      queryClient.invalidateQueries({ queryKey: ['useSponsorStatistics'] });
+      toast.success('Sponsor created successfully');
+      if (typeof window !== 'undefined') localStorage.removeItem(PERSIST_KEY);
       router.push('/admin/sponsors');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
-  const { mutate: mutateUpdateSponsor, isPending: isLoadingUpdateSponsor } = useUpdateSponsor({
+
+  const { mutate: mutateUpdateSponsor, isPending: isLoadingUpdateSponsor } = useSponsorUpdate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useSponsorList'] });
       queryClient.invalidateQueries({ queryKey: ['useSponsorById', id] });
-      toast.success('Sponsor berhasil diperbarui');
+      queryClient.invalidateQueries({ queryKey: ['useSponsorStatistics'] });
+      toast.success('Sponsor updated successfully');
       router.push('/admin/sponsors');
     },
-    onError: (error) => toast.error(error as string),
+    onError: (error) => {
+      toast.error(error?.message);
+    },
   });
-  const onSubmit = (data: TSponsorForm) => {
-    if (isEdit) mutateUpdateSponsor({ id, payload: data });
-    else mutateCreateSponsor(data);
+
+  const onSubmitSponsorForm = (data: TSponsorForm) => {
+    modalWarningInfo.open({
+      title: mode === 'create' ? 'Create Sponsor' : 'Update Sponsor',
+      message:
+        mode === 'create'
+          ? 'Are you sure you want to create sponsor ini?'
+          : 'Are you sure you want to update sponsor ini?',
+      onConfirm: () => {
+        if (mode === 'create') {
+          mutateCreateSponsor(data);
+        } else if (mode === 'update' && id) {
+          mutateUpdateSponsor({ id, payload: data });
+        }
+      },
+    });
   };
+
+  useEffect(() => {
+    if (dataSponsorById && (mode === 'view' || mode === 'update')) {
+      resetSponsorForm(dataSponsorById as unknown as TSponsorForm);
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(PERSIST_KEY);
+      }
+    }
+  }, [dataSponsorById, mode]);
+
   return {
     id,
-    isEdit,
-    form,
+    isUpdate,
+    isView,
     dataSponsorById,
     isLoadingSponsorById,
     isLoadingCreateSponsor,
     isLoadingUpdateSponsor,
-    onSubmit,
+    onSubmitSponsorForm,
     router,
+    mode,
+    modalWarningInfo,
+    handleSubmitSponsorForm,
+    setValueSponsorForm,
+    controlSponsorForm,
+    errorsSponsorForm,
+    watchSponsorForm,
   };
 };
 

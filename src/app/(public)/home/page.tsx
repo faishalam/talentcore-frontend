@@ -13,7 +13,7 @@ export default function HomePage() {
     return (
       <div className="flex items-center justify-center h-screen">
         <svg
-          className="animate-spin h-10 w-10 text-[#FF6B00]"
+          className="animate-spin h-10 w-10 text-ignite-primary"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"

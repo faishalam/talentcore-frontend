@@ -33,9 +33,9 @@ export default function VideoSection() {
                 target="_blank"
                 key={item?.id}
                 rel="noopener noreferrer"
-                className="group relative block bg-[#1C1C1C] border border-[#2A2A2A] hover:border-[#FF6B00]/30 hover-lift transition-all overflow-hidden"
+                className="group relative block bg-ignite-800 border border-ignite-700 hover:border-ignite-primary/30 hover-lift transition-all overflow-hidden"
               >
-                <div className="relative aspect-video overflow-hidden bg-[#0A0A0A]">
+                <div className="relative aspect-video overflow-hidden bg-ignite-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.thumbnail_url}
@@ -43,21 +43,21 @@ export default function VideoSection() {
                     className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-[#FF6B00]/90 flex items-center justify-center group-hover:bg-[#FF6B00] group-hover:scale-110 transition-all shadow-lg">
+                    <div className="w-12 h-12 rounded-full bg-ignite-primary/90 flex items-center justify-center group-hover:bg-ignite-primary group-hover:scale-110 transition-all shadow-lg">
                       <Play size={20} className="text-white fill-white ml-1" />
                     </div>
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C] via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-ignite-800 via-transparent to-transparent"></div>
                 </div>
                 <div className="p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] text-[#666]">{formatDate(item.created_at)}</span>
+                    <span className="text-[10px] text-ignite-gray-600">{formatDate(item.created_at)}</span>
                     <ExternalLink
                       size={10}
-                      className="text-[#444] group-hover:text-[#FF6B00] transition-colors"
+                      className="text-ignite-gray-800 group-hover:text-ignite-primary transition-colors"
                     />
                   </div>
-                  <h3 className="text-white font-bold text-xs leading-snug line-clamp-2 group-hover:text-[#F5E600] transition-colors">
+                  <h3 className="text-white font-bold text-xs leading-snug line-clamp-2 group-hover:text-ignite-accent transition-colors">
                     {item.title}
                   </h3>
                 </div>

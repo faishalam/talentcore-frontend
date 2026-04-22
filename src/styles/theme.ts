@@ -1,31 +1,32 @@
 'use client';
 
 import { createTheme } from '@mui/material/styles';
+import { brandColors } from '@/utils/colors';
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1E40AF',
-      light: '#3B82F6',
-      dark: '#1E3A8A',
+      main: brandColors.primary,
+      light: brandColors.secondary,
+      dark: '#E05500',
     },
     secondary: {
-      main: '#7C3AED',
-      light: '#A78BFA',
-      dark: '#5B21B6',
+      main: brandColors.secondary,
+      light: brandColors.accent,
+      dark: brandColors.primary,
     },
     error: {
       main: '#DC2626',
     },
     warning: {
-      main: '#F59E0B',
+      main: brandColors.accent,
     },
     success: {
       main: '#10B981',
     },
     background: {
-      default: '#F8FAFC',
-      paper: '#FFFFFF',
+      default: brandColors.bg,
+      paper: brandColors.surface,
     },
   },
   typography: {

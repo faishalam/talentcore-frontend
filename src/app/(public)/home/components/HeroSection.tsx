@@ -13,27 +13,27 @@ export default function HeroSection() {
     <>
       <section
         ref={containerRef}
-        className="relative min-h-svh flex items-start lg:items-center overflow-hidden bg-[#0A0A0A] w-screen -mx-[calc(50vw-50%)]"
+        className="relative min-h-svh flex items-start lg:items-center overflow-hidden bg-ignite-900 w-screen -mx-[calc(50vw-50%)]"
       >
         <div className="absolute inset-0 bg-grid"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FF6B00]/5 via-transparent to-[#0A0A0A]"></div>
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF6B00]/5 blur-[150px] rounded-full"></div>
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F5E600]/5 blur-[120px] rounded-full"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-ignite-primary/5 via-transparent to-ignite-900"></div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-ignite-primary/5 blur-[150px] rounded-full"></div>
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-ignite-accent/5 blur-[120px] rounded-full"></div>
 
-        <div className="absolute top-32 left-8 w-[1px] h-32 bg-gradient-to-b from-[#F5E600]/30 to-transparent hidden lg:block"></div>
-        <div className="absolute top-32 left-8 w-16 h-[1px] bg-gradient-to-r from-[#F5E600]/30 to-transparent hidden lg:block"></div>
-        <div className="absolute bottom-12 right-8 w-[1px] h-32 bg-gradient-to-t from-[#FF6B00]/30 to-transparent hidden lg:block"></div>
-        <div className="absolute bottom-12 right-8 w-16 h-[1px] bg-gradient-to-l from-[#FF6B00]/30 to-transparent hidden lg:block"></div>
+        <div className="absolute top-32 left-8 w-[1px] h-32 bg-gradient-to-b from-ignite-accent/30 to-transparent hidden lg:block"></div>
+        <div className="absolute top-32 left-8 w-16 h-[1px] bg-gradient-to-r from-ignite-accent/30 to-transparent hidden lg:block"></div>
+        <div className="absolute bottom-12 right-8 w-[1px] h-32 bg-gradient-to-t from-ignite-primary/30 to-transparent hidden lg:block"></div>
+        <div className="absolute bottom-12 right-8 w-16 h-[1px] bg-gradient-to-l from-ignite-primary/30 to-transparent hidden lg:block"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col gap-10 md:gap-16 lg:gap-24 items-center w-full py-12 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             <div className="space-y-4 w-full">
-              <div className="inline-flex items-center space-x-3 px-4 py-2 bg-[#1C1C1C] border border-[#F5E600]/20 clip-corner reveal-scale">
+              <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-accent/20 clip-corner reveal-scale">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF9900] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF9900]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ignite-secondary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-ignite-secondary"></span>
                 </span>
-                <span className="text-[#FF9900] text-[10px] font-black uppercase tracking-[0.2em]">
+                <span className="text-ignite-secondary text-[10px] font-black uppercase tracking-[0.2em]">
                   Season 2026 Active
                 </span>
               </div>
@@ -42,14 +42,14 @@ export default function HeroSection() {
                 {landingHomeData?.headlines?.[0]?.title}
               </h1>
 
-              <p className="text-[#888] max-w-lg md:max-w-none lg:max-w-lg leading-relaxed text-lg reveal delay-100">
+              <p className="text-ignite-gray-400 max-w-lg md:max-w-none lg:max-w-lg leading-relaxed text-lg reveal delay-100">
                 {landingHomeData?.headlines?.[0]?.description}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 reveal delay-200">
                 <Link
                   href="/career"
-                  className="group px-8 py-4 bg-gradient-to-r from-[#FF6B00] to-[#FF9900] text-[#0A0A0A] clip-corner-lg font-black text-sm uppercase tracking-wider transition-all hover:shadow-lg hover:shadow-[#FF6B00]/20 flex items-center justify-center space-x-3"
+                  className="group px-8 py-4 bg-gradient-to-r from-ignite-primary to-ignite-secondary text-ignite-900 clip-corner-lg font-black text-sm uppercase tracking-wider transition-all hover:shadow-lg hover:shadow-ignite-primary/20 flex items-center justify-center space-x-3"
                 >
                   <Crosshair size={18} />
                   <span>Join As Talent</span>
@@ -60,38 +60,38 @@ export default function HeroSection() {
                 </Link>
                 <Link
                   href="/foundation"
-                  className="px-8 py-4 bg-[#1C1C1C] border border-[#2A2A2A] hover:border-[#F5E600]/30 text-white clip-corner-lg font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
+                  className="px-8 py-4 bg-ignite-800 border border-ignite-700 hover:border-ignite-accent/30 text-white clip-corner-lg font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
                 >
-                  <Flame size={16} className="text-[#FF6B00]" />
+                  <Flame size={16} className="text-ignite-primary" />
                   <span>Our Mission</span>
                 </Link>
               </div>
             </div>
 
             <div className="relative hidden lg:block reveal-right delay-200">
-              <div className="relative clip-corner-lg overflow-hidden border border-[#2A2A2A]">
+              <div className="relative clip-corner-lg overflow-hidden border border-ignite-700">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={landingHomeData?.headlines?.[0]?.photo_url}
                   alt="Talent Training"
                   className="w-full h-[500px] object-cover opacity-60 hover:opacity-80 transition-all duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/30 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-ignite-900 via-ignite-900/30 to-transparent"></div>
 
                 <div className="absolute top-4 left-4 flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-[#FF9900] rounded-full animate-pulse"></div>
-                  <span className="text-[#FF9900] text-[9px] font-black uppercase tracking-widest">
+                  <div className="w-2 h-2 bg-ignite-secondary rounded-full animate-pulse"></div>
+                  <span className="text-ignite-secondary text-[9px] font-black uppercase tracking-widest">
                     Live Feed
                   </span>
                 </div>
-                <div className="absolute top-4 right-4 text-[#666] text-[9px] font-mono">
+                <div className="absolute top-4 right-4 text-ignite-gray-600 text-[9px] font-mono">
                   SYS://TALENTCORE_v3.2
                 </div>
 
                 <div className="absolute bottom-8 left-0 right-0 p-6">
                   <div className="flex items-center space-x-2 mb-3">
-                    <Trophy className="text-[#F5E600]" size={18} />
-                    <span className="text-[#F5E600] font-black uppercase tracking-widest text-[10px]">
+                    <Trophy className="text-ignite-accent" size={18} />
+                    <span className="text-ignite-accent font-black uppercase tracking-widest text-[10px]">
                       TalentCore
                     </span>
                   </div>
@@ -101,13 +101,13 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="absolute -bottom-10 -left-8 bg-[#1C1C1C] border border-[#F5E600]/20 p-5 clip-corner z-20 glow-pulse max-w-[260px]">
+              <div className="absolute -bottom-10 -left-8 bg-ignite-800 border border-ignite-accent/20 p-5 clip-corner z-20 glow-pulse max-w-[260px]">
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-[#FF6B00] to-[#F5E600] clip-corner flex items-center justify-center">
-                    <Trophy className="text-[#0A0A0A]" size={16} />
+                  <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner flex items-center justify-center">
+                    <Trophy className="text-ignite-900" size={16} />
                   </div>
                   <div>
-                    <p className="text-[9px] text-[#FF9900] uppercase font-black tracking-[0.2em]">
+                    <p className="text-[9px] text-ignite-secondary uppercase font-black tracking-[0.2em]">
                       Esports
                     </p>
                     <p className="text-sm font-black text-white tracking-tight leading-tight line-clamp-2">

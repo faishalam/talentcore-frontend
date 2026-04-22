@@ -3,8 +3,8 @@ import { createContext, useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import useInquiriesCreate from '@/services/inquiries/useInquiriesCreate';
 import { contactFormSchema, TContactForm } from './validator';
-import useCreateInquiry from '@/services/inquiries/useCreateInquiry';
 
 const useContactPublic = () => {
   const form = useForm<TContactForm>({
@@ -12,19 +12,17 @@ const useContactPublic = () => {
     defaultValues: {
       name: '',
       email: '',
-      subject: '',
       message: '',
     },
   });
 
-  const { mutate: mutateCreateInquiry, isPending: isSubmitting } = useCreateInquiry({
+  const { mutate: mutateCreateInquiry, isPending: isLoadingCreateInquiry } = useInquiriesCreate({
     onSuccess: () => {
       toast.success('Pesan berhasil dikirim! Kami akan segera menghubungi Anda.');
       form.reset();
     },
     onError: (error) => {
-      const err = error as { message?: string };
-      toast.error(err?.message ?? 'Terjadi kesalahan, coba lagi.');
+      toast.error((error?.message as string) ?? 'Terjadi kesalahan, coba lagi.');
     },
   });
 
@@ -34,7 +32,7 @@ const useContactPublic = () => {
 
   return {
     form,
-    isSubmitting,
+    isLoadingCreateInquiry,
     onSubmit,
   };
 };

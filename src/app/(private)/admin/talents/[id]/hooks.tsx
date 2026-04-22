@@ -1,78 +1,139 @@
 'use client';
-
-import { createContext, useContext } from 'react';
+import useFormPersist from 'react-hook-form-persist';
+import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import useTalentById from '@/services/talents/useTalentById';
-import useCreateTalent from '@/services/talents/useCreateTalent';
-import useUpdateTalent from '@/services/talents/useUpdateTalent';
+import useTalentCreate from '@/services/talents/useTalentCreate';
+import useTalentUpdate from '@/services/talents/useTalentUpdate';
 import { talentFormSchema, TTalentForm } from './validator';
+import useGlobalContext from '@/app/(private)/hooks';
+import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 
 const useTalentDetail = () => {
-  const params = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const id = params?.id as string;
-  const isEdit = id !== 'create';
+  const modalWarningInfo = useModalWarningInfo();
+  const { id } = useParams() as { id: string };
+  const { talentFormMode: mode } = useGlobalContext();
+  const isUpdate = mode === 'update';
 
-  const form = useForm<TTalentForm>({
+  const {
+    handleSubmit: handleSubmitTalentForm,
+    setValue: setValuleTalentForm,
+    watch: watchTalentForm,
+    control: controlTalentForm,
+    reset: resetTalentForm,
+    formState: { errors: errorsTalentForm },
+  } = useForm<TTalentForm>({
     resolver: zodResolver(talentFormSchema),
-    defaultValues: {
-      ign: '',
-      rank: '',
-      bio: '',
-      is_active: true,
-    },
   });
 
-  const { data: dataTalentById, isPending: isLoadingTalentById } = useTalentById({
-    params: { id: isEdit ? id : null },
+  const PERSIST_KEY = 'create-talent-form';
+
+  useFormPersist(PERSIST_KEY, {
+    watch: watchTalentForm,
+    setValue: setValuleTalentForm,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
   });
 
-  const { mutate: mutateCreateTalent, isPending: isLoadingCreateTalent } = useCreateTalent({
+  const isView = mode === 'view';
+
+  const { data: dataTalentById, isPending: isLoadingTalentById } = useTalentById(
+    isUpdate || isView ? { params: { id } } : undefined,
+  );
+
+  const { mutate: mutateTalentCreate, isPending: isLoadingTalentCreate } = useTalentCreate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useTalentList'] });
-      toast.success('Talent berhasil dibuat');
+      queryClient.invalidateQueries({ queryKey: ['useTeamStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useGameStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useTalentStatistics'] });
+      toast.success('Talent created successfully');
+      if (typeof window !== 'undefined') localStorage.removeItem(PERSIST_KEY);
       router.push('/admin/talents');
     },
     onError: (error) => {
-      toast.error(error as string);
+      toast.error(error?.message);
     },
   });
 
-  const { mutate: mutateUpdateTalent, isPending: isLoadingUpdateTalent } = useUpdateTalent({
+  const { mutate: mutateUpdateTalent, isPending: isLoadingUpdateTalent } = useTalentUpdate({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useTalentList'] });
       queryClient.invalidateQueries({ queryKey: ['useTalentById', id] });
-      toast.success('Talent berhasil diperbarui');
+      queryClient.invalidateQueries({ queryKey: ['useTeamStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useGameStatistics'] });
+      queryClient.invalidateQueries({ queryKey: ['useTalentStatistics'] });
+      toast.success('Talent updated successfully');
       router.push('/admin/talents');
     },
     onError: (error) => {
-      toast.error(error as string);
+      toast.error(error?.message);
     },
   });
 
-  const onSubmit = (data: TTalentForm) => {
-    if (isEdit) {
-      mutateUpdateTalent({ id, payload: data });
-    } else {
-      mutateCreateTalent(data);
-    }
+  const {
+    fields: achievementFields,
+    append: appendAchievement,
+    remove: removeAchievement,
+  } = useFieldArray({
+    control: controlTalentForm,
+    name: 'achievements',
+  });
+
+  const onAddAchievementRow = () => {
+    appendAchievement({ title: '', description: '' });
   };
 
+  const onSubmitTalentForm = (data: TTalentForm) => {
+    modalWarningInfo.open({
+      title: mode === 'create' ? 'Create Talent' : 'Update Talent',
+      message:
+        mode === 'create'
+          ? 'Are you sure you want to create talent ini?'
+          : 'Are you sure you want to update talent ini?',
+      onConfirm: () => {
+        if (mode === 'create') {
+          mutateTalentCreate(data);
+        } else if (mode === 'update' && id) {
+          mutateUpdateTalent({ id, payload: data });
+        }
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (dataTalentById && (mode === 'view' || mode === 'update')) {
+      resetTalentForm(dataTalentById as unknown as TTalentForm);
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(PERSIST_KEY);
+      }
+    }
+  }, [dataTalentById, mode]);
   return {
     id,
-    isEdit,
-    form,
+    isUpdate,
     dataTalentById,
     isLoadingTalentById,
-    isLoadingCreateTalent,
+    isLoadingTalentCreate,
     isLoadingUpdateTalent,
-    onSubmit,
+    onSubmitTalentForm,
     router,
+    mode,
+    handleSubmitTalentForm,
+    setValuleTalentForm,
+    controlTalentForm,
+    errorsTalentForm,
+    watchTalentForm,
+    // Achievement useFieldArray
+    achievementFields,
+    appendAchievement,
+    removeAchievement,
+    onAddAchievementRow,
   };
 };
 

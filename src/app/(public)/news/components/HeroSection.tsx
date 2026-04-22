@@ -12,34 +12,34 @@ export default function HeroSection() {
   return (
     <>
       <div className="relative z-10 pt-v pb-0">
-        <div className="inline-flex items-center space-x-3 px-4 py-2 bg-[#1C1C1C] border border-[#FF6B00]/20 clip-corner mb-8 reveal-scale">
-          <Newspaper size={12} className="text-[#FF6B00]" />
-          <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.2em]">
+        <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-primary/20 clip-corner mb-8 reveal-scale">
+          <Newspaper size={12} className="text-ignite-primary" />
+          <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
             Media Center
           </span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-4 reveal">
           NEWS &amp;
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#F5E600] to-[#FF9900]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-primary via-ignite-accent to-ignite-secondary">
             MEDIA
           </span>
         </h1>
-        <p className="text-[#888] max-w-xl text-base mb-12 reveal delay-100">
+        <p className="text-ignite-gray-400 max-w-xl text-base mb-12 reveal delay-100">
           Stay updated with the latest news, training highlights, gallery, and video content from
           TalentCore Esports Foundation.
         </p>
 
         {/* Tab Switcher */}
-        <div className="flex items-center border-b border-[#2A2A2A] reveal delay-200">
+        <div className="flex items-center border-b border-ignite-700 reveal delay-200">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-6 py-3 text-xs font-black uppercase tracking-widest transition-all border-b-2 -mb-[1px] ${
                 activeTab === tab.id
-                  ? 'text-[#F5E600] border-[#F5E600]'
-                  : 'text-[#666] border-transparent hover:text-white'
+                  ? 'text-ignite-accent border-ignite-accent'
+                  : 'text-ignite-gray-600 border-transparent hover:text-white'
               }`}
             >
               {tab.icon}

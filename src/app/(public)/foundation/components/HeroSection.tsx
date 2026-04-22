@@ -9,27 +9,27 @@ export default function HeroSection() {
     <>
       <section
         ref={containerRef}
-        className="relative py-24 bg-[#1C1C1C] border-b border-[#2A2A2A] overflow-hidden w-screen -mx-[calc(50vw-50%)]"
+        className="relative py-24 bg-ignite-800 border-b border-ignite-700 overflow-hidden w-screen -mx-[calc(50vw-50%)]"
       >
         <div className="absolute inset-0 bg-grid opacity-10"></div>
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#FF6B00]/5 blur-[120px] rounded-full"></div>
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-ignite-primary/5 blur-[120px] rounded-full"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <div className="flex items-center space-x-3 mb-6 reveal-scale">
-              <div className="w-8 h-[2px] bg-[#FF6B00]"></div>
-              <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.3em]">
+              <div className="w-8 h-[2px] bg-ignite-primary"></div>
+              <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
                 About the Foundation
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] tracking-tighter mb-8 reveal">
               {landingFoundationData?.headline?.title}
               <br />
-              <span className="text-[#F5E600]">
+              <span className="text-ignite-accent">
                 {landingFoundationData?.headline?.title_highlight}
               </span>
             </h1>
-            <p className="text-lg text-[#888] leading-relaxed mb-12 max-w-2xl reveal delay-100">
+            <p className="text-lg text-ignite-gray-400 leading-relaxed mb-12 max-w-2xl reveal delay-100">
               {landingFoundationData?.headline?.description}
             </p>
 
@@ -42,12 +42,12 @@ export default function HeroSection() {
               ].map((stat, idx) => (
                 <div
                   key={idx}
-                  className={`bg-[#0A0A0A] border border-[#2A2A2A] px-6 py-4 clip-corner reveal ${['delay-100', 'delay-200', 'delay-300'][idx]}`}
+                  className={`bg-ignite-900 border border-ignite-700 px-6 py-4 clip-corner reveal ${['delay-100', 'delay-200', 'delay-300'][idx]}`}
                 >
                   <p className="text-2xl font-black text-white tracking-tight mb-0.5">
                     {stat.value}
                   </p>
-                  <p className="text-[8px] text-[#FF6B00] uppercase tracking-[0.2em] font-black">
+                  <p className="text-[8px] text-ignite-primary uppercase tracking-[0.2em] font-black">
                     {stat.label}
                   </p>
                 </div>

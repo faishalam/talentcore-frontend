@@ -1,21 +1,14 @@
-import Cookies from 'js-cookie';
+import Axios from 'axios';
 
-let accessToken: string | null = null;
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
-export const authServices = {
-  getAccessToken: (): string | null => {
-    return accessToken;
+export const AuthServices = Axios.create({
+  baseURL: baseURL,
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
   },
+  withCredentials: false,
+});
 
-  setAccessToken: (token: string) => {
-    accessToken = token;
-  },
-
-  clearAccessToken: () => {
-    accessToken = null;
-  },
-
-  getRefreshTokenExists: (): boolean => {
-    return !!Cookies.get('refreshToken');
-  },
-};
+AuthServices.interceptors.response.use((response) => response);

@@ -27,7 +27,7 @@ const useAchievementDetail = () => {
     useCreateAchievement({
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['useAchievementList'] });
-        toast.success('Achievement berhasil dibuat');
+        toast.success('Achievement created successfully');
         router.push('/admin/achievements');
       },
       onError: (error) => toast.error(error as string),
@@ -37,7 +37,7 @@ const useAchievementDetail = () => {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['useAchievementList'] });
         queryClient.invalidateQueries({ queryKey: ['useAchievementById', id] });
-        toast.success('Achievement berhasil diperbarui');
+        toast.success('Achievement updated successfully');
         router.push('/admin/achievements');
       },
       onError: (error) => toast.error(error as string),

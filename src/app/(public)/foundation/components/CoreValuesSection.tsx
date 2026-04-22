@@ -9,19 +9,19 @@ export default function CoreValuesSection() {
   const { landingFoundationData } = useFoundationPublicContext();
   return (
     <>
-      <section ref={containerRef} className="relative py-24 bg-[#0A0A0A] overflow-hidden">
+      <section ref={containerRef} className="relative py-24 bg-ignite-900 overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-20"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16 reveal">
             <div className="flex items-center justify-center space-x-3 mb-4">
-              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
-              <span className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em]">
+              <div className="w-8 h-[2px] bg-ignite-accent"></div>
+              <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
                 Our DNA
               </span>
-              <div className="w-8 h-[2px] bg-[#F5E600]"></div>
+              <div className="w-8 h-[2px] bg-ignite-accent"></div>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase mb-4 tracking-tight">
-              CORE <span className="text-[#FF6B00]">VALUES</span>
+              CORE <span className="text-ignite-primary">VALUES</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -38,24 +38,24 @@ export default function OfficesClient() {
   const futureOffices = officesDataList?.future ?? [];
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-[#0A0A0A]">
+    <div ref={containerRef} className="relative min-h-screen bg-ignite-900">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
 
       <div className="relative z-10 pt-24 pb-16">
-        <div className="inline-flex items-center space-x-3 px-4 py-2 bg-[#1C1C1C] border border-[#FF6B00]/20 clip-corner mb-8 reveal-scale">
-          <Building2 size={12} className="text-[#FF6B00]" />
-          <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.2em]">
+        <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-primary/20 clip-corner mb-8 reveal-scale">
+          <Building2 size={12} className="text-ignite-primary" />
+          <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
             Our Locations
           </span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-4 reveal">
           OFFICE
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#F5E600] to-[#FF9900]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-primary via-ignite-accent to-ignite-secondary">
             NETWORK
           </span>
         </h1>
-        <p className="text-[#888] max-w-xl text-base reveal delay-100">
+        <p className="text-ignite-gray-400 max-w-xl text-base reveal delay-100">
           TalentCore berkembang ke seluruh Indonesia, mulai dari Head Office Jakarta hingga rencana
           ekspansi nasional.
         </p>
@@ -64,11 +64,11 @@ export default function OfficesClient() {
       {isLoadingOfficesDataList ? (
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 mb-24 animate-pulse">
           {Array.from({ length: 2 }).map((_, idx) => (
-            <div key={idx} className="bg-[#1C1C1C] border border-[#2A2A2A] p-6 space-y-3">
-              <div className="h-4 bg-[#2A2A2A] w-1/2" />
-              <div className="h-3 bg-[#2A2A2A] w-4/5" />
-              <div className="h-3 bg-[#2A2A2A] w-3/5" />
-              <div className="h-12 bg-[#2A2A2A] w-full" />
+            <div key={idx} className="bg-ignite-800 border border-ignite-700 p-6 space-y-3">
+              <div className="h-4 bg-ignite-700 w-1/2" />
+              <div className="h-3 bg-ignite-700 w-4/5" />
+              <div className="h-3 bg-ignite-700 w-3/5" />
+              <div className="h-12 bg-ignite-700 w-full" />
             </div>
           ))}
         </div>
@@ -76,30 +76,30 @@ export default function OfficesClient() {
         <>
           <div className="relative z-10 mb-24">
             <div className="flex items-center gap-4 mb-10 reveal">
-              <div className="h-[1px] flex-1 bg-gradient-to-r from-[#FF6B00]/40 to-transparent"></div>
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-[#FF6B00]">
+              <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-primary/40 to-transparent"></div>
+              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-ignite-primary">
                 Active Offices
               </h2>
-              <div className="h-[1px] flex-1 bg-gradient-to-l from-[#FF6B00]/40 to-transparent"></div>
+              <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-primary/40 to-transparent"></div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {activeOffices.map((office, idx) => (
                 <div
                   key={office.id}
-                  className={`group relative bg-[#1C1C1C] border border-[#2A2A2A] hover:border-[#FF6B00]/40 transition-all overflow-hidden ${
+                  className={`group relative bg-ignite-800 border border-ignite-700 hover:border-ignite-primary/40 transition-all overflow-hidden ${
                     idx % 2 === 0 ? 'reveal-left' : 'reveal-right delay-100'
                   }`}
                 >
-                  <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#FF6B00]/10 group-hover:border-[#FF6B00]/40 transition-colors"></div>
-                  <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#FF6B00]/10 group-hover:border-[#FF6B00]/40 transition-colors"></div>
-                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#FF6B00]/5 blur-[40px] rounded-full group-hover:bg-[#FF6B00]/10 transition-all"></div>
+                  <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-ignite-primary/10 group-hover:border-ignite-primary/40 transition-colors"></div>
+                  <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-ignite-primary/10 group-hover:border-ignite-primary/40 transition-colors"></div>
+                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-ignite-primary/5 blur-[40px] rounded-full group-hover:bg-ignite-primary/10 transition-all"></div>
 
-                  <div className="px-6 pt-6 pb-4 border-b border-[#2A2A2A]">
+                  <div className="px-6 pt-6 pb-4 border-b border-ignite-700">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         {office.is_head_office && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FF6B00]/10 border border-[#FF6B00]/30 text-[#FF6B00] text-[9px] font-black uppercase tracking-widest mb-3">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-ignite-primary/10 border border-ignite-primary/30 text-ignite-primary text-[9px] font-black uppercase tracking-widest mb-3">
                             <Zap size={9} fill="currentColor" /> Head Office
                           </span>
                         )}
@@ -107,29 +107,29 @@ export default function OfficesClient() {
                           {office.name}
                         </h3>
                       </div>
-                      <div className="w-10 h-10 bg-gradient-to-br from-[#FF6B00]/20 to-[#F5E600]/10 clip-corner flex items-center justify-center flex-shrink-0">
-                        <Building2 size={18} className="text-[#FF6B00]" />
+                      <div className="w-10 h-10 bg-gradient-to-br from-ignite-primary/20 to-ignite-accent/10 clip-corner flex items-center justify-center flex-shrink-0">
+                        <Building2 size={18} className="text-ignite-primary" />
                       </div>
                     </div>
                   </div>
 
                   <div className="p-6 space-y-4 relative z-10">
                     <div className="flex items-start gap-3">
-                      <MapPin size={13} className="text-[#FF6B00] mt-0.5 flex-shrink-0" />
+                      <MapPin size={13} className="text-ignite-primary mt-0.5 flex-shrink-0" />
                       <div>
                         {office.address && (
                           <p className="text-white text-sm font-medium">{office.address}</p>
                         )}
-                        <p className="text-[#888] text-xs">{office.city}</p>
+                        <p className="text-ignite-gray-400 text-xs">{office.city}</p>
                       </div>
                     </div>
 
                     {office.phone && (
                       <div className="flex items-center gap-3">
-                        <Phone size={13} className="text-[#888] flex-shrink-0" />
+                        <Phone size={13} className="text-ignite-gray-400 flex-shrink-0" />
                         <a
                           href={`tel:${office.phone}`}
-                          className="text-[#ccc] text-sm hover:text-white transition-colors"
+                          className="text-ignite-gray-100 text-sm hover:text-white transition-colors"
                         >
                           {office.phone}
                         </a>
@@ -138,17 +138,17 @@ export default function OfficesClient() {
 
                     {office.email && (
                       <div className="flex items-center gap-3">
-                        <Mail size={13} className="text-[#888] flex-shrink-0" />
+                        <Mail size={13} className="text-ignite-gray-400 flex-shrink-0" />
                         <a
                           href={`mailto:${office.email}`}
-                          className="text-[#ccc] text-sm hover:text-[#F5E600] transition-colors"
+                          className="text-ignite-gray-100 text-sm hover:text-ignite-accent transition-colors"
                         >
                           {office.email}
                         </a>
                       </div>
                     )}
 
-                    <p className="text-[#666] text-xs leading-relaxed border-t border-[#2A2A2A] pt-4">
+                    <p className="text-ignite-gray-600 text-xs leading-relaxed border-t border-ignite-700 pt-4">
                       {office.description}
                     </p>
 
@@ -156,7 +156,7 @@ export default function OfficesClient() {
                       href={getMapsUrl(office.lat, office.lng, office.address, office.city)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-[#FF6B00] text-[10px] font-black uppercase tracking-widest hover:gap-3 transition-all mt-2"
+                      className="flex items-center gap-2 text-ignite-primary text-[10px] font-black uppercase tracking-widest hover:gap-3 transition-all mt-2"
                     >
                       Open in Google Maps <ChevronRight size={10} />
                     </a>
@@ -169,11 +169,11 @@ export default function OfficesClient() {
           {headOffice && (
             <div className="relative z-10 mb-24">
               <div className="flex items-center gap-4 mb-8 reveal">
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-[#F5E600]/40 to-transparent"></div>
-                <h2 className="text-xs font-black uppercase tracking-[0.3em] text-[#F5E600]">
+                <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-accent/40 to-transparent"></div>
+                <h2 className="text-xs font-black uppercase tracking-[0.3em] text-ignite-accent">
                   Head Office - {headOffice.city}
                 </h2>
-                <div className="h-[1px] flex-1 bg-gradient-to-l from-[#F5E600]/40 to-transparent"></div>
+                <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-accent/40 to-transparent"></div>
               </div>
               <a
                 href={getMapsUrl(
@@ -184,22 +184,22 @@ export default function OfficesClient() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block border border-[#2A2A2A] overflow-hidden reveal delay-100 bg-gradient-to-r from-[#1C1C1C] to-[#0F0F0F] p-8 hover:border-[#F5E600]/40 transition-colors"
+                className="relative block border border-ignite-700 overflow-hidden reveal delay-100 bg-gradient-to-r from-ignite-800 to-[#0F0F0F] p-8 hover:border-ignite-accent/40 transition-colors"
               >
-                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#F5E600]/20 z-10"></div>
-                <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#F5E600]/20 z-10"></div>
-                <p className="text-[#F5E600] text-[10px] uppercase font-black tracking-widest mb-2">
+                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-ignite-accent/20 z-10"></div>
+                <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-ignite-accent/20 z-10"></div>
+                <p className="text-ignite-accent text-[10px] uppercase font-black tracking-widest mb-2">
                   Open map location
                 </p>
                 <h3 className="text-white text-2xl font-black uppercase tracking-tight mb-2">
                   {headOffice.name}
                 </h3>
-                <p className="text-[#888] text-sm">{headOffice.address ?? headOffice.city}</p>
+                <p className="text-ignite-gray-400 text-sm">{headOffice.address ?? headOffice.city}</p>
               </a>
 
-              <div className="relative border border-[#2A2A2A] overflow-hidden reveal delay-100 mt-6">
-                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#F5E600]/20 z-10"></div>
-                <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#F5E600]/20 z-10"></div>
+              <div className="relative border border-ignite-700 overflow-hidden reveal delay-100 mt-6">
+                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-ignite-accent/20 z-10"></div>
+                <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-ignite-accent/20 z-10"></div>
                 <iframe
                   src={getMapsEmbedUrl(
                     headOffice.lat,
@@ -219,47 +219,47 @@ export default function OfficesClient() {
             </div>
           )}
 
-          <div className="relative z-10 w-screen -mx-[calc(50vw-50%)] bg-[#1C1C1C]/40 border-y border-[#2A2A2A] py-20">
+          <div className="relative z-10 w-screen -mx-[calc(50vw-50%)] bg-ignite-800/40 border-y border-ignite-700 py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-4 mb-12 reveal">
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-[#F5E600]/30 to-transparent"></div>
+                <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-accent/30 to-transparent"></div>
                 <div className="text-center">
-                  <p className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em] mb-1">
+                  <p className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em] mb-1">
                     Coming Soon
                   </p>
                   <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
                     Future Expansions
                   </h2>
                 </div>
-                <div className="h-[1px] flex-1 bg-gradient-to-l from-[#F5E600]/30 to-transparent"></div>
+                <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-accent/30 to-transparent"></div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {futureOffices.map((office, idx) => (
                   <div
                     key={office.id}
-                    className={`group relative bg-[#0A0A0A] border border-[#2A2A2A] border-dashed hover:border-[#F5E600]/30 transition-all p-6 overflow-hidden reveal ${
+                    className={`group relative bg-ignite-900 border border-ignite-700 border-dashed hover:border-ignite-accent/30 transition-all p-6 overflow-hidden reveal ${
                       staggerDelays[idx % staggerDelays.length]
                     }`}
                   >
-                    <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#F5E600]/10 group-hover:border-[#F5E600]/30 transition-colors"></div>
-                    <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-[#F5E600]/3 blur-[20px] rounded-full group-hover:bg-[#F5E600]/8 transition-all"></div>
+                    <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-ignite-accent/10 group-hover:border-ignite-accent/30 transition-colors"></div>
+                    <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-ignite-accent/3 blur-[20px] rounded-full group-hover:bg-ignite-accent/8 transition-all"></div>
 
                     <div className="flex items-center gap-2 mb-4">
-                      <Clock size={11} className="text-[#444]" />
-                      <span className="text-[#444] text-[10px] font-bold uppercase tracking-widest">
+                      <Clock size={11} className="text-ignite-gray-800" />
+                      <span className="text-ignite-gray-800 text-[10px] font-bold uppercase tracking-widest">
                         Planned
                       </span>
                     </div>
-                    <div className="w-8 h-8 bg-[#1C1C1C] border border-[#2A2A2A] flex items-center justify-center mb-4">
-                      <span className="text-[#444] text-xs font-black">
+                    <div className="w-8 h-8 bg-ignite-800 border border-ignite-700 flex items-center justify-center mb-4">
+                      <span className="text-ignite-gray-800 text-xs font-black">
                         {String(office.order).padStart(2, '0')}
                       </span>
                     </div>
-                    <h3 className="text-[#888] font-black text-sm mb-1 group-hover:text-white transition-colors">
+                    <h3 className="text-ignite-gray-400 font-black text-sm mb-1 group-hover:text-white transition-colors">
                       {office.city}
                     </h3>
-                    <p className="text-[#555] text-[11px] leading-relaxed line-clamp-3">
+                    <p className="text-ignite-gray-700 text-[11px] leading-relaxed line-clamp-3">
                       {office.description}
                     </p>
                   </div>
@@ -267,11 +267,11 @@ export default function OfficesClient() {
               </div>
 
               <div className="text-center mt-12">
-                <p className="text-[#444] text-xs">
+                <p className="text-ignite-gray-800 text-xs">
                   Tertarik membawa TalentCore ke kotamu?{' '}
                   <Link
                     href="/contact"
-                    className="text-[#FF6B00] hover:text-[#F5E600] transition-colors font-bold"
+                    className="text-ignite-primary hover:text-ignite-accent transition-colors font-bold"
                   >
                     Hubungi kami
                   </Link>

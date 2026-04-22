@@ -9,13 +9,13 @@ export default function ActivePlayerSection() {
     <>
       <section
         ref={containerRef}
-        className="relative bg-[#1C1C1C] py-24 overflow-hidden w-screen -mx-[calc(50vw-50%)]"
+        className="relative bg-ignite-800 py-24 overflow-hidden w-screen -mx-[calc(50vw-50%)]"
       >
         <div className="absolute inset-0 bg-grid opacity-10"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex items-center space-x-3 mb-4 reveal-scale">
-            <div className="w-8 h-[2px] bg-[#F5E600]"></div>
-            <span className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em]">
+            <div className="w-8 h-[2px] bg-ignite-accent"></div>
+            <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
               Active Player Profiles
             </span>
           </div>
@@ -25,7 +25,7 @@ export default function ActivePlayerSection() {
             </h2>
             <Link
               href="/roster"
-              className="flex items-center text-[#FF6B00] text-xs font-bold uppercase tracking-widest hover:text-[#F5E600] transition-colors"
+              className="flex items-center text-ignite-primary text-xs font-bold uppercase tracking-widest hover:text-ignite-accent transition-colors"
             >
               View Full Roster <ArrowRight size={14} className="ml-2" />
             </Link>
@@ -57,7 +57,7 @@ export default function ActivePlayerSection() {
             ].map((player, idx) => (
               <div
                 key={idx}
-                className={`group relative overflow-hidden bg-[#0A0A0A] border border-[#2A2A2A] hover:border-[#FF6B00]/40 transition-all hover-lift reveal ${['delay-100', 'delay-200', 'delay-300'][idx]}`}
+                className={`group relative overflow-hidden bg-ignite-900 border border-ignite-700 hover:border-ignite-primary/40 transition-all hover-lift reveal ${['delay-100', 'delay-200', 'delay-300'][idx]}`}
               >
                 <div className="aspect-[4/5] sm:aspect-[3/4] overflow-hidden relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,8 +66,8 @@ export default function ActivePlayerSection() {
                     alt={player.name}
                     className="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/20 to-transparent"></div>
-                  <div className="absolute top-3 left-3 px-2 py-1 bg-[#0A0A0A]/80 border border-[#FF6B00]/30 text-[#FF6B00] text-[8px] font-black uppercase tracking-widest">
+                  <div className="absolute inset-0 bg-gradient-to-t from-ignite-900 via-ignite-900/20 to-transparent"></div>
+                  <div className="absolute top-3 left-3 px-2 py-1 bg-ignite-900/80 border border-ignite-primary/30 text-ignite-primary text-[8px] font-black uppercase tracking-widest">
                     {player.role}
                   </div>
                 </div>
@@ -77,16 +77,16 @@ export default function ActivePlayerSection() {
                   </h3>
                   <div className="flex gap-4">
                     <div>
-                      <span className="text-[8px] text-[#666] font-black uppercase tracking-widest block">
+                      <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest block">
                         K/D Ratio
                       </span>
-                      <span className="text-lg font-black text-[#F5E600]">{player.kd}</span>
+                      <span className="text-lg font-black text-ignite-accent">{player.kd}</span>
                     </div>
                     <div>
-                      <span className="text-[8px] text-[#666] font-black uppercase tracking-widest block">
+                      <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest block">
                         Win Rate
                       </span>
-                      <span className="text-lg font-black text-[#F5E600]">{player.wr}</span>
+                      <span className="text-lg font-black text-ignite-accent">{player.wr}</span>
                     </div>
                   </div>
                 </div>

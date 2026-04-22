@@ -142,7 +142,7 @@ const ModalChangePassword: React.FC = () => {
                 control={controlChangePassword}
                 render={({ field }) => (
                   <CInput
-                    label="Konfirmasi Kata Sandi*"
+                    label="Confirm Password*"
                     placeholder="Enter kata sandi"
                     type={showPassword.confirm ? 'text' : 'password'}
                     {...field}

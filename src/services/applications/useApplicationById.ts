@@ -5,7 +5,7 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TApplicationDetail } from './types';
 
-type TUseApplicationById = {
+type TUseApplicationByIdProps = {
   onSuccess?: (data: TApplicationDetail) => void;
   onError?: (error: unknown) => void;
   params: {
@@ -13,7 +13,7 @@ type TUseApplicationById = {
   };
 };
 
-const useApplicationById = (props?: TUseApplicationById) => {
+const useApplicationById = (props?: TUseApplicationByIdProps) => {
   const useApplicationByIdFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TApplicationDetail>>(

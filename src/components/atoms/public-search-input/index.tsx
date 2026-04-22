@@ -20,7 +20,7 @@ const PublicSearchInput: React.FC<PublicSearchInputProps> = ({
       <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
         <Search
           size={14}
-          className="text-[#444] group-focus-within:text-[#FF6B00] transition-colors"
+          className="text-ignite-gray-800 group-focus-within:text-ignite-primary transition-colors"
         />
       </div>
       <input
@@ -28,12 +28,12 @@ const PublicSearchInput: React.FC<PublicSearchInputProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-[#1C1C1C] border border-[#2A2A2A] text-white text-xs font-bold uppercase tracking-widest placeholder:text-[#444] placeholder:normal-case placeholder:font-normal placeholder:tracking-normal pl-10 pr-10 py-3 outline-none focus:border-[#FF6B00]/50 transition-colors clip-corner"
+        className="w-full bg-ignite-800 border border-ignite-700 text-white text-xs font-bold uppercase tracking-widest placeholder:text-ignite-gray-800 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal pl-10 pr-10 py-3 outline-none focus:border-ignite-primary/50 transition-colors clip-corner"
       />
       {value && (
         <button
           onClick={() => onChange('')}
-          className="absolute inset-y-0 right-4 flex items-center text-[#444] hover:text-[#FF6B00] transition-colors"
+          className="absolute inset-y-0 right-4 flex items-center text-ignite-gray-800 hover:text-ignite-primary transition-colors"
         >
           <X size={14} />
         </button>

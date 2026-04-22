@@ -5,15 +5,15 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TMatchDetail } from './types';
 
-type TUseMatchById = {
+type TUseMatchByIdProps = {
   onSuccess?: (data: TMatchDetail) => void;
-  onError?: (error: unknown) => void;
+  onError?: (error: NetworkAPIError) => void;
   params: {
     id?: string | null;
   };
 };
 
-const useMatchById = (props?: TUseMatchById) => {
+const useMatchById = (props?: TUseMatchByIdProps) => {
   const useMatchByIdFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TMatchDetail>>(

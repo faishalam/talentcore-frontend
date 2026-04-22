@@ -12,7 +12,7 @@ type TUseMatchList = {
     page: number;
     limit: number;
     search?: string;
-    team_id?: string;
+    game_id?: string;
     status?: string;
   };
   enabled?: boolean;
@@ -26,7 +26,7 @@ const useMatchList = (props?: TUseMatchList) => {
           page: props?.params?.page,
           limit: props?.params?.limit,
           ...(props?.params?.search && { search: props.params.search }),
-          ...(props?.params?.team_id && { team_id: props.params.team_id }),
+          ...(props?.params?.game_id && { game_id: props.params.game_id }),
           ...(props?.params?.status && { status: props.params.status }),
         },
       });

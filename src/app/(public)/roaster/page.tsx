@@ -14,24 +14,24 @@ export default function Page() {
   const containerRef = useReveal([talentDataList]);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-[#0A0A0A]">
+    <div ref={containerRef} className="relative min-h-screen bg-ignite-900">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
 
       <div className="relative z-10 py-24">
         {/* Header */}
         <div className="mb-16 reveal">
           <div className="flex items-center space-x-3 mb-4">
-            <div className="w-8 h-[2px] bg-[#F5E600]"></div>
-            <span className="text-[#F5E600] text-[10px] font-black uppercase tracking-[0.3em]">
+            <div className="w-8 h-[2px] bg-ignite-accent"></div>
+            <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
               Team Roster
             </span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="w-full">
               <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3">
-                DIGITAL <span className="text-[#FF6B00]">ROSTER</span>
+                DIGITAL <span className="text-ignite-primary">ROSTER</span>
               </h1>
-              <p className="text-[#666] max-w-xl">
+              <p className="text-ignite-gray-600 max-w-xl">
                 Meet the elite athletes of TalentCore Foundation. Filter through our divisions to
                 find your favorite players.
               </p>

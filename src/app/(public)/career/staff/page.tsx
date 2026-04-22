@@ -1,5 +1,5 @@
-// import StaffForm from './components/StaffForm';
+import StaffForm from './components/StaffForm';
 
 export default function StaffApplicationPage() {
-  return <></>;
+  return <StaffForm />;
 }

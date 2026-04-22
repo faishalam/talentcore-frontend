@@ -7,7 +7,8 @@ import { useDebounce } from '@/utils/useDebounce';
 import useAchievementList from '@/services/achievements/useAchievementList';
 import useDeleteAchievement from '@/services/achievements/useDeleteAchievement';
 import { TAchievementList } from '@/services/achievements/types';
-import { ColDef } from '@ag-grid-community/core';
+import { ColDef, ICellRendererParams } from '@ag-grid-community/core';
+import { Edit, Trash2 } from 'lucide-react';
 
 const useAchievementManagement = () => {
   const queryClient = useQueryClient();
@@ -26,12 +27,52 @@ const useAchievementManagement = () => {
     useDeleteAchievement({
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['useAchievementList'] });
-        toast.success('Achievement berhasil dihapus');
+        toast.success('Achievement deleted successfully');
       },
       onError: (error) => toast.error(error as string),
     });
 
-  const achievementColumnDefs = useMemo<ColDef<TAchievementList>[]>(() => [], []);
+  const achievementColumnDefs = useMemo<ColDef<TAchievementList>[]>(
+    () => [
+      { headerName: 'Title', field: 'title', flex: 1, minWidth: 200 },
+      { headerName: 'Description', field: 'description', flex: 2, minWidth: 250 },
+      {
+        headerName: 'Date',
+        field: 'date',
+        width: 130,
+        valueFormatter: (p) => (p.value ? new Date(p.value).toLocaleDateString('id-ID') : ''),
+      },
+      {
+        headerName: 'Talents',
+        field: 'talents',
+        width: 100,
+        valueFormatter: (p) => (p.value ? p.value.length.toString() : '0'),
+      },
+      {
+        headerName: 'Created',
+        field: 'created_at',
+        width: 130,
+        valueFormatter: (p) => (p.value ? new Date(p.value).toLocaleDateString('id-ID') : ''),
+      },
+      {
+        headerName: '',
+        field: 'id',
+        width: 100,
+        sortable: false,
+        filter: false,
+        cellRenderer: (params: ICellRendererParams<TAchievementList>) => {
+          if (!params.data) return null;
+          return (
+            <div className="flex items-center gap-1 h-full">
+              <button onClick={() => router.push(`/admin/achievements/${params.data!.id}`)} className="p-1.5 text-gray-400 hover:text-ignite-primary transition-colors" title="Edit"><Edit size={14} /></button>
+              <button onClick={() => { if (confirm('Are you sure you want to delete achievement ini?')) mutateDeleteAchievement(params.data!.id); }} className="p-1.5 text-gray-400 hover:text-red-500 transition-colors" title="Delete"><Trash2 size={14} /></button>
+            </div>
+          );
+        },
+      },
+    ],
+    [router, mutateDeleteAchievement],
+  );
 
   return {
     dataAchievementList,

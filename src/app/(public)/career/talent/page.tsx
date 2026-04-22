@@ -1,5 +1,5 @@
-// import TalentForm from './components/TalentForm';
+import TalentForm from "./components/TalentForm";
 
 export default function TalentApplicationPage() {
-  return <>{/* <TalentForm /> */}</>;
+  return <TalentForm />;
 }

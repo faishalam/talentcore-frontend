@@ -1,9 +1,19 @@
 'use client';
 
 import { createContext, useContext } from 'react';
+import { useRouter } from 'next/navigation';
+import useDashboardOverview from '@/services/dashboard/useDashboardOverview';
 
 const useDashboard = () => {
-  return {};
+  const router = useRouter();
+  const { data: dataDashboardOverview, isPending: isLoadingDataDashboardOverview } =
+    useDashboardOverview();
+
+  return {
+    dataDashboardOverview,
+    isLoadingDataDashboardOverview,
+    router,
+  };
 };
 
 const DashboardContext = createContext<ReturnType<typeof useDashboard> | undefined>(undefined);

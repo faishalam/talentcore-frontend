@@ -1,8 +1,10 @@
 'use client';
 import useLandingMatches from '@/services/landing/useLandingMatches';
+import useMatchSocket from '@/services/matches/useMatchSocket';
 import { createContext, useContext } from 'react';
 
 const useMatchesPublic = () => {
+  useMatchSocket();
   const { data: matchesData, isPending: isLoadingMatches } = useLandingMatches();
 
   return {

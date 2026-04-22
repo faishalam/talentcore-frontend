@@ -12,7 +12,7 @@ type TUseTeamList = {
     page: number;
     limit: number;
     search?: string;
-    game_id?: number;
+    game_id?: string;
   };
   enabled?: boolean;
 };

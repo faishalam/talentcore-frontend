@@ -1,9 +1,9 @@
 import { z } from 'zod';
+
 export const contactFormSchema = z.object({
-  name: z.string().min(2, 'Nama minimal 2 karakter'),
-  email: z.string().email('Email tidak valid'),
-  subject: z.string().min(5, 'Subjek minimal 5 karakter'),
-  message: z.string().min(10, 'Pesan minimal 10 karakter').max(2000),
+  name: z.string().min(1, 'Name is required'),
+  email: z.string().min(1, 'Email is required').email('Email is invalid'),
+  message: z.string().min(1, 'Message is required'),
 });
 export type TContactForm = z.infer<typeof contactFormSchema>;
 

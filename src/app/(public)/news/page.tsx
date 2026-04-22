@@ -11,7 +11,7 @@ export default function NewsPage() {
   const containerRef = useReveal([newsDataList, galleryDataList, activeTab]);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-[#0A0A0A]">
+    <div ref={containerRef} className="relative min-h-screen bg-ignite-900">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
 
       {/* Hero */}

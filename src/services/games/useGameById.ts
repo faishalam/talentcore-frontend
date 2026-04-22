@@ -5,7 +5,7 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TGameDetail } from './types';
 
-type TUseGameById = {
+type TUseGameByIdProps = {
   onSuccess?: (data: TGameDetail) => void;
   onError?: (error: unknown) => void;
   params: {
@@ -13,7 +13,7 @@ type TUseGameById = {
   };
 };
 
-const useGameById = (props?: TUseGameById) => {
+const useGameById = (props?: TUseGameByIdProps) => {
   const useGameByIdFn = async () => {
     try {
       const response = await HeroServices.get<TResponseType<TGameDetail>>(

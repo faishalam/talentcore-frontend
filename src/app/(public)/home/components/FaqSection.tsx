@@ -9,45 +9,45 @@ export default function FaqSection() {
   const containerRef = useReveal();
   const { landingHomeData } = useHomePublicContext();
   return (
-    <section ref={containerRef} className="relative bg-[#0A0A0A] py-24 overflow-hidden">
+    <section ref={containerRef} className="relative bg-ignite-900 py-24 overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-20"></div>
 
       {/* Accent corners */}
-      <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-[#FF6B00]/5 blur-[100px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-0 right-0 w-[250px] h-[250px] bg-[#F5E600]/5 blur-[100px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-ignite-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-0 right-0 w-[250px] h-[250px] bg-ignite-accent/5 blur-[100px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 items-start">
           {/* Left — heading */}
           <div className="lg:sticky lg:top-24 reveal-left">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-8 h-[2px] bg-[#FF6B00]"></div>
-              <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-[0.3em]">
+              <div className="w-8 h-[2px] bg-ignite-primary"></div>
+              <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
                 FAQ
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1] mb-6">
               PERTANYAAN
               <br />
-              <span className="text-[#F5E600]">UMUM</span>
+              <span className="text-ignite-accent">UMUM</span>
             </h2>
-            <p className="text-[#666] text-sm leading-relaxed mb-8">
+            <p className="text-ignite-gray-600 text-sm leading-relaxed mb-8">
               Segala yang perlu kamu tahu sebelum mendaftar — mulai dari proses seleksi, program
               training, hingga jalur karir profesional.
             </p>
 
             {/* Decorative icon block */}
-            <div className="inline-flex items-center gap-4 p-4 bg-[#1C1C1C] border border-[#2A2A2A] clip-corner">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#FF6B00]/20 to-[#F5E600]/10 clip-corner flex items-center justify-center text-[#F5E600]">
+            <div className="inline-flex items-center gap-4 p-4 bg-ignite-800 border border-ignite-700 clip-corner">
+              <div className="w-10 h-10 bg-gradient-to-br from-ignite-primary/20 to-ignite-accent/10 clip-corner flex items-center justify-center text-ignite-accent">
                 <MessageCircleQuestion size={18} />
               </div>
               <div>
-                <p className="text-[9px] text-[#666] font-black uppercase tracking-[0.2em]">
+                <p className="text-[9px] text-ignite-gray-600 font-black uppercase tracking-[0.2em]">
                   Masih ada pertanyaan?
                 </p>
                 <a
                   href="/contact"
-                  className="text-[#FF6B00] text-xs font-black uppercase tracking-widest hover:text-[#F5E600] transition-colors"
+                  className="text-ignite-primary text-xs font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"
                 >
                   Hubungi Kami →
                 </a>
@@ -65,8 +65,8 @@ export default function FaqSection() {
                     key={i}
                     className={`border transition-all duration-200 ${
                       isOpen
-                        ? 'border-[#FF6B00]/40 bg-[#1C1C1C]'
-                        : 'border-[#2A2A2A] bg-[#1C1C1C]/50 hover:border-[#FF6B00]/20'
+                        ? 'border-ignite-primary/40 bg-ignite-800'
+                        : 'border-ignite-700 bg-ignite-800/50 hover:border-ignite-primary/20'
                     }`}
                   >
                     <button
@@ -74,7 +74,7 @@ export default function FaqSection() {
                       className="w-full flex items-center justify-between px-6 py-5 text-left gap-4"
                     >
                       <div className="flex items-center gap-4">
-                        <span className="text-[#FF6B00] text-[10px] font-black uppercase tracking-widest min-w-[24px]">
+                        <span className="text-ignite-primary text-[10px] font-black uppercase tracking-widest min-w-[24px]">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span className="font-bold text-white text-sm md:text-base leading-snug">
@@ -83,7 +83,7 @@ export default function FaqSection() {
                       </div>
                       <div
                         className={`flex-shrink-0 w-7 h-7 clip-corner flex items-center justify-center transition-colors duration-300 ${
-                          isOpen ? 'bg-[#FF6B00]/20 text-[#FF6B00]' : 'bg-[#2A2A2A] text-[#666]'
+                          isOpen ? 'bg-ignite-primary/20 text-ignite-primary' : 'bg-ignite-700 text-ignite-gray-600'
                         }`}
                       >
                         <ChevronDown
@@ -98,8 +98,8 @@ export default function FaqSection() {
                       }`}
                     >
                       <div className="px-6 pb-6 pl-[3.5rem]">
-                        <div className="w-8 h-[1px] bg-[#FF6B00]/30 mb-3"></div>
-                        <p className="text-[#888] text-sm leading-relaxed">{item.answer}</p>
+                        <div className="w-8 h-[1px] bg-ignite-primary/30 mb-3"></div>
+                        <p className="text-ignite-gray-400 text-sm leading-relaxed">{item.answer}</p>
                       </div>
                     </div>
                   </div>

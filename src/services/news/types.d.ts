@@ -1,23 +1,29 @@
-export type TNewsList = {
-  id: string;
-  title: string;
-  slug: string;
-  content: string;
-  thumbnail_url: string;
-  status: string;
-  author_id: string;
-  created_at: string;
-  updated_at: string;
-};
-
-export type TNewsDetail = TNewsList & {
-  media: TMediaItem[];
-};
-
-export type TMediaItem = {
+export type TNewSList = {
   id: string;
   type: string;
-  url: string;
-  thumbnail_url: string;
   title: string;
+  content: string;
+  description: string;
+  thumbnail_url: string;
+  published_at: string;
+  created_by: string;
+  created_at: string;
+};
+
+export type TNewsDetail = {
+  id: string;
+  type: string;
+  title: string;
+  content: string;
+  description: string;
+  thumbnail_url: string;
+  published_at: string;
+  created_by: string;
+  created_at: string;
+};
+
+export type TNewsStatistics = {
+  total: number;
+  total_news: number;
+  total_program: number;
 };

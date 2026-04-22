@@ -60,7 +60,7 @@ const CInputFileCustom: React.FC<TCardOptionProps> = ({
     const file = e.target.files[0];
 
     if (file.size > maxSize) {
-      toast.error('Ukuran file tidak boleh lebih dari 2MB');
+      toast.error('File size must not exceed 2MB');
       e.target.value = '';
       return;
     }
@@ -117,7 +117,7 @@ const CInputFileCustom: React.FC<TCardOptionProps> = ({
       <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>{icon}</Box>
 
       <Typography variant="h6" fontWeight={600} className="!text-sm text-black">
-        {fileName ? `File dipilih: ${fileName}` : 'Belum ada file'}
+        {fileName ? `File selected: ${fileName}` : 'No file selected'}
       </Typography>
 
       <Typography variant="body2" className="!text-xs text-black">

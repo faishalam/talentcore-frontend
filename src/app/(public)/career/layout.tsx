@@ -1,7 +1,6 @@
 'use client';
-
-import { TalentApplicationProvider } from './hooks';
+import { CareerApplicationProvider } from './hooks';
 
 export default function CareerLayout({ children }: { children: React.ReactNode }) {
-  return <TalentApplicationProvider>{children}</TalentApplicationProvider>;
+  return <CareerApplicationProvider>{children}</CareerApplicationProvider>;
 }

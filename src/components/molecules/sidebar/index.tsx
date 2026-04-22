@@ -1,64 +1,103 @@
 'use client';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import LogoutAccountIcon from '@mui/icons-material/Logout';
-import UserAccountIcon from '@mui/icons-material/AccountCircle';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import SensorDoorIcon from '@mui/icons-material/SensorDoor';
-import HandshakeIcon from '@mui/icons-material/Handshake';
-import StorefrontIcon from '@mui/icons-material/Storefront';
+import { usePathname, useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
-import DescriptionIcon from '@mui/icons-material/Description';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import GroupIcon from '@mui/icons-material/Group';
-import LogoutIcon from '@mui/icons-material/Logout';
-import MenuIcon from '@mui/icons-material/Menu';
-import CloseIcon from '@mui/icons-material/Close';
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Cookies from 'js-cookie';
 import useLogoutUser from '@/services/auth/useLogout';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import useGlobalContext from '@/app/(private)/hooks';
 import Link from 'next/link';
-import { Avatar, CircularProgress } from '@mui/material';
-import NotificationDropdown from '../notification';
-import DropdownButton from '@/components/atoms/dropdown-button';
+import {
+  LayoutDashboard,
+  Users,
+  Gamepad2,
+  Trophy,
+  Newspaper,
+  Briefcase,
+  MessageSquare,
+  Settings,
+  LogOut,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  X,
+  Building2,
+  HelpCircle,
+  Handshake,
+  FileText,
+  UserCog,
+  Loader2,
+} from 'lucide-react';
+
+type TMenuItem = {
+  label: string;
+  href: string;
+  icon: React.ReactNode;
+  group?: string;
+};
+
+const menuItems: TMenuItem[] = [
+  {
+    label: 'Dashboard',
+    href: '/admin/dashboard',
+    icon: <LayoutDashboard size={18} />,
+    group: 'Main',
+  },
+  { label: 'Talents', href: '/admin/talents', icon: <Users size={18} />, group: 'Management' },
+  { label: 'Teams', href: '/admin/teams', icon: <Gamepad2 size={18} />, group: 'Management' },
+  { label: 'Games', href: '/admin/games', icon: <Gamepad2 size={18} />, group: 'Management' },
+  { label: 'Matches', href: '/admin/matches', icon: <Trophy size={18} />, group: 'Management' },
+  { label: 'News', href: '/admin/news', icon: <Newspaper size={18} />, group: 'Content' },
+  {
+    label: 'Partners & Sponsors',
+    href: '/admin/sponsors',
+    icon: <Handshake size={18} />,
+    group: 'Content',
+  },
+  { label: 'FAQs', href: '/admin/faqs', icon: <HelpCircle size={18} />, group: 'Content' },
+  {
+    label: 'Applications',
+    href: '/admin/applications',
+    icon: <FileText size={18} />,
+    group: 'Recruitment',
+  },
+  {
+    label: 'Inquiries',
+    href: '/admin/inquiries',
+    icon: <MessageSquare size={18} />,
+    group: 'Recruitment',
+  },
+  { label: 'Offices', href: '/admin/offices', icon: <Building2 size={18} />, group: 'Settings' },
+  { label: 'Users', href: '/admin/users', icon: <UserCog size={18} />, group: 'Settings' },
+  {
+    label: 'Site Settings',
+    href: '/admin/site-settings',
+    icon: <Settings size={18} />,
+    group: 'Settings',
+  },
+];
 
 const Sidebar: React.FC = () => {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const step = searchParams.get('step');
   const router = useRouter();
-  const [isMobileMenuOpenState, setIsMobileMenuOpen] = useState(false);
-  const [mobileMenuPath, setMobileMenuPath] = useState(pathname);
-  const [isMinimizedPreference, setIsMinimizedPreference] = useState(() => {
-    if (typeof window === 'undefined') {
-      return false;
-    }
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-    const savedState = localStorage.getItem('sidebarMinimized');
-    if (savedState === null) {
-      return false;
-    }
-
-    try {
-      return JSON.parse(savedState) as boolean;
-    } catch {
-      return false;
-    }
-  });
   const queryClient = useQueryClient();
-  const {
-    dataProfile,
-    isLoadingDataProfile,
-    setOpenModalProfile,
-    setContractMode,
-    setMerchantMode,
-    setUserMode,
-  } = useGlobalContext();
+  const { dataProfile, isLoadingDataProfile } = useGlobalContext();
 
-  const { mutate, isPending: isLoadingLogout } = useLogoutUser({
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const saved = JSON.parse(localStorage.getItem('sidebarMinimized') || 'false') as boolean;
+      setIsMinimized(saved);
+    } catch {
+      /* noop */
+    }
+  }, []);
+
+  const { mutate: doLogout, isPending: isLoggingOut } = useLogoutUser({
     onSuccess: () => {
       router.push('/login');
       const keepKeys = ['rememberMe', 'savedEmail', 'savedPassword'];
@@ -75,592 +114,201 @@ const Sidebar: React.FC = () => {
       toast.error(error as string);
     },
   });
+
   const refreshToken = Cookies.get('refreshToken');
 
-  const isHidden = useMemo(() => {
-    return pathname.includes('/messages');
-  }, [pathname]);
-
-  const isForceMinimized = pathname === '/template-management/new' || step?.includes('content');
-  const isMinimized = isForceMinimized || isMinimizedPreference;
-  const isMobileMenuOpen = isMobileMenuOpenState && mobileMenuPath === pathname;
-
-  const handleToggleMobileMenu = () => {
-    if (isMobileMenuOpen) {
-      setIsMobileMenuOpen(false);
-      return;
-    }
-
-    setMobileMenuPath(pathname);
-    setIsMobileMenuOpen(true);
-  };
-
-  // Save minimized state to localStorage
-  useEffect(() => {
-    localStorage.setItem('sidebarMinimized', JSON.stringify(isMinimizedPreference));
-  }, [isMinimizedPreference]);
+  const isHidden = useMemo(() => pathname.includes('/messages'), [pathname]);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    localStorage.setItem('sidebarMinimized', JSON.stringify(isMinimized));
+  }, [isMinimized]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [isMobileMenuOpen]);
-
-  const handleLogout = (refreshToken: string) => {
-    mutate(refreshToken);
-  };
+  }, [isMobileOpen]);
 
   if (isHidden) return null;
 
-  const handleHideAndShowMenu = () => {
-    const accessFeatures = dataProfile?.merchant_features ?? [];
-    const userRole = dataProfile?.role ?? '';
+  const handleLogout = () => doLogout(refreshToken ?? '');
 
-    const isFeatureEnabled = (code: string) => {
-      if (userRole === 'super_admin') {
-        return true;
-      }
-      return accessFeatures.some(
-        (f) => f.feature_code.toLowerCase() === code.toLowerCase() && f.is_enabled,
-      );
-    };
+  const groups = ['Main', 'Management', 'Content', 'Recruitment', 'Settings'];
 
-    return (
-      <>
-        <MenuItems
-          Icon={DashboardIcon}
-          title="Dashboard"
-          selected={pathname.startsWith('/dashboard')}
-          href="/dashboard"
-          isMinimized={isMinimized}
-          isShow={true}
-        />
+  const renderMenuItems = () =>
+    groups.map((group) => {
+      const items = menuItems.filter((item) => item.group === group);
+      if (items.length === 0) return null;
 
-        <MenuItems
-          Icon={DescriptionIcon}
-          title="Contract Management"
-          selected={pathname.startsWith('/contract-management')}
-          href="/contract-management"
-          isMinimized={isMinimized}
-          isShow={isFeatureEnabled('contract_management')}
-        />
-        <div
-          className={`
-    overflow-hidden transition-all duration-100
-    ${pathname.startsWith('/contract-management') && !isMinimized && isFeatureEnabled('contract_management') ? 'max-h-[200px]' : 'max-h-0'}
-  `}
-        >
-          <div
-            className={`
-      transform transition-all
-      ${
-        pathname.startsWith('/contract-management') &&
-        !isMinimized &&
-        isFeatureEnabled('contract_management')
-          ? 'translate-y-0'
-          : '-translate-y-4'
-      }
-    `}
-          >
-            <SubMenuItems
-              title="Daftar Kontrak"
-              selected={
-                pathname.startsWith('/contract-management') &&
-                pathname !== '/contract-management/import' &&
-                pathname !== '/contract-management/analytics' &&
-                !pathname.startsWith('/contract-management/new')
-              }
-              href="/contract-management"
-              isMinimized={isMinimized}
-              onClick={() => {
-                setContractMode('');
-              }}
-            />
-
-            {dataProfile?.role === 'contract_editor' && (
-              <SubMenuItems
-                title="Kontrak Baru"
-                selected={pathname === '/contract-management/new'}
-                href="/contract-management/new?step=metadata"
-                isMinimized={isMinimized}
-                onClick={() => {
-                  setContractMode('');
-                  localStorage.removeItem('create-contract-form');
-                  localStorage.removeItem('documentId');
-                  setContractMode('create');
-                }}
-              />
-            )}
-
-            {/* <SubMenuItems
-              title="Unggah Kontrak"
-              selected={pathname === '/contract-management/import'}
-              href="/contract-management/import?step=sumber"
-              isMinimized={isMinimized}
-              onClick={() => {}}
-            />
-
-            <SubMenuItems
-              title="Analisa"
-              selected={pathname === '/contract-management/analytics'}
-              href="/contract-management/analytics"
-              isMinimized={isMinimized}
-            /> */}
-          </div>
-        </div>
-        {dataProfile?.role === 'super_admin' && (
-          <MenuItems
-            Icon={StorefrontIcon}
-            title="Merchant Management"
-            selected={pathname.startsWith('/merchant-management')}
-            href="/merchant-management"
-            isMinimized={isMinimized}
-            isShow={isFeatureEnabled('merchant_management')}
-          />
-        )}
-        <div
-          className={`
-    overflow-hidden transition-all duration-100
-    ${pathname.startsWith('/merchant-management') && !isMinimized && isFeatureEnabled('merchant_management') ? 'max-h-[200px]' : 'max-h-0'}
-  `}
-        >
-          <div
-            className={`
-      transform transition-all
-      ${
-        pathname.startsWith('/merchant-management') &&
-        !isMinimized &&
-        isFeatureEnabled('merchant_management')
-          ? 'translate-y-0'
-          : '-translate-y-4'
-      }
-    `}
-          >
-            <SubMenuItems
-              title="Daftar Merchant"
-              selected={
-                pathname.startsWith('/merchant-management') &&
-                !pathname.startsWith('/merchant-management/new')
-              }
-              href="/merchant-management"
-              isMinimized={isMinimized}
-              onClick={() => setMerchantMode('view')}
-            />
-
-            <SubMenuItems
-              title="Tambah Merchant"
-              selected={pathname.startsWith('/merchant-management/new')}
-              href="/merchant-management/new?step=general-info"
-              isMinimized={isMinimized}
-              onClick={() => {
-                setMerchantMode('create');
-                localStorage.removeItem('create-merchant-form');
-              }}
-            />
-          </div>
-        </div>
-        {dataProfile?.role === 'merchant_admin' && (
-          <MenuItems
-            Icon={HandshakeIcon}
-            title="Partner Management"
-            selected={pathname.startsWith('/partner-management')}
-            href="/partner-management"
-            isMinimized={isMinimized}
-          />
-        )}
-
-        <MenuItems
-          Icon={SensorDoorIcon}
-          title="Template Management"
-          selected={pathname.startsWith('/template-management')}
-          href="/template-management"
-          isMinimized={isMinimized}
-          isShow={isFeatureEnabled('template_management')}
-        />
-        {/* <MenuItems
-          Icon={DescriptionIcon}
-          title="e-Sign & e-stamp Quota"
-          selected={pathname.startsWith('/e-sign')}
-          href="/e-sign"
-          isMinimized={isMinimized}
-          isShow={isFeatureEnabled('esignature')}
-        /> */}
-
-        {(dataProfile?.role === 'super_admin' || dataProfile?.role === 'merchant_admin') && (
-          <>
-            <MenuItems
-              Icon={GroupIcon}
-              title="User Management"
-              selected={pathname.startsWith('/user-management')}
-              href="/user-management"
-              isMinimized={isMinimized}
-              isShow={isFeatureEnabled('user_management')}
-            />
-
-            <div
-              className={`
-    overflow-hidden transition-all duration-100
-    ${pathname.startsWith('/user-management') && !isMinimized && isFeatureEnabled('user_management') ? 'max-h-[200px]' : 'max-h-0'}
-  `}
-            >
-              <div
-                className={`
-      transform transition-all
-      ${
-        pathname.startsWith('/user-management') &&
-        !isMinimized &&
-        isFeatureEnabled('user_management')
-          ? 'translate-y-0'
-          : '-translate-y-4'
-      }
-    `}
-              >
-                <SubMenuItems
-                  title="Daftar Pengguna"
-                  selected={
-                    pathname.startsWith('/user-management') &&
-                    !pathname.startsWith('/user-management/new')
-                  }
-                  href="/user-management"
-                  isMinimized={isMinimized}
-                  onClick={() => setUserMode('view')}
-                />
-
-                <SubMenuItems
-                  title="Pengguna Baru"
-                  selected={pathname.startsWith('/user-management/new')}
-                  href="/user-management/new?step=general-info"
-                  isMinimized={isMinimized}
-                  onClick={() => {
-                    setUserMode('create');
-                    localStorage.removeItem('create-user-form');
-                  }}
-                />
-              </div>
+      return (
+        <div key={group} className="mb-2">
+          {!isMinimized && (
+            <div className="px-4 py-2">
+              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-white">
+                {group}
+              </span>
             </div>
-          </>
-        )}
-
-        {/* <MenuItems
-          Icon={PieChartIcon}
-          title="Reports & Analytics"
-          selected={pathname.startsWith('/helpdesk')}
-          href="/helpdesk"
-          isMinimized={isMinimized}
-          isShow={isFeatureEnabled('analytics')}
-        /> */}
-        {/* <MenuItems
-          Icon={AccessibilityIcon}
-          title="Master Management"
-          selected={pathname.startsWith('/master-management')}
-          href="/master-management/role"
-          isMinimized={isMinimized}
-          isShow={isFeatureEnabled('master_management')}
-        />
-        <div
-          className={`
-                overflow-hidden transition-all duration-100 
-                ${
-                  pathname.includes('/master-management') &&
-                  !isMinimized &&
-                  isFeatureEnabled('master_management')
-                    ? 'max-h-[200px] '
-                    : 'max-h-0 '
-                }
-              `}
-        >
-          <div
-            className={`
-                  transform transition-all  
-                  ${
-                    pathname.includes('/master-management') &&
-                    !isMinimized &&
-                    isFeatureEnabled('master_management')
-                      ? 'translate-y-0'
-                      : '-translate-y-4'
-                  }
-                `}
-          >
-            <SubMenuItems
-              title="Role Management"
-              selected={pathname.includes('/master-management/role')}
-              href="/master-management/role"
-              isMinimized={isMinimized}
-            />
-            <SubMenuItems
-              title="Permission Management"
-              selected={pathname.includes('/master-management/permission')}
-              href="/master-management/permission"
-              isMinimized={isMinimized}
-            />
-          </div>
-        </div> */}
-      </>
-    );
-  };
+          )}
+          {isMinimized && <div className="mx-3 my-1 h-[1px] bg-ignite-700" />}
+          {items.map((item) => {
+            const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch
+                onClick={() => setIsMobileOpen(false)}
+                title={isMinimized ? item.label : ''}
+              >
+                <div
+                  className={`
+                    group flex items-center gap-3 mx-2 px-3 py-2.5 transition-all duration-200 relative
+                    ${isMinimized ? 'justify-center' : ''}
+                    ${
+                      isActive
+                        ? 'bg-ignite-primary/10 text-ignite-primary'
+                        : 'text-slate-300 hover:text-white hover:bg-ignite-800'
+                    }
+                  `}
+                >
+                  {isActive && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-5 bg-ignite-primary" />
+                  )}
+                  <span
+                    className={`shrink-0 ${isActive ? 'text-ignite-primary' : 'text-slate-300 group-hover:text-ignite-secondary'}`}
+                  >
+                    {item.icon}
+                  </span>
+                  {!isMinimized && (
+                    <span
+                      className={`text-xs font-semibold tracking-wider ${isActive ? 'text-ignite-primary' : ''}`}
+                    >
+                      {item.label}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      );
+    });
 
   return (
     <>
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-white border-b z-40 flex items-center justify-between px-4">
-        <div className="flex gap-2 items-center">
-          <div className="flex gap-4 justify-center items-center w-6 h-6 border bg-[#2784c7] rounded-md">
-            <DescriptionIcon sx={{ color: 'white', fontSize: '0.8rem' }} />
+      {/* Mobile top bar */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-ignite-900 border-b border-ignite-700 z-40 flex items-center justify-between px-4">
+        <Link href="/admin/dashboard" className="flex items-center gap-2.5">
+          <div className="w-8 h-8 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner flex items-center justify-center font-black text-sm text-ignite-900 tracking-tighter">
+            TC
           </div>
-          <p className="text-[#2784c7] font-bold hidden sm:block">eContract</p>
-        </div>
-        <div className="flex flex-row gap-4">
-          <div className="flex justify-end items-center gap-4 flex-1">
-            {/* <CInput
-              className="max-w-sm w-full"
-              type="text"
-              placeholder="Search"
-              icon={<SearchIcon className="text-black" />}
-            /> */}
-            <NotificationDropdown />
-            <div className="border-l border-l-gray-200 shrink-0">
-              <DropdownButton
-                className="text-black"
-                menuItems={[
-                  <div
-                    key="profile"
-                    onClick={() => {
-                      setOpenModalProfile(true);
-                    }}
-                    className="flex items-center w-[150px] hover:bg-gray-100 cursor-pointer"
-                  >
-                    <UserAccountIcon />
-                    <span className="ml-2 text-sm">Profile</span>
-                  </div>,
-                  <div
-                    key="logout"
-                    onClick={() => handleLogout(refreshToken as string)}
-                    className={`flex items-center w-[150px] px-3 py-2 text-sm
-        ${isLoadingLogout ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:bg-gray-100'}
-      `}
-                  >
-                    {isLoadingLogout ? <CircularProgress size={16} /> : <LogoutAccountIcon />}
-
-                    <span className="ml-2">{isLoadingLogout ? 'Logging out...' : 'Logout'}</span>
-                  </div>,
-                ]}
-              >
-                <Avatar
-                  src={dataProfile?.photo || undefined}
-                  alt="User Avatar"
-                  sx={{
-                    width: 35,
-                    height: 35,
-                    bgcolor: '#e5e7eb',
-                  }}
-                >
-                  {!dataProfile?.photo && (
-                    <AccountCircleIcon sx={{ fontSize: 56, color: '#9ca3af' }} />
-                  )}
-                </Avatar>
-                <div className="grid text-sm justify-items-start text-gray-700">
-                  <div className="font-bold text-xs">
-                    {dataProfile?.first_name} {dataProfile?.last_name}
-                  </div>
-                  <small className="text-gray-500 text-xs">
-                    {dataProfile?.role
-                      ? dataProfile.role
-                          .split('_')
-                          .map((word) => word[0].toUpperCase() + word.slice(1))
-                          .join(' ')
-                      : ''}
-                  </small>
-                </div>
-              </DropdownButton>
-            </div>
-          </div>
-
-          <button
-            onClick={handleToggleMobileMenu}
-            className="p-2 hover:bg-gray-100 rounded-md transition-colors"
-            aria-label="Toggle menu"
-          >
-            <MenuIcon />
-          </button>
-        </div>
+          <span className="text-sm font-black tracking-wider text-white uppercase">TalentCore</span>
+        </Link>
+        <button
+          onClick={() => setIsMobileOpen(!isMobileOpen)}
+          className="p-2 text-slate-400 hover:text-white transition-colors"
+          aria-label="Toggle menu"
+        >
+          {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
-      {isMobileMenuOpen && (
+      {/* Mobile overlay */}
+      {isMobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/60 z-40 transition-opacity"
-          onClick={() => setIsMobileMenuOpen(false)}
+          className="lg:hidden fixed inset-0 bg-black/70 z-40"
+          onClick={() => setIsMobileOpen(false)}
         />
       )}
 
+      {/* Sidebar */}
       <div
         className={`
-          fixed lg:static top-0 left-0 bg-white border-r h-screen flex flex-col justify-between z-50
+          fixed lg:static top-0 left-0 h-screen flex flex-col z-50
+          bg-ignite-900 border-r border-ignite-700
           transition-all duration-300 ease-in-out
-          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
-          lg:translate-x-0
-          ${isLoadingDataProfile ? 'lg:w-0 lg:opacity-0 lg:overflow-hidden lg:border-r-0' : isMinimized ? 'lg:w-[70px]' : 'lg:w-[220px]'}
-          w-[280px] sm:w-[300px]
+          ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
+          ${isLoadingDataProfile ? 'lg:w-0 lg:opacity-0 lg:overflow-hidden lg:border-r-0' : isMinimized ? 'lg:w-[68px]' : 'lg:w-[220px]'}
+          w-[260px]
         `}
       >
+        {/* Header */}
         <div
-          className={`h-[55px] justify-between p-3 items-center flex gap-2 border-b sticky top-0 bg-white z-10 ${isMinimized ? 'lg:justify-center' : ''}`}
+          className={`h-14 flex items-center border-b border-ignite-700 shrink-0 ${isMinimized ? 'justify-center px-2' : 'justify-between px-4'}`}
         >
-          <div className={`flex gap-2 items-center ${isMinimized ? 'lg:hidden' : ''}`}>
-            <div className="flex gap-4 justify-center items-center w-6 h-6 border bg-[#2784c7] rounded-md">
-              <DescriptionIcon sx={{ color: 'white', fontSize: '0.8rem' }} />
-            </div>
-            <p className="text-[#2784c7] font-bold">eContract</p>
-          </div>
-
-          {/* Logo only for minimized state on desktop */}
-          <div
-            className={`gap-4 justify-start items-center w-6 h-6 border bg-[#2784c7] rounded-md ${isMinimized ? 'hidden lg:flex' : 'hidden'}`}
-          >
-            <DescriptionIcon sx={{ color: 'white', fontSize: '0.8rem' }} />
-          </div>
-
+          {!isMinimized && (
+            <Link href="/admin/dashboard" className="flex items-center gap-2.5">
+              <div className="w-8 h-8 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner flex items-center justify-center font-black text-sm text-ignite-900 tracking-tighter">
+                TC
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-black tracking-wider text-white uppercase leading-none">
+                  TalentCore
+                </span>
+                <span className="text-[8px] uppercase tracking-[0.2em] text-ignite-primary font-bold">
+                  Admin Panel
+                </span>
+              </div>
+            </Link>
+          )}
+          {isMinimized && (
+            <Link href="/admin/dashboard">
+              <div className="w-8 h-8 bg-gradient-to-br from-ignite-primary to-ignite-accent clip-corner flex items-center justify-center font-black text-sm text-ignite-900 tracking-tighter">
+                TC
+              </div>
+            </Link>
+          )}
           <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="lg:hidden p-1 hover:bg-gray-100 rounded-md transition-colors"
+            onClick={() => setIsMobileOpen(false)}
+            className="lg:hidden p-1 text-slate-400 hover:text-white transition-colors"
             aria-label="Close menu"
           >
-            <CloseIcon fontSize="small" />
+            <X size={18} />
           </button>
         </div>
 
-        {/* Minimize button - only on desktop */}
+        {/* Collapse toggle — desktop only */}
         <button
-          onClick={() => setIsMinimizedPreference(!isMinimizedPreference)}
-          className="hidden lg:flex absolute -right-3 top-20 bg-white border rounded-full p-1 hover:bg-gray-100 transition-colors shadow-md z-20"
+          onClick={() => setIsMinimized(!isMinimized)}
+          className="hidden lg:flex absolute -right-3 top-[72px] w-6 h-6 bg-ignite-800 border border-ignite-700 items-center justify-center z-20 hover:border-ignite-primary/30 hover:text-ignite-primary text-slate-400 transition-colors"
           aria-label={isMinimized ? 'Expand sidebar' : 'Minimize sidebar'}
         >
-          {isMinimized ? (
-            <ChevronRightIcon fontSize="small" className="text-blue-500 cursor-pointer" />
-          ) : (
-            <ChevronLeftIcon fontSize="small" className="text-blue-500 cursor-pointer" />
-          )}
+          {isMinimized ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
 
-        <div className="flex-1 overflow-hidden">
-          <div className="py-1 overflow-hidden overflow-x-hidden">{handleHideAndShowMenu()}</div>
+        {/* Navigation */}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden py-3 scrollbar-thin">
+          {renderMenuItems()}
         </div>
 
-        <button
-          type="button"
-          disabled={isLoadingLogout}
-          onClick={() => handleLogout(refreshToken ?? '')}
-          title={isMinimized ? 'Logout' : ''}
-          className={`
-    border-t w-full p-3 flex items-center gap-2 text-black border-gray-200 shrink-0
-    transition-colors
-    ${isMinimized ? 'lg:justify-center' : ''}
-    ${isLoadingLogout ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:bg-gray-50'}
-  `}
-        >
-          {isLoadingLogout ? <CircularProgress size={16} /> : <LogoutIcon />}
-
-          <small className={`font-medium ${isMinimized ? 'lg:hidden' : ''}`}>
-            {isLoadingLogout ? 'Logging out...' : 'Logout'}
-          </small>
-        </button>
+        {/* Logout — sticky bottom */}
+        <div className="sticky bottom-0 border-t border-ignite-700 bg-ignite-900 shrink-0 z-10">
+          <button
+            type="button"
+            disabled={isLoggingOut}
+            onClick={handleLogout}
+            title={isMinimized ? 'Logout' : ''}
+            className={`
+              w-full px-4 py-3 flex items-center gap-3 text-slate-400 hover:text-ignite-primary hover:bg-ignite-primary/5 transition-all
+              ${isMinimized ? 'justify-center' : ''}
+              ${isLoggingOut ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}
+            `}
+          >
+            {isLoggingOut ? <Loader2 size={18} className="animate-spin" /> : <LogOut size={18} />}
+            {!isMinimized && (
+              <span className="text-xs font-bold uppercase tracking-wider">
+                {isLoggingOut ? 'Logging out...' : 'Logout'}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
+      {/* Spacer for mobile top bar */}
       <div className="lg:hidden h-14" />
     </>
   );
 };
 
 export default Sidebar;
-
-type TMenuItemProps = {
-  selected: boolean;
-  title: string;
-  Icon: React.ElementType;
-  href?: string;
-  isMinimized?: boolean;
-  isShow?: boolean;
-};
-
-const MenuItems: React.FC<TMenuItemProps> = ({
-  selected,
-  title,
-  Icon,
-  href,
-  isMinimized,
-  isShow = true,
-}) => {
-  if (!isShow) return null;
-
-  return (
-    <Link href={href ?? ''} prefetch>
-      <div
-        className={`
-          flex hover:bg-blue-50 p-3 mx-1 rounded-lg gap-3 text-sm items-center cursor-pointer transition-all duration-200
-          ${selected ? 'bg-blue-50' : ''}
-          ${isMinimized ? 'lg:justify-center lg:mx-2' : ''}
-        `}
-        title={isMinimized ? title : ''}
-      >
-        <Icon
-          sx={{
-            color: selected ? '#2784c7' : 'black',
-            fontSize: '1.25rem',
-            '&:hover': {
-              color: '#2784c7',
-            },
-          }}
-          className="text-black"
-        />
-        <small
-          className={`font-medium ${selected ? 'text-blue-500' : 'text-black'} ${isMinimized ? 'lg:hidden' : ''}`}
-        >
-          {title}
-        </small>
-      </div>
-    </Link>
-  );
-};
-
-type TSubMenuProps = {
-  selected?: boolean;
-  title?: string;
-  hide?: boolean;
-  href?: string;
-  Icon?: React.FC<{ fill?: boolean }>;
-  isMinimized?: boolean;
-  onClick?: () => void;
-};
-const SubMenuItems: React.FC<TSubMenuProps> = ({
-  selected,
-  title,
-  hide,
-  href,
-  Icon,
-  isMinimized,
-  onClick,
-}) => {
-  return (
-    <Link href={href ? href : ''} prefetch onClick={onClick}>
-      <div
-        className={`
-          flex hover:bg-blue-50 p-3 mx-1 rounded-lg gap-3 text-sm items-center cursor-pointer transition-all duration-200
-          ${selected ? 'bg-blue-50' : ''}
-          ${isMinimized ? 'hidden' : ''}
-          ${hide ? 'hidden' : ''}
-        `}
-        title={isMinimized ? title : ''}
-      >
-        {Icon && <Icon fill={selected} />}
-        <small
-          className={`font-medium pl-8 ${selected ? 'text-blue-500' : 'text-black'} ${isMinimized ? 'lg:hidden' : ''}`}
-        >
-          {title}
-        </small>
-      </div>
-    </Link>
-  );
-};

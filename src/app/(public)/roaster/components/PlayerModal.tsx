@@ -15,17 +15,17 @@ export default function PlayerModal() {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-[#0A0A0A]/90 backdrop-blur-sm"
+        className="absolute inset-0 bg-ignite-900/90 backdrop-blur-sm"
         onClick={() => setSelectedPlayer(null)}
       ></div>
-      <div className="relative bg-[#1C1C1C] border border-[#2A2A2A] w-full max-w-4xl overflow-hidden flex flex-col md:flex-row">
+      <div className="relative bg-ignite-800 border border-ignite-700 w-full max-w-4xl overflow-hidden flex flex-col md:flex-row">
         {/* Corner accents */}
-        <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-[#F5E600]/30 z-20"></div>
-        <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-[#FF6B00]/30 z-20"></div>
+        <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-ignite-accent/30 z-20"></div>
+        <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-ignite-primary/30 z-20"></div>
 
         <button
           onClick={() => setSelectedPlayer(null)}
-          className="absolute top-4 right-4 p-2 bg-[#0A0A0A] border border-[#2A2A2A] text-[#888] hover:text-[#F5E600] hover:border-[#F5E600]/30 z-20 clip-corner transition-all"
+          className="absolute top-4 right-4 p-2 bg-ignite-900 border border-ignite-700 text-ignite-gray-400 hover:text-ignite-accent hover:border-ignite-accent/30 z-20 clip-corner transition-all"
         >
           <X size={18} />
         </button>
@@ -38,8 +38,8 @@ export default function PlayerModal() {
             alt={selectedPlayer.ign}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#1C1C1C]/50 hidden md:block"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C] to-transparent md:hidden"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ignite-800/50 hidden md:block"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-ignite-800 to-transparent md:hidden"></div>
         </div>
 
         {/* Details */}
@@ -47,12 +47,12 @@ export default function PlayerModal() {
           <div className="mb-8">
             <div className="flex items-center gap-2 mb-4">
               {gameName && (
-                <span className="px-2 py-1 bg-[#FF6B00]/10 border border-[#FF6B00]/20 text-[#FF6B00] text-[9px] font-black uppercase tracking-widest">
+                <span className="px-2 py-1 bg-ignite-primary/10 border border-ignite-primary/20 text-ignite-primary text-[9px] font-black uppercase tracking-widest">
                   {gameName}
                 </span>
               )}
               {roleName && (
-                <span className="px-2 py-1 bg-[#F5E600]/10 border border-[#F5E600]/20 text-[#F5E600] text-[9px] font-black uppercase tracking-widest">
+                <span className="px-2 py-1 bg-ignite-accent/10 border border-ignite-accent/20 text-ignite-accent text-[9px] font-black uppercase tracking-widest">
                   {roleName}
                 </span>
               )}
@@ -60,7 +60,7 @@ export default function PlayerModal() {
             <h2 className="text-4xl font-black text-white uppercase mb-1 tracking-tight text-glow">
               {selectedPlayer.ign}
             </h2>
-            <p className="text-[#888] text-base font-medium">{selectedPlayer.fullname}</p>
+            <p className="text-ignite-gray-400 text-base font-medium">{selectedPlayer.fullname}</p>
           </div>
 
           <div className="grid grid-cols-3 gap-3 mb-10">
@@ -77,8 +77,8 @@ export default function PlayerModal() {
                 icon: <Trophy size={14} />,
               },
             ].map((stat, idx) => (
-              <div key={idx} className="bg-[#0A0A0A] border border-[#2A2A2A] p-4 clip-corner">
-                <div className="flex items-center gap-1.5 mb-2 text-[#FF6B00]">
+              <div key={idx} className="bg-ignite-900 border border-ignite-700 p-4 clip-corner">
+                <div className="flex items-center gap-1.5 mb-2 text-ignite-primary">
                   {stat.icon}
                   <span className="text-[8px] uppercase font-black tracking-widest">
                     {stat.label}
@@ -92,13 +92,13 @@ export default function PlayerModal() {
           {selectedPlayer.achievements.length > 0 && (
             <div>
               <h4 className="text-white font-black uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
-                <Trophy size={14} className="text-[#F5E600]" />
+                <Trophy size={14} className="text-ignite-accent" />
                 Major Achievements
               </h4>
               <ul className="space-y-3">
                 {selectedPlayer.achievements.map((item, idx) => (
-                  <li key={idx} className="flex items-start space-x-3 text-[#ccc] text-sm">
-                    <Star size={12} className="mt-1 text-[#FF6B00] shrink-0" />
+                  <li key={idx} className="flex items-start space-x-3 text-ignite-gray-100 text-sm">
+                    <Star size={12} className="mt-1 text-ignite-primary shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}

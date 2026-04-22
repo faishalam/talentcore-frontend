@@ -1,9 +1,9 @@
 import { z } from 'zod';
+
 export const sponsorFormSchema = z.object({
-  name: z.string().min(2).max(100),
-  logo_url: z.string().optional(),
-  website_url: z.string().optional(),
-  type: z.string().optional(),
-  is_active: z.boolean(),
+  name: z.string().min(1, 'Sponsor name is required'),
+  logo_url: z.string().min(1, 'Logo URL is required').url('Invalid URL format'),
+  website_url: z.string().min(1, 'Website URL is required').url('Invalid URL format'),
 });
+
 export type TSponsorForm = z.infer<typeof sponsorFormSchema>;

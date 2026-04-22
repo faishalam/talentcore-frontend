@@ -45,58 +45,58 @@ const TablePagination: React.FC<TablePaginationProps> = ({
 
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-center justify-between px-4 py-3 bg-white border-t border-gray-200 gap-3 ${className}`}
+      className={`flex flex-col md:flex-row md:items-center justify-between px-4 py-3 bg-ignite-800 border-t border-ignite-700 gap-3 ${className}`}
     >
       {/* Info & Limit */}
       <div className="flex flex-col md:flex-row md:items-center gap-4">
-        <div className="text-sm text-gray-700">
-          Menampilkan <span className="font-medium">{startItem}</span>–
-          <span className="font-medium">{endItem}</span> dari{' '}
-          <span className="font-medium">{total}</span> data
+        <div className="text-xs text-ignite-gray-400 tracking-wide">
+          Menampilkan <span className="font-bold text-white">{startItem}</span>–
+          <span className="font-bold text-white">{endItem}</span> dari{' '}
+          <span className="font-bold text-white">{total}</span> data
         </div>
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <button
           onClick={() => handlePageChange(1)}
           disabled={!has_previous}
-          className="p-1 text-gray-600 hover:bg-gray-100 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          className="p-1.5 text-ignite-gray-600 hover:text-ignite-primary hover:bg-ignite-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           title="Halaman pertama"
         >
-          <ChevronsLeft size={20} />
+          <ChevronsLeft size={16} />
         </button>
 
         <button
           onClick={() => handlePageChange(page - 1)}
           disabled={!has_previous}
-          className="p-1 text-gray-600 hover:bg-gray-100 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          className="p-1.5 text-ignite-gray-600 hover:text-ignite-primary hover:bg-ignite-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           title="Halaman sebelumnya"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={16} />
         </button>
 
-        <span className="px-3 py-1 text-sm text-gray-700">
-          <span className="font-medium">{page}</span> dari{' '}
-          <span className="font-medium">{total_pages}</span>
+        <span className="px-3 py-1 text-xs text-ignite-gray-400">
+          <span className="font-bold text-white">{page}</span> dari{' '}
+          <span className="font-bold text-white">{total_pages}</span>
         </span>
 
         <button
           onClick={() => handlePageChange(page + 1)}
           disabled={!has_next}
-          className="p-1 text-gray-600 hover:bg-gray-100 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          className="p-1.5 text-ignite-gray-600 hover:text-ignite-primary hover:bg-ignite-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           title="Halaman selanjutnya"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={16} />
         </button>
 
         <button
           onClick={() => handlePageChange(total_pages)}
           disabled={!has_next}
-          className="p-1 text-gray-600 hover:bg-gray-100 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          className="p-1.5 text-ignite-gray-600 hover:text-ignite-primary hover:bg-ignite-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           title="Halaman terakhir"
         >
-          <ChevronsRight size={20} />
+          <ChevronsRight size={16} />
         </button>
       </div>
     </div>

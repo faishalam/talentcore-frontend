@@ -25,6 +25,7 @@ const useLandingMatches = () => {
     queryFn: useLandingMatchesFn,
     enabled: true,
     retry: false,
+    refetchInterval: 2000,
   });
 
   return { ...query };

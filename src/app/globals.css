@@ -5,11 +5,45 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Esports Ignite Brand Palette */
+  --ignite-primary: #FF6B00;
+  --ignite-secondary: #FF9900;
+  --ignite-accent: #F5E600;
+  --ignite-bg: #0A0A0A;
+  --ignite-surface: #1C1C1C;
+  --ignite-border: #2A2A2A;
+  --ignite-muted: #3A3A3A;
+
+  /* RGB channels for rgba() usage */
+  --ignite-primary-rgb: 255, 107, 0;
+  --ignite-secondary-rgb: 255, 153, 0;
+  --ignite-accent-rgb: 245, 230, 0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Ignite Brand */
+  --color-ignite-primary: var(--ignite-primary);
+  --color-ignite-secondary: var(--ignite-secondary);
+  --color-ignite-accent: var(--ignite-accent);
+  --color-ignite-900: var(--ignite-bg);
+  --color-ignite-800: var(--ignite-surface);
+  --color-ignite-700: var(--ignite-border);
+  --color-ignite-600: var(--ignite-muted);
+
+  /* Ignite Grays */
+  --color-ignite-gray-950: #222222;
+  --color-ignite-gray-900: #333333;
+  --color-ignite-gray-800: #444444;
+  --color-ignite-gray-700: #555555;
+  --color-ignite-gray-600: #666666;
+  --color-ignite-gray-400: #888888;
+  --color-ignite-gray-300: #999999;
+  --color-ignite-gray-200: #aaaaaa;
+  --color-ignite-gray-100: #cccccc;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,13 +89,13 @@ body {
   0%,
   100% {
     box-shadow:
-      0 0 5px rgba(255, 107, 0, 0.3),
-      0 0 20px rgba(255, 107, 0, 0.1);
+      0 0 5px rgba(var(--ignite-primary-rgb), 0.3),
+      0 0 20px rgba(var(--ignite-primary-rgb), 0.1);
   }
   50% {
     box-shadow:
-      0 0 15px rgba(255, 107, 0, 0.5),
-      0 0 40px rgba(255, 107, 0, 0.2);
+      0 0 15px rgba(var(--ignite-primary-rgb), 0.5),
+      0 0 40px rgba(var(--ignite-primary-rgb), 0.2);
   }
 }
 .glow-pulse {
@@ -88,22 +122,22 @@ body {
 }
 .hover-lift:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 40px rgba(255, 107, 0, 0.15);
+  box-shadow: 0 12px 40px rgba(var(--ignite-primary-rgb), 0.15);
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(245, 230, 0, 0.3);
+  text-shadow: 0 0 20px rgba(var(--ignite-accent-rgb), 0.3);
 }
 
 .bg-grid {
   background-image:
-    linear-gradient(rgba(245, 230, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 230, 0, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(var(--ignite-accent-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ignite-accent-rgb), 0.03) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .hud-border {
-  border: 1px solid rgba(245, 230, 0, 0.15);
+  border: 1px solid rgba(var(--ignite-accent-rgb), 0.15);
   position: relative;
 }
 .hud-border::before {
@@ -113,7 +147,7 @@ body {
   left: 20px;
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #f5e600, transparent);
+  background: linear-gradient(90deg, transparent, var(--ignite-accent), transparent);
 }
 .hud-border::after {
   content: '';
@@ -122,11 +156,11 @@ body {
   right: 20px;
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ff6b00, transparent);
+  background: linear-gradient(90deg, transparent, var(--ignite-primary), transparent);
 }
 
 .gradient-border {
-  background: linear-gradient(135deg, rgba(245, 230, 0, 0.3), rgba(255, 107, 0, 0.3));
+  background: linear-gradient(135deg, rgba(var(--ignite-accent-rgb), 0.3), rgba(var(--ignite-primary-rgb), 0.3));
   padding: 1px;
 }
 
@@ -204,4 +238,22 @@ body {
 }
 .delay-600 {
   transition-delay: 0.6s;
+}
+
+/* ── AG Grid Dark Theme Overrides ─────────────────────────── */
+.ag-theme-alpine {
+  --ag-background-color: #1c1c1c;
+  --ag-header-background-color: #0a0a0a;
+  --ag-odd-row-background-color: #1c1c1c;
+  --ag-row-hover-color: #2a2a2a;
+  --ag-selected-row-background-color: rgba(255, 107, 0, 0.1);
+  --ag-foreground-color: #e0e0e0;
+  --ag-header-foreground-color: #888;
+  --ag-secondary-foreground-color: #666;
+  --ag-border-color: #2a2a2a;
+  --ag-header-column-separator-color: #2a2a2a;
+  --ag-row-border-color: #2a2a2a;
+  --ag-control-panel-background-color: #1c1c1c;
+  --ag-font-size: 12px;
+  --ag-font-family: var(--font-inter), 'Inter', sans-serif;
 }
