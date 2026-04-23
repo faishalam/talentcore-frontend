@@ -4,15 +4,11 @@ import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
 import useHomePublicContext from '../hooks';
 import { TLandingHighlight, TLandingProgram } from '@/services/landing/types';
+import { useI18n } from '@/i18n/I18nProvider';
 
 const categoryColor: Record<string, string> = {
   program: 'text-ignite-primary border-ignite-primary/30 bg-ignite-primary/10',
   news: 'text-ignite-accent border-ignite-accent/30 bg-ignite-accent/10',
-};
-
-const categoryLabel: Record<string, string> = {
-  program: 'Program',
-  news: 'News',
 };
 
 function getCategoryIcon(type: string) {
@@ -34,7 +30,13 @@ function formatDate(dateStr: string | null) {
 
 export default function HighlightsSection() {
   const { landingHomeData } = useHomePublicContext();
+  const { t } = useI18n();
   const containerRef = useReveal([landingHomeData?.posts, landingHomeData?.programs]);
+
+  const categoryLabel: Record<string, string> = {
+    program: t('home.categoryProgram'),
+    news: t('home.categoryNews'),
+  };
 
   const programHighlights: TLandingHighlight[] = (landingHomeData?.programs ?? []).map(
     (p: TLandingProgram) => ({
@@ -61,20 +63,20 @@ export default function HighlightsSection() {
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-8 h-[2px] bg-ignite-accent"></div>
               <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
-                Highlights
+                {t('home.highlightsLabel')}
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1]">
-              PROGRAM &amp;
+              {t('home.highlightsTitle1')}
               <br />
-              <span className="text-ignite-accent">EVENT TERBARU</span>
+              <span className="text-ignite-accent">{t('home.highlightsTitle2')}</span>
             </h2>
           </div>
           <Link
             href="/news"
             className="flex items-center text-ignite-primary text-xs font-bold uppercase tracking-widest hover:text-ignite-accent transition-colors self-start md:self-auto"
           >
-            Lihat Semua <ArrowRight size={14} className="ml-2" />
+            {t('home.viewAll')} <ArrowRight size={14} className="ml-2" />
           </Link>
         </div>
 
@@ -113,7 +115,7 @@ export default function HighlightsSection() {
                   href={getHref(featured)}
                   className="inline-flex items-center gap-2 text-ignite-primary text-xs font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"
                 >
-                  Selengkapnya <ArrowRight size={12} />
+                  {t('home.moreDetails')} <ArrowRight size={12} />
                 </Link>
               </div>
             </div>
@@ -161,7 +163,7 @@ export default function HighlightsSection() {
                       href={getHref(item)}
                       className="inline-flex items-center gap-1.5 text-ignite-primary text-[9px] font-black uppercase tracking-widest hover:text-ignite-accent transition-colors mt-2"
                     >
-                      Baca <ArrowRight size={10} />
+                      {t('home.read')} <ArrowRight size={10} />
                     </Link>
                   </div>
                 </div>

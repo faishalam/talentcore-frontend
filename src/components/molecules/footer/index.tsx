@@ -1,8 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 
 import { MapPin, Phone } from 'lucide-react';
+import { useI18n } from '@/i18n/I18nProvider';
 
 const Footer: React.FC = () => {
+  const { t } = useI18n();
+
   return (
     <footer className="bg-ignite-800 border-t border-black pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,14 +21,11 @@ const Footer: React.FC = () => {
                 TalentCore
               </span>
             </Link>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Empowering the next generation of esport athletes through structured training, elite
-              facilities, and professional career pathways.
-            </p>
+            <p className="text-slate-400 text-sm leading-relaxed">{t('footer.tagline')}</p>
           </div>
           <div>
             <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">
-              Foundation
+              {t('footer.foundation')}
             </h4>
             <ul className="space-y-4">
               <li>
@@ -31,7 +33,7 @@ const Footer: React.FC = () => {
                   href="/foundation"
                   className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
                 >
-                  About Us
+                  {t('footer.aboutUs')}
                 </Link>
               </li>
               <li>
@@ -39,7 +41,7 @@ const Footer: React.FC = () => {
                   href="/foundation"
                   className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
                 >
-                  Our Programs
+                  {t('footer.ourPrograms')}
                 </Link>
               </li>
               <li>
@@ -47,13 +49,13 @@ const Footer: React.FC = () => {
                   href="/foundation"
                   className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
                 >
-                  Core Values
+                  {t('footer.coreValues')}
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Connect</h4>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">{t('footer.connect')}</h4>
             <ul className="space-y-4">
               <li>
                 <a
@@ -82,14 +84,22 @@ const Footer: React.FC = () => {
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Support</h4>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">{t('footer.support')}</h4>
             <ul className="space-y-4">
               <li>
+                <Link
+                  href="/contact"
+                  className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+                >
+                  {t('footer.contactUs')}
+                </Link>
+              </li>
+              <li>
                 <a
                   href="#"
                   className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
                 >
-                  Contact Us
+                  {t('footer.faq')}
                 </a>
               </li>
               <li>
@@ -97,27 +107,17 @@ const Footer: React.FC = () => {
                   href="#"
                   className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
                 >
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-slate-400 hover:text-cyan-400 text-sm transition-colors"
-                >
-                  Privacy Policy
+                  {t('footer.privacyPolicy')}
                 </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-slate-500 text-xs">
-            &copy; 2024 TalentCore Foundation. All rights reserved.
-          </p>
+          <p className="text-slate-500 text-xs">{t('footer.rights')}</p>
           <div className="flex space-x-6">
             <p className="text-slate-500 text-xs flex items-center">
-              <MapPin size={12} className="mr-1" /> Jakarta, Indonesia
+              <MapPin size={12} className="mr-1" /> {t('footer.location')}
             </p>
             <p className="text-slate-500 text-xs flex items-center">
               <Phone size={12} className="mr-1" /> +62 21 555 0123

@@ -2,9 +2,11 @@
 
 import { Crosshair, Shield, Star, Trophy, X } from 'lucide-react';
 import { useRoasterPublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function PlayerModal() {
   const { selectedPlayer, setSelectedPlayer } = useRoasterPublicContext();
+  const { t } = useI18n();
 
   if (!selectedPlayer) return null;
 
@@ -65,14 +67,14 @@ export default function PlayerModal() {
 
           <div className="grid grid-cols-3 gap-3 mb-10">
             {[
-              { label: 'KDA Ratio', value: selectedPlayer.kda, icon: <Crosshair size={14} /> },
+              { label: t('roaster.kdaRatio'), value: selectedPlayer.kda, icon: <Crosshair size={14} /> },
               {
-                label: 'Win Rate',
+                label: t('roaster.winRate'),
                 value: `${selectedPlayer.winrate}%`,
                 icon: <Shield size={14} />,
               },
               {
-                label: 'Total Games',
+                label: t('roaster.totalGames'),
                 value: selectedPlayer.total_match.toString(),
                 icon: <Trophy size={14} />,
               },
@@ -93,7 +95,7 @@ export default function PlayerModal() {
             <div>
               <h4 className="text-white font-black uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
                 <Trophy size={14} className="text-ignite-accent" />
-                Major Achievements
+                {t('roaster.majorAchievements')}
               </h4>
               <ul className="space-y-3">
                 {selectedPlayer.achievements.map((item, idx) => (

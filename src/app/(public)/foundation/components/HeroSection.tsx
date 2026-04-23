@@ -1,10 +1,12 @@
 'use client';
 import { useReveal } from '@/utils/useReveal';
 import { useFoundationPublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function HeroSection() {
   const containerRef = useReveal();
   const { landingFoundationData } = useFoundationPublicContext();
+  const { t } = useI18n();
   return (
     <>
       <section
@@ -19,7 +21,7 @@ export default function HeroSection() {
             <div className="flex items-center space-x-3 mb-6 reveal-scale">
               <div className="w-8 h-[2px] bg-ignite-primary"></div>
               <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
-                About the Foundation
+                {t('foundation.aboutLabel')}
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] tracking-tighter mb-8 reveal">
@@ -36,9 +38,9 @@ export default function HeroSection() {
             {/* Stats row */}
             <div className="flex flex-wrap gap-4 sm:gap-6">
               {[
-                { value: '2021', label: 'Founded' },
-                { value: 'Jakarta', label: 'Headquarters' },
-                { value: '5,000+', label: 'Students Trained' },
+                { value: '2021', label: t('foundation.founded') },
+                { value: 'Jakarta', label: t('foundation.headquarters') },
+                { value: '5,000+', label: t('foundation.studentsTrained') },
               ].map((stat, idx) => (
                 <div
                   key={idx}

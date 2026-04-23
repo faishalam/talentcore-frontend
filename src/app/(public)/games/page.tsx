@@ -5,9 +5,11 @@ import { BookOpen, Crosshair, Gamepad2, Users } from 'lucide-react';
 import Link from 'next/link';
 import PublicPagination from '@/components/molecules/public-pagination';
 import CInput from '@/components/atoms/input';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function GamesPage() {
   const { gamesDataList, setPage, search, handleSearchChange } = useGamesPublicContext();
+  const { t } = useI18n();
   const containerRef = useReveal([gamesDataList]);
   return (
     <>
@@ -20,22 +22,21 @@ export default function GamesPage() {
             <div className="flex items-center space-x-3 mb-4 reveal-scale">
               <div className="w-8 h-[2px] bg-ignite-primary"></div>
               <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
-                Game Divisions
+                {t('games.gameDivisions')}
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3 reveal">
-              GAME <span className="text-ignite-accent">CATALOG</span>
+              {t('games.title1')} <span className="text-ignite-accent">{t('games.title2')}</span>
             </h1>
             <p className="text-ignite-gray-600 max-w-xl reveal delay-100">
-              Explore our supported game divisions and the specialized training curriculum we
-              provide for each.
+              {t('games.desc')}
             </p>
 
             <div className="mt-8 max-w-sm reveal delay-200">
               <CInput
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search Games"
+                placeholder={t('games.searchGames')}
               />
             </div>
           </div>
@@ -62,7 +63,7 @@ export default function GamesPage() {
                     {/* HUD overlays */}
                     <div className="absolute top-4 left-4">
                       <span className="px-2 py-1 bg-ignite-900/80 border border-ignite-primary/30 text-ignite-primary text-[8px] font-black uppercase tracking-widest">
-                        GAME
+                        {t('games.gameLabel')}
                       </span>
                     </div>
                     <div className="absolute top-4 right-4 text-ignite-gray-600 text-[8px] font-mono">
@@ -73,13 +74,13 @@ export default function GamesPage() {
                     <div className="absolute bottom-4 left-4 right-4 flex gap-3">
                       <div className="bg-ignite-900/80 border border-ignite-700 px-3 py-2 clip-corner">
                         <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                          Players
+                          {t('games.playersLabel')}
                         </span>
                         {/* <span className="text-sm font-black text-white">{game.players}</span> */}
                       </div>
                       <div className="bg-ignite-900/80 border border-ignite-700 px-3 py-2 clip-corner">
                         <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                          Avg WR
+                          {t('games.avgWr')}
                         </span>
                         {/* <span className="text-sm font-black text-ignite-accent">{game.winrate}</span> */}
                       </div>
@@ -95,7 +96,7 @@ export default function GamesPage() {
                     <div className="flex items-center gap-2 mb-4">
                       <Gamepad2 size={16} className="text-ignite-primary" />
                       <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
-                        Division 0{idx + 1}
+                        {t('games.divisionPrefix')} 0{idx + 1}
                       </span>
                     </div>
                     <h2 className="text-4xl font-black text-white uppercase mb-4 tracking-tight">
@@ -108,7 +109,7 @@ export default function GamesPage() {
                     <div className="space-y-4">
                       <div className="flex items-center space-x-2 text-ignite-accent font-black uppercase tracking-widest text-[10px]">
                         <Users size={14} />
-                        <span>Roles We Train</span>
+                        <span>{t('games.rolesWeTrain')}</span>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {game.game_roles.map((role) => (
@@ -125,7 +126,7 @@ export default function GamesPage() {
                     <div className="space-y-4">
                       <div className="flex items-center space-x-2 text-ignite-secondary font-black uppercase tracking-widest text-[10px]">
                         <BookOpen size={14} />
-                        <span>Curriculum Focus</span>
+                        <span>{t('games.curriculumFocus')}</span>
                       </div>
                       <p className="text-xs text-ignite-gray-600 leading-relaxed">
                         {game.relevance_curriculum}

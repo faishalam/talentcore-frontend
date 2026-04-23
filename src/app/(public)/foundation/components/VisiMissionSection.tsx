@@ -2,10 +2,12 @@
 import { Award, Rocket } from 'lucide-react';
 import { useReveal } from '@/utils/useReveal';
 import useFoundationPublicContext from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function VisiMissionSection() {
   const containerRef = useReveal();
   const { landingFoundationData } = useFoundationPublicContext();
+  const { t } = useI18n();
   return (
     <>
       <section ref={containerRef} className="relative pt-24 bg-ignite-900 overflow-hidden">
@@ -17,12 +19,12 @@ export default function VisiMissionSection() {
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="w-8 h-[2px] bg-ignite-accent"></div>
               <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
-                Our
+                {t('foundation.ourLabel')}
               </span>
               <div className="w-8 h-[2px] bg-ignite-accent"></div>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase mb-4 tracking-tight">
-              Vission <span className="text-ignite-primary">Mission</span>
+              {t('foundation.vissionMissionPrefix')} <span className="text-ignite-primary">{t('foundation.vissionMissionHighlight')}</span>
             </h2>
           </div>
           {/* border pembatas */}
@@ -35,7 +37,7 @@ export default function VisiMissionSection() {
                   <Rocket size={20} />
                 </div>
                 <h3 className="text-xs font-black text-ignite-primary uppercase tracking-[0.2em]">
-                  Our Mission
+                  {t('foundation.ourMission')}
                 </h3>
               </div>
               <p className="text-ignite-gray-100 text-lg leading-relaxed">
@@ -51,7 +53,7 @@ export default function VisiMissionSection() {
                   <Award size={20} />
                 </div>
                 <h3 className="text-xs font-black text-ignite-accent uppercase tracking-[0.2em]">
-                  Our Vision
+                  {t('foundation.ourVision')}
                 </h3>
               </div>
               <p className="text-ignite-gray-100 text-lg leading-relaxed">

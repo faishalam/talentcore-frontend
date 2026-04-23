@@ -2,9 +2,11 @@
 
 import { Eye } from 'lucide-react';
 import { useRoasterPublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function PlayerCard() {
   const { talentDataList, setSelectedPlayer } = useRoasterPublicContext();
+  const { t } = useI18n();
 
   return (
     <>
@@ -59,13 +61,13 @@ export default function PlayerCard() {
                 <div className="flex gap-3">
                   <div className="text-right">
                     <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                      KDA
+                      {t('roaster.kda')}
                     </span>
                     <span className="text-sm font-black text-ignite-accent">{player.kda}</span>
                   </div>
                   <div className="text-right">
                     <span className="text-[7px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                      WR
+                      {t('roaster.wr')}
                     </span>
                     <span className="text-sm font-black text-ignite-accent">{player.winrate}%</span>
                   </div>
@@ -74,11 +76,11 @@ export default function PlayerCard() {
 
               <div className="mt-3 pt-3 border-t border-ignite-700 flex items-center justify-between">
                 <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">
-                  {player.total_match} matches played
+                  {player.total_match} {t('roaster.matchesPlayed')}
                 </span>
                 <div className="flex items-center text-ignite-primary text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                   <Eye size={10} className="mr-1" />
-                  Profile
+                  {t('roaster.profile')}
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+'use client';
 import CAutoComplete from '@/components/atoms/auto-complete';
 import { useNewsPublicContext } from '../hooks';
 import { TLandingNews } from '@/services/landing/types';
@@ -6,21 +7,12 @@ import Link from 'next/link';
 import PublicPagination from '@/components/molecules/public-pagination';
 import formatDate from '@/utils/formatDate';
 import CInput from '@/components/atoms/input';
+import { useI18n } from '@/i18n/I18nProvider';
 
 const categoryColor: Record<string, string> = {
   program: 'text-ignite-primary border-ignite-primary/30 bg-ignite-primary/10',
   news: 'text-ignite-accent border-ignite-accent/30 bg-ignite-accent/10',
 };
-
-const categoryLabel: Record<string, string> = {
-  program: 'Program',
-  news: 'News',
-};
-
-const NEWS_TYPE_OPTIONS = [
-  { label: 'News', value: 'news' },
-  { label: 'Program', value: 'program' },
-];
 
 function getCategoryIcon(type: string) {
   if (type === 'news') return <Newspaper size={10} />;
@@ -28,6 +20,11 @@ function getCategoryIcon(type: string) {
 }
 
 function CategoryBadge({ type }: { type: string }) {
+  const { t } = useI18n();
+  const categoryLabel: Record<string, string> = {
+    program: t('news.typeProgram'),
+    news: t('news.typeNews'),
+  };
   return (
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 border text-[8px] font-black uppercase tracking-widest clip-corner ${categoryColor[type]}`}
@@ -39,6 +36,7 @@ function CategoryBadge({ type }: { type: string }) {
 }
 
 function FeaturedCard({ article }: { article: TLandingNews }) {
+  const { t } = useI18n();
   return (
     <Link
       href={`/news/${article.id}`}
@@ -67,7 +65,7 @@ function FeaturedCard({ article }: { article: TLandingNews }) {
             {article.description}
           </p>
           <span className="inline-flex items-center gap-1.5 text-ignite-primary text-[10px] font-black uppercase tracking-widest group-hover:gap-2.5 transition-all">
-            Baca Selengkapnya <ChevronRight size={10} />
+            {t('news.readFull')} <ChevronRight size={10} />
           </span>
         </div>
       </div>
@@ -143,6 +141,7 @@ function SmallCard({ article }: { article: TLandingNews }) {
 }
 
 export default function NewsSection() {
+  const { t } = useI18n();
   const {
     handleSetNewsTypeFilter,
     filter,
@@ -151,6 +150,11 @@ export default function NewsSection() {
     newsSearch,
     handleNewsSearchChange,
   } = useNewsPublicContext();
+
+  const NEWS_TYPE_OPTIONS = [
+    { label: t('news.typeNews'), value: 'news' },
+    { label: t('news.typeProgram'), value: 'program' },
+  ];
 
   const articles = newsDataList?.data ?? [];
   const [featured, second, third, ...rest] = articles;
@@ -162,12 +166,12 @@ export default function NewsSection() {
         <CInput
           value={newsSearch}
           onChange={(e) => handleNewsSearchChange(e.target.value)}
-          placeholder="Cari artikel"
+          placeholder={t('news.searchArticle')}
           className="sm:max-w-xs"
         />
         <CAutoComplete
           variant="dropdown"
-          placeholder="Semua tipe"
+          placeholder={t('news.allTypes')}
           options={NEWS_TYPE_OPTIONS}
           value={NEWS_TYPE_OPTIONS.find((o) => o.value === filter.type) ?? null}
           getOptionLabel={(opt) => opt.label}
@@ -178,7 +182,7 @@ export default function NewsSection() {
 
       {articles.length === 0 ? (
         <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
-          Tidak ada artikel
+          {t('news.noArticles')}
         </div>
       ) : (
         <div className="space-y-4">

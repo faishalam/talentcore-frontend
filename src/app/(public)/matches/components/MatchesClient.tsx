@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
 import useMatchesPublicContext from '../hooks';
 import { TLandingMatch } from '@/services/landing/types';
+import { useI18n } from '@/i18n/I18nProvider';
 
 function formatMatchDate(dateStr: string) {
   const date = new Date(dateStr);
@@ -19,11 +20,21 @@ function formatMatchTime(dateStr: string) {
 }
 
 function MatchCard({ match }: { match: TLandingMatch }) {
+  const { t } = useI18n();
   const isLive = match.status === 'live';
   const isUpcoming = match.status === 'upcoming';
   const isPast = match.status === 'past';
   const hasScore = match.score_us !== null && match.score_opponent !== null;
   const won = hasScore ? (match.score_us ?? 0) > (match.score_opponent ?? 0) : false;
+
+  const statusLabel =
+    match.status === 'live'
+      ? t('matches.statusLive')
+      : match.status === 'upcoming'
+        ? t('matches.statusUpcoming')
+        : match.status === 'past'
+          ? t('matches.statusPast')
+          : match.status;
 
   return (
     <div
@@ -56,7 +67,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-ignite-secondary"></span>
             </span>
           )}
-          {match.status}
+          {statusLabel}
         </div>
       </div>
 
@@ -86,7 +97,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
                 {formatMatchTime(match.match_date)}
               </div>
               <div className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest mt-1">
-                KICKOFF
+                {t('matches.kickoff')}
               </div>
             </div>
           ) : hasScore ? (
@@ -99,7 +110,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
               <div className="flex flex-col items-center">
                 <div className="w-6 h-[2px] bg-ignite-700 mb-1"></div>
                 <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">
-                  VS
+                  {t('matches.vs')}
                 </span>
                 <div className="w-6 h-[2px] bg-ignite-700 mt-1"></div>
               </div>
@@ -112,7 +123,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
           ) : (
             <div className="text-center">
               <Swords size={24} className="text-ignite-600 mx-auto mb-2" />
-              <div className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">VS</div>
+              <div className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">{t('matches.vs')}</div>
             </div>
           )}
           {isPast && hasScore && (
@@ -123,7 +134,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
                   : 'bg-ignite-gray-600/10 text-ignite-gray-600 border border-ignite-gray-600/20'
               }`}
             >
-              {won ? 'Victory' : 'Defeat'}
+              {won ? t('matches.victory') : t('matches.defeat')}
             </span>
           )}
         </div>
@@ -157,7 +168,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
           href={`/matches/${match.id}`}
           className="flex items-center text-ignite-primary text-[10px] font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"
         >
-          Details <ChevronRight size={12} className="ml-1" />
+          {t('matches.details')} <ChevronRight size={12} className="ml-1" />
         </Link>
       </div>
     </div>
@@ -166,6 +177,7 @@ function MatchCard({ match }: { match: TLandingMatch }) {
 
 export default function MatchesClient() {
   const { liveMatches, upcomingMatches, pastMatches } = useMatchesPublicContext();
+  const { t } = useI18n();
   const containerRef = useReveal([liveMatches, upcomingMatches, pastMatches]);
 
   return (
@@ -178,15 +190,14 @@ export default function MatchesClient() {
           <div className="flex items-center space-x-3 mb-4 reveal-scale">
             <div className="w-8 h-[2px] bg-ignite-secondary"></div>
             <span className="text-ignite-secondary text-[10px] font-black uppercase tracking-[0.3em]">
-              Battle Schedule
+              {t('matches.battleSchedule')}
             </span>
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3 reveal">
-            MATCH <span className="text-ignite-primary">CENTER</span>
+            {t('matches.matchCenterPrefix')} <span className="text-ignite-primary">{t('matches.matchCenterHighlight')}</span>
           </h1>
           <p className="text-ignite-gray-600 max-w-xl reveal delay-100">
-            Keep track of our professional teams as they compete in major tournaments around the
-            world.
+            {t('matches.matchCenterDesc')}
           </p>
         </div>
       </div>
@@ -200,7 +211,7 @@ export default function MatchesClient() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ignite-secondary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-ignite-secondary"></span>
               </span>
-              <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">Live Now</h2>
+              <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">{t('matches.liveNow')}</h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-secondary/30 to-transparent"></div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -219,7 +230,7 @@ export default function MatchesClient() {
             <div className="flex items-center gap-3 mb-6 reveal">
               <Trophy className="text-ignite-accent" size={16} />
               <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">
-                Upcoming Match
+                {t('matches.upcomingMatch')}
               </h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-accent/20 to-transparent"></div>
             </div>
@@ -239,7 +250,7 @@ export default function MatchesClient() {
             <div className="flex items-center gap-3 mb-6 reveal">
               <Trophy className="text-ignite-accent" size={16} />
               <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">
-                Past Match
+                {t('matches.pastMatch')}
               </h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-accent/20 to-transparent"></div>
             </div>

@@ -1,11 +1,14 @@
+'use client';
 import { ExternalLink, Play } from 'lucide-react';
 import useNewsPublicContext from '../hooks';
 import NewsCardSkeleton from './NewsSkeleton';
 import PublicPagination from '@/components/molecules/public-pagination';
 import formatDate from '@/utils/formatDate';
 import CInput from '@/components/atoms/input';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function VideoSection() {
+  const { t } = useI18n();
   const {
     galleryDataList,
     isLoadingGalleryDataList,
@@ -20,7 +23,7 @@ export default function VideoSection() {
         <CInput
           value={gallerySearch}
           onChange={(e) => handleGallerySearchChange(e.target.value)}
-          placeholder="Cari video"
+          placeholder={t('news.searchVideo')}
           className="sm:max-w-xs"
         />
       </div>

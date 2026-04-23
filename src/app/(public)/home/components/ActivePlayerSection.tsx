@@ -2,9 +2,11 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function ActivePlayerSection() {
   const containerRef = useReveal();
+  const { t } = useI18n();
   return (
     <>
       <section
@@ -16,18 +18,18 @@ export default function ActivePlayerSection() {
           <div className="flex items-center space-x-3 mb-4 reveal-scale">
             <div className="w-8 h-[2px] bg-ignite-accent"></div>
             <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
-              Active Player Profiles
+              {t('home.activePlayerProfiles')}
             </span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <h2 className="text-4xl font-black text-white uppercase tracking-tight reveal">
-              TOP PERFORMERS
+              {t('home.topPerformers')}
             </h2>
             <Link
               href="/roster"
               className="flex items-center text-ignite-primary text-xs font-bold uppercase tracking-widest hover:text-ignite-accent transition-colors"
             >
-              View Full Roster <ArrowRight size={14} className="ml-2" />
+              {t('home.viewFullRoster')} <ArrowRight size={14} className="ml-2" />
             </Link>
           </div>
 
@@ -78,13 +80,13 @@ export default function ActivePlayerSection() {
                   <div className="flex gap-4">
                     <div>
                       <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                        K/D Ratio
+                        {t('home.kdRatio')}
                       </span>
                       <span className="text-lg font-black text-ignite-accent">{player.kd}</span>
                     </div>
                     <div>
                       <span className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest block">
-                        Win Rate
+                        {t('home.winRate')}
                       </span>
                       <span className="text-lg font-black text-ignite-accent">{player.wr}</span>
                     </div>

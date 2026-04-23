@@ -4,9 +4,11 @@ import Link from 'next/link';
 import StatCard from './heroSection/StatCard';
 import { useReveal } from '@/utils/useReveal';
 import { useHomePublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function HeroSection() {
   const containerRef = useReveal();
+  const { t } = useI18n();
 
   const { landingHomeData } = useHomePublicContext();
   return (
@@ -34,7 +36,7 @@ export default function HeroSection() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-ignite-secondary"></span>
                 </span>
                 <span className="text-ignite-secondary text-[10px] font-black uppercase tracking-[0.2em]">
-                  Season 2026 Active
+                  {t('home.seasonActive')}
                 </span>
               </div>
 
@@ -52,7 +54,7 @@ export default function HeroSection() {
                   className="group px-8 py-4 bg-gradient-to-r from-ignite-primary to-ignite-secondary text-ignite-900 clip-corner-lg font-black text-sm uppercase tracking-wider transition-all hover:shadow-lg hover:shadow-ignite-primary/20 flex items-center justify-center space-x-3"
                 >
                   <Crosshair size={18} />
-                  <span>Join As Talent</span>
+                  <span>{t('home.joinAsTalent')}</span>
                   <ChevronRight
                     size={16}
                     className="group-hover:translate-x-1 transition-transform"
@@ -63,7 +65,7 @@ export default function HeroSection() {
                   className="px-8 py-4 bg-ignite-800 border border-ignite-700 hover:border-ignite-accent/30 text-white clip-corner-lg font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
                 >
                   <Flame size={16} className="text-ignite-primary" />
-                  <span>Our Mission</span>
+                  <span>{t('home.ourMission')}</span>
                 </Link>
               </div>
             </div>
@@ -81,7 +83,7 @@ export default function HeroSection() {
                 <div className="absolute top-4 left-4 flex items-center space-x-2">
                   <div className="w-2 h-2 bg-ignite-secondary rounded-full animate-pulse"></div>
                   <span className="text-ignite-secondary text-[9px] font-black uppercase tracking-widest">
-                    Live Feed
+                    {t('home.liveFeed')}
                   </span>
                 </div>
                 <div className="absolute top-4 right-4 text-ignite-gray-600 text-[9px] font-mono">
@@ -108,10 +110,10 @@ export default function HeroSection() {
                   </div>
                   <div>
                     <p className="text-[9px] text-ignite-secondary uppercase font-black tracking-[0.2em]">
-                      Esports
+                      {t('home.esports')}
                     </p>
                     <p className="text-sm font-black text-white tracking-tight leading-tight line-clamp-2">
-                      Foundation
+                      {t('home.esportsCardTitle')}
                     </p>
                   </div>
                 </div>
@@ -123,14 +125,14 @@ export default function HeroSection() {
             <div className="reveal delay-100">
               <StatCard
                 value={`${landingHomeData?.stats?.total_talents}+`}
-                label="Talents Binaan"
+                label={t('home.talentsBinaan')}
               />
             </div>
             <div className="reveal delay-200">
-              <StatCard value={`${landingHomeData?.stats?.total_games}+`} label="Total Games" />
+              <StatCard value={`${landingHomeData?.stats?.total_games}+`} label={t('home.totalGames')} />
             </div>
             <div className="reveal delay-300">
-              <StatCard value={`${landingHomeData?.stats?.total_teams}+`} label="Total Teams" />
+              <StatCard value={`${landingHomeData?.stats?.total_teams}+`} label={t('home.totalTeams')} />
             </div>
           </div>
         </div>

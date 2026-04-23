@@ -7,8 +7,10 @@ import CInput from '@/components/atoms/input';
 import { TextArea } from '@/components/atoms/input-text-area';
 import useCareerApplicationContext from '../../hooks';
 import CButton from '@/components/atoms/button';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function StaffForm() {
+  const { t } = useI18n();
   const {
     staffForm: {
       control,
@@ -29,7 +31,7 @@ export default function StaffForm() {
           className="inline-flex items-center text-ignite-gray-400 hover:text-white text-sm transition-colors mb-10"
         >
           <ArrowLeft size={14} className="mr-2" />
-          Back to Career
+          {t('careerForm.backToCareer')}
         </Link>
 
         <div className="mb-10">
@@ -37,15 +39,14 @@ export default function StaffForm() {
             <Shield size={28} />
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter mb-3">
-            Staff
+            {t('careerForm.staffTitle')}
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-secondary to-ignite-accent">
-              Application
+              {t('careerForm.staffTitleHighlight')}
             </span>
           </h1>
           <p className="text-ignite-gray-400 text-sm">
-            Bergabung dengan tim kami di balik layar. Lengkapi data dirimu dan kami akan
-            menghubungimu dalam 3–5 hari kerja.
+            {t('careerForm.staffSubtitle')}
           </p>
         </div>
 
@@ -65,8 +66,8 @@ export default function StaffForm() {
                 {...field}
                 inputClassName="bg-ignite-900/30"
                 value={field.value ?? ''}
-                label="Nama Lengkap *"
-                placeholder="Masukkan nama lengkap"
+                label={t('careerForm.fullName')}
+                placeholder={t('careerForm.fullNamePlaceholder')}
                 error={!!errors.fullname}
                 helperText={errors.fullname?.message}
               />
@@ -82,9 +83,9 @@ export default function StaffForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="Email *"
+                  label={t('careerForm.email')}
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder={t('careerForm.emailPlaceholder')}
                   error={!!errors.email}
                   helperText={errors.email?.message}
                 />
@@ -98,9 +99,9 @@ export default function StaffForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="Phone *"
+                  label={t('careerForm.phone')}
                   type="tel"
-                  placeholder="+62 8xx xxxx xxxx"
+                  placeholder={t('careerForm.phonePlaceholder')}
                   error={!!errors.phone}
                   helperText={errors.phone?.message}
                 />
@@ -116,9 +117,9 @@ export default function StaffForm() {
                 {...field}
                 value={field.value ?? ''}
                 inputClassName="bg-ignite-900/30"
-                label="CV / Portfolio URL *"
+                label={t('careerForm.cvUrl')}
                 type="url"
-                placeholder="https://drive.google.com/... atau LinkedIn URL"
+                placeholder={t('careerForm.cvUrlPlaceholder')}
                 error={!!errors.cv_url}
                 helperText={errors.cv_url?.message}
               />
@@ -132,9 +133,9 @@ export default function StaffForm() {
               <TextArea
                 {...field}
                 value={field.value ?? ''}
-                label="Pengalaman Bekerja *"
+                label={t('careerForm.experienceStaff')}
                 inputClassName="bg-ignite-900/30"
-                placeholder="Ceritakan latar belakang, skill, dan apa yang membuatmu passionate di industri esports..."
+                placeholder={t('careerForm.experienceStaffPlaceholder')}
                 rows={4}
                 error={!!errors.experience}
                 helperText={errors.experience?.message}
@@ -149,7 +150,7 @@ export default function StaffForm() {
               ) : (
                 <Save size={18} />
               )}
-              <span>Submit Application</span>
+              <span>{t('careerForm.submitApplication')}</span>
             </CButton>
           </div>
         </form>

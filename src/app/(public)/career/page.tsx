@@ -3,9 +3,11 @@
 import { useReveal } from '@/utils/useReveal';
 import { CheckCircle2, ChevronRight, Crosshair, Shield, Zap } from 'lucide-react';
 import Link from 'next/link';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function CareerPage() {
   const containerRef = useReveal();
+  const { t } = useI18n();
   return (
     <>
       <div ref={containerRef} className="relative min-h-screen bg-ignite-900">
@@ -17,7 +19,7 @@ export default function CareerPage() {
             <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-accent/20 clip-corner mb-8 reveal-scale">
               <Zap size={14} className="text-ignite-accent" />
               <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.2em]">
-                Recruitment Open
+                {t('career.heroTitle')}
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-6 reveal">
@@ -28,8 +30,7 @@ export default function CareerPage() {
               </span>
             </h1>
             <p className="text-ignite-gray-400 max-w-2xl mx-auto text-lg reveal delay-100">
-              We are looking for dedicated individuals to join our mission of professionalizing
-              esports. Choose your pathway below.
+              {t('career.heroDesc')}
             </p>
           </div>
 
@@ -50,17 +51,16 @@ export default function CareerPage() {
                     <Crosshair size={28} />
                   </div>
                   <h3 className="text-2xl font-black text-white uppercase tracking-tight mb-3">
-                    Talent Recruitment
+                    {t('career.talentTitle')}
                   </h3>
                   <p className="text-ignite-gray-600 mb-8 leading-relaxed text-sm">
-                    For aspiring players, streamers, and competitive gaming athletes looking for
-                    professional training and representation.
+                    {t('career.talentDesc')}
                   </p>
                   <ul className="space-y-3 mb-10">
                     {[
-                      'Direct Pro Pipeline',
-                      'Full Scholarship Training',
-                      'Premium Welfare Facilities',
+                      t('career.talentBenefit1'),
+                      t('career.talentBenefit2'),
+                      t('career.talentBenefit3'),
                     ].map((item, idx) => (
                       <li key={idx} className="flex items-center space-x-3 text-sm text-ignite-gray-100">
                         <CheckCircle2 size={14} className="text-ignite-primary" />
@@ -69,7 +69,7 @@ export default function CareerPage() {
                     ))}
                   </ul>
                   <div className="flex items-center text-ignite-primary font-black uppercase tracking-widest text-xs">
-                    Open Registration{' '}
+                    {t('career.openRegistration')}{' '}
                     <ChevronRight
                       size={14}
                       className="ml-2 group-hover:translate-x-1 transition-transform"
@@ -94,11 +94,10 @@ export default function CareerPage() {
                     <Shield size={28} />
                   </div>
                   <h3 className="text-2xl font-black text-white uppercase tracking-tight mb-3">
-                    Staff &amp; Volunteer
+                    {t('career.staffTitle')}
                   </h3>
                   <p className="text-ignite-gray-600 mb-8 leading-relaxed text-sm">
-                    For coaches, analysts, content creators, event managers, and those passionate
-                    about building the esport industry.
+                    {t('career.staffDesc')}
                   </p>
                   <ul className="space-y-3 mb-10">
                     {['Collaborative Environment', 'Industry Networking', 'Skill Development'].map(
@@ -111,7 +110,7 @@ export default function CareerPage() {
                     )}
                   </ul>
                   <div className="flex items-center text-ignite-secondary font-black uppercase tracking-widest text-xs">
-                    View Open Positions{' '}
+                    {t('career.applyNow')}{' '}
                     <ChevronRight
                       size={14}
                       className="ml-2 group-hover:translate-x-1 transition-transform"

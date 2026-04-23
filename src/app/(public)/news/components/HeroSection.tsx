@@ -1,33 +1,35 @@
+'use client';
 import { Images, Newspaper, Play } from 'lucide-react';
 import useNewsPublicContext from '../hooks';
-
-const TABS: { id: null | string; label: string; icon: React.ReactNode }[] = [
-  { id: 'news', label: 'Latest News', icon: <Newspaper size={13} /> },
-  { id: 'image', label: 'Images', icon: <Images size={13} /> },
-  { id: 'video', label: 'Videos', icon: <Play size={13} /> },
-];
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function HeroSection() {
   const { activeTab, setActiveTab } = useNewsPublicContext();
+  const { t } = useI18n();
+
+  const TABS: { id: null | string; label: string; icon: React.ReactNode }[] = [
+    { id: 'news', label: t('news.tabLatest'), icon: <Newspaper size={13} /> },
+    { id: 'image', label: t('news.tabImages'), icon: <Images size={13} /> },
+    { id: 'video', label: t('news.tabVideos'), icon: <Play size={13} /> },
+  ];
   return (
     <>
       <div className="relative z-10 pt-v pb-0">
         <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-primary/20 clip-corner mb-8 reveal-scale">
           <Newspaper size={12} className="text-ignite-primary" />
           <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
-            Media Center
+            {t('news.mediaCenter')}
           </span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-4 reveal">
-          NEWS &amp;
+          {t('news.title1')}
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-primary via-ignite-accent to-ignite-secondary">
-            MEDIA
+            {t('news.title2')}
           </span>
         </h1>
         <p className="text-ignite-gray-400 max-w-xl text-base mb-12 reveal delay-100">
-          Stay updated with the latest news, training highlights, gallery, and video content from
-          TalentCore Esports Foundation.
+          {t('news.heroDesc')}
         </p>
 
         {/* Tab Switcher */}

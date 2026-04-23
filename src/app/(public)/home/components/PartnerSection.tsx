@@ -1,14 +1,16 @@
 'use client';
 import { useReveal } from '@/utils/useReveal';
 import { useHomePublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function PartnerSection() {
   const containerRef = useReveal();
   const { landingHomeData } = useHomePublicContext();
+  const { t } = useI18n();
   return (
     <section ref={containerRef} className="pt-24 w-screen -mx-[calc(50vw-50%)] overflow-hidden">
       <p className="text-slate-500 text-xs font-bold uppercase tracking-[0.3em] mb-8 text-center reveal-fade">
-        Trusted by Global Leaders
+        {t('home.trustedByGlobal')}
       </p>
       <div className="relative">
         {/* Fade edges */}

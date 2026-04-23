@@ -23,6 +23,8 @@ import {
   ChevronDown,
   Swords,
 } from 'lucide-react';
+import LanguageSwitcher from '@/components/atoms/language-switcher';
+import { useI18n } from '@/i18n/I18nProvider';
 
 type TNavLink = {
   type: 'link';
@@ -133,55 +135,61 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const pathname = usePathname();
+  const { t } = useI18n();
 
   const isAdmin = pathname.startsWith('/admin');
 
   const navItems: TNavItem[] = [
-    { type: 'link', name: 'Home', path: '/home', icon: <Home size={14} /> },
-    { type: 'link', name: 'Foundation', path: '/foundation', icon: <Users size={14} /> },
+    { type: 'link', name: t('nav.home'), path: '/home', icon: <Home size={14} /> },
+    { type: 'link', name: t('nav.foundation'), path: '/foundation', icon: <Users size={14} /> },
     {
       type: 'dropdown',
-      name: 'Competitive',
+      name: t('nav.competitive'),
       icon: <Trophy size={14} />,
       items: [
         {
-          name: 'Games',
+          name: t('nav.games'),
           path: '/games',
           icon: <Gamepad2 size={14} />,
-          desc: 'Daftar game & program',
+          desc: t('nav.gamesDesc'),
         },
-        { name: 'Roster', path: '/roaster', icon: <Users size={14} />, desc: 'Tim & talent aktif' },
         {
-          name: 'Matches',
+          name: t('nav.roster'),
+          path: '/roaster',
+          icon: <Users size={14} />,
+          desc: t('nav.rosterDesc'),
+        },
+        {
+          name: t('nav.matches'),
           path: '/matches',
           icon: <Swords size={14} />,
-          desc: 'Jadwal & hasil pertandingan',
+          desc: t('nav.matchesDesc'),
         },
       ],
     },
-    { type: 'link', name: 'News', path: '/news', icon: <Newspaper size={14} /> },
+    { type: 'link', name: t('nav.news'), path: '/news', icon: <Newspaper size={14} /> },
     {
       type: 'dropdown',
-      name: 'Join Us',
+      name: t('nav.joinUs'),
       icon: <Briefcase size={14} />,
       items: [
         {
-          name: 'Career',
+          name: t('nav.career'),
           path: '/career',
           icon: <Briefcase size={14} />,
-          desc: 'Talent & staff rekrutmen',
+          desc: t('nav.careerDesc'),
         },
         {
-          name: 'Offices',
+          name: t('nav.offices'),
           path: '/offices',
           icon: <Building2 size={14} />,
-          desc: 'Lokasi kantor kami',
+          desc: t('nav.officesDesc'),
         },
         {
-          name: 'Contact',
+          name: t('nav.contact'),
           path: '/contact',
           icon: <MessageSquare size={14} />,
-          desc: 'Hubungi kami',
+          desc: t('nav.contactDesc'),
         },
       ],
     },
@@ -274,12 +282,7 @@ const Navbar: React.FC = () => {
                     <span>Exit</span>
                   </Link>
                 ) : (
-                  <Link
-                    href="/admin"
-                    className="relative px-4 py-2 bg-gradient-to-r from-ignite-primary to-ignite-secondary hover:from-ignite-secondary hover:to-ignite-accent text-ignite-900 clip-corner text-xs font-black uppercase tracking-wider transition-all glow-pulse"
-                  >
-                    Admin Portal
-                  </Link>
+                  <LanguageSwitcher />
                 )}
               </div>
             </div>
@@ -385,13 +388,19 @@ const Navbar: React.FC = () => {
               )}
 
           <div className="pt-4 mt-2 border-t border-ignite-700">
-            <Link
-              href={isAdmin ? '/' : '/admin'}
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-ignite-primary to-ignite-secondary text-ignite-900 clip-corner font-black uppercase tracking-wider text-sm"
-            >
-              {isAdmin ? 'Exit CMS' : 'Admin Portal'}
-            </Link>
+            {isAdmin ? (
+              <Link
+                href="/"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-ignite-primary to-ignite-secondary text-ignite-900 clip-corner font-black uppercase tracking-wider text-sm"
+              >
+                Exit CMS
+              </Link>
+            ) : (
+              <div className="flex justify-center">
+                <LanguageSwitcher />
+              </div>
+            )}
           </div>
         </div>
       </div>

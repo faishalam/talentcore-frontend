@@ -1,8 +1,10 @@
+'use client';
 import PublicPagination from '@/components/molecules/public-pagination';
 import { useNewsPublicContext } from '../hooks';
 import { Expand } from 'lucide-react';
 import { useState } from 'react';
 import CInput from '@/components/atoms/input';
+import { useI18n } from '@/i18n/I18nProvider';
 
 function LightboxModal({
   src,
@@ -15,6 +17,7 @@ function LightboxModal({
   title: string;
   onClose: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <div
       className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
@@ -25,7 +28,7 @@ function LightboxModal({
           onClick={onClose}
           className="absolute -top-10 right-0 text-ignite-gray-400 hover:text-white text-[10px] font-black uppercase tracking-widest transition-colors"
         >
-          Tutup ×
+          {t('news.close')}
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} className="w-full max-h-[80vh] object-contain" />
@@ -38,6 +41,7 @@ function LightboxModal({
 }
 
 export default function ImageSection() {
+  const { t } = useI18n();
   const {
     isLoadingGalleryDataList,
     galleryDataList,
@@ -67,7 +71,7 @@ export default function ImageSection() {
         <CInput
           value={gallerySearch}
           onChange={(e) => handleGallerySearchChange(e.target.value)}
-          placeholder="Cari foto"
+          placeholder={t('news.searchPhoto')}
           className="sm:max-w-xs"
         />
       </div>
@@ -83,7 +87,7 @@ export default function ImageSection() {
         </div>
       ) : items.length === 0 ? (
         <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
-          Tidak ada foto
+          {t('news.noPhotos')}
         </div>
       ) : (
         <>

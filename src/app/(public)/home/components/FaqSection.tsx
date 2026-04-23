@@ -3,11 +3,13 @@ import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { useState } from 'react';
 import { useReveal } from '@/utils/useReveal';
 import { useHomePublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const containerRef = useReveal();
   const { landingHomeData } = useHomePublicContext();
+  const { t } = useI18n();
   return (
     <section ref={containerRef} className="relative bg-ignite-900 py-24 overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-20"></div>
@@ -23,17 +25,16 @@ export default function FaqSection() {
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-8 h-[2px] bg-ignite-primary"></div>
               <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
-                FAQ
+                {t('home.faqLabel')}
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1] mb-6">
-              PERTANYAAN
+              {t('home.faqTitle1')}
               <br />
-              <span className="text-ignite-accent">UMUM</span>
+              <span className="text-ignite-accent">{t('home.faqTitle2')}</span>
             </h2>
             <p className="text-ignite-gray-600 text-sm leading-relaxed mb-8">
-              Segala yang perlu kamu tahu sebelum mendaftar — mulai dari proses seleksi, program
-              training, hingga jalur karir profesional.
+              {t('home.faqDesc')}
             </p>
 
             {/* Decorative icon block */}
@@ -43,13 +44,13 @@ export default function FaqSection() {
               </div>
               <div>
                 <p className="text-[9px] text-ignite-gray-600 font-black uppercase tracking-[0.2em]">
-                  Masih ada pertanyaan?
+                  {t('home.stillHaveQuestions')}
                 </p>
                 <a
                   href="/contact"
                   className="text-ignite-primary text-xs font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"
                 >
-                  Hubungi Kami →
+                  {t('home.contactUsArrow')}
                 </a>
               </div>
             </div>

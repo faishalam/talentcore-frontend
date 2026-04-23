@@ -8,8 +8,10 @@ import { TextArea } from '@/components/atoms/input-text-area';
 import CAutoComplete from '@/components/atoms/auto-complete';
 import useCareerApplicationContext from '../../hooks';
 import CButton from '@/components/atoms/button';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function TalentForm() {
+  const { t } = useI18n();
   const {
     talentForm: {
       control,
@@ -38,7 +40,7 @@ export default function TalentForm() {
           className="inline-flex items-center text-ignite-gray-400 hover:text-white text-sm transition-colors mb-10"
         >
           <ArrowLeft size={14} className="mr-2" />
-          Back to Career
+          {t('careerForm.backToCareer')}
         </Link>
 
         <div className="mb-10">
@@ -46,15 +48,14 @@ export default function TalentForm() {
             <Crosshair size={28} />
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter mb-3">
-            Talent
+            {t('careerForm.talentTitle')}
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-primary to-ignite-accent">
-              Registration
+              {t('careerForm.talentTitleHighlight')}
             </span>
           </h1>
           <p className="text-ignite-gray-400 text-sm">
-            Lengkapi data dirimu di bawah ini. Tim recruitment kami akan meninjau dan menghubungimu
-            dalam 3–5 hari kerja.
+            {t('careerForm.talentSubtitle')}
           </p>
         </div>
 
@@ -74,8 +75,8 @@ export default function TalentForm() {
                 {...field}
                 inputClassName="bg-ignite-900/30"
                 value={field.value ?? ''}
-                label="Nama Lengkap *"
-                placeholder="Masukkan nama lengkap"
+                label={t('careerForm.fullName')}
+                placeholder={t('careerForm.fullNamePlaceholder')}
                 error={!!errors.fullname}
                 helperText={errors.fullname?.message}
               />
@@ -91,9 +92,9 @@ export default function TalentForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="Email *"
+                  label={t('careerForm.email')}
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder={t('careerForm.emailPlaceholder')}
                   error={!!errors.email}
                   helperText={errors.email?.message}
                 />
@@ -107,9 +108,9 @@ export default function TalentForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="Phone *"
+                  label={t('careerForm.phone')}
                   type="tel"
-                  placeholder="+62 8xx xxxx xxxx"
+                  placeholder={t('careerForm.phonePlaceholder')}
                   error={!!errors.phone}
                   helperText={errors.phone?.message}
                 />
@@ -125,8 +126,8 @@ export default function TalentForm() {
                 <CAutoComplete
                   variant="dropdown"
                   inputClassName="bg-ignite-900/30"
-                  label="Main Game *"
-                  placeholder={isLoadingDataGameList ? 'Loading games...' : 'Pilih game utama'}
+                  label={t('careerForm.mainGame')}
+                  placeholder={isLoadingDataGameList ? t('careerForm.loadingGames') : t('careerForm.selectGame')}
                   options={gameOptions}
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, val) => option.id === val.id}
@@ -151,8 +152,8 @@ export default function TalentForm() {
                 <CAutoComplete
                   variant="dropdown"
                   inputClassName="bg-ignite-900/30"
-                  label="Role *"
-                  placeholder={!selectedGame ? 'Pilih game terlebih dahulu' : 'Pilih role'}
+                  label={t('careerForm.role')}
+                  placeholder={!selectedGame ? t('careerForm.selectGameFirst') : t('careerForm.selectRole')}
                   options={roleOptions}
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, val) => option.id === val.id}
@@ -177,8 +178,8 @@ export default function TalentForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="In-Game Name (IGN) *"
-                  placeholder="Your IGN"
+                  label={t('careerForm.ign')}
+                  placeholder={t('careerForm.ignPlaceholder')}
                   error={!!errors.ign}
                   helperText={errors.ign?.message}
                 />
@@ -192,8 +193,8 @@ export default function TalentForm() {
                   {...field}
                   inputClassName="bg-ignite-900/30"
                   value={field.value ?? ''}
-                  label="Current Rank *"
-                  placeholder="e.g. Radiant, Mythic Glory"
+                  label={t('careerForm.currentRank')}
+                  placeholder={t('careerForm.rankPlaceholder')}
                   error={!!errors.rank}
                   helperText={errors.rank?.message}
                 />
@@ -209,8 +210,8 @@ export default function TalentForm() {
                 {...field}
                 inputClassName="bg-ignite-900/30"
                 value={field.value ?? ''}
-                label="Pengalaman / Achievements *"
-                placeholder="Ceritakan riwayat tournament, achievement, atau hal lain yang membuatmu menonjol..."
+                label={t('careerForm.experienceTalent')}
+                placeholder={t('careerForm.experienceTalentPlaceholder')}
                 rows={4}
                 error={!!errors.experience}
                 helperText={errors.experience?.message}
@@ -225,7 +226,7 @@ export default function TalentForm() {
               ) : (
                 <Save size={18} />
               )}
-              <span>Submit Application</span>
+              <span>{t('careerForm.submitApplication')}</span>
             </CButton>
           </div>
         </form>

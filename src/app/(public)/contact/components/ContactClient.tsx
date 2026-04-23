@@ -2,32 +2,34 @@
 import { ChevronRight, Loader2, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { useContactPublicContext } from '../hooks';
 import { useReveal } from '@/utils/useReveal';
-
-const CONTACT_INFO = [
-  {
-    icon: <MapPin size={18} className="text-ignite-primary" />,
-    label: 'Head Office',
-    lines: ['Jl. Jenderal Sudirman Kav. 52-53, SCBD', 'Jakarta Selatan, 12190'],
-  },
-  {
-    icon: <Mail size={18} className="text-ignite-primary" />,
-    label: 'Email',
-    lines: ['contact@talentcore.org', 'recruitment@talentcore.org'],
-  },
-  {
-    icon: <Phone size={18} className="text-ignite-primary" />,
-    label: 'Telepon',
-    lines: ['+62 21 5785 1234', 'Senin – Jumat, 09.00 – 18.00 WIB'],
-  },
-];
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function ContactClient() {
   const containerRef = useReveal();
+  const { t } = useI18n();
   const { form, onSubmit, isLoadingCreateInquiry } = useContactPublicContext();
   const {
     register,
     formState: { errors },
   } = form;
+
+  const CONTACT_INFO = [
+    {
+      icon: <MapPin size={18} className="text-ignite-primary" />,
+      label: 'Head Office',
+      lines: ['Jl. Jenderal Sudirman Kav. 52-53, SCBD', 'Jakarta Selatan, 12190'],
+    },
+    {
+      icon: <Mail size={18} className="text-ignite-primary" />,
+      label: 'Email',
+      lines: ['contact@talentcore.org', 'recruitment@talentcore.org'],
+    },
+    {
+      icon: <Phone size={18} className="text-ignite-primary" />,
+      label: 'Phone',
+      lines: ['+62 21 5785 1234', 'Mon – Fri, 09:00 – 18:00 WIB'],
+    },
+  ];
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-ignite-900">
@@ -38,7 +40,7 @@ export default function ContactClient() {
         <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-primary/20 clip-corner mb-8 reveal-scale">
           <MessageSquare size={12} className="text-ignite-primary" />
           <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
-            Hubungi Kami
+            {t('contact.contactInfo')}
           </span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-4 reveal">
@@ -49,8 +51,7 @@ export default function ContactClient() {
           </span>
         </h1>
         <p className="text-ignite-gray-400 max-w-lg text-base reveal delay-100">
-          Punya pertanyaan, ingin berkolaborasi, atau sekadar ingin tahu lebih tentang TalentCore?
-          Kirim pesan dan kami akan membalas secepatnya.
+          {t('contact.sendMessage')}
         </p>
       </div>
 
@@ -61,7 +62,7 @@ export default function ContactClient() {
           <div className="lg:col-span-2 space-y-8 reveal-left">
             <div>
               <h2 className="text-white font-black text-lg uppercase tracking-tight mb-6">
-                Informasi Kontak
+                {t('contact.contactInfo')}
               </h2>
               <div className="space-y-6">
                 {CONTACT_INFO.map((item, idx) => (
@@ -93,13 +94,13 @@ export default function ContactClient() {
             {/* Quick links */}
             <div className="bg-ignite-800 border border-ignite-700 p-5">
               <p className="text-ignite-gray-400 text-[10px] font-black uppercase tracking-widest mb-4">
-                Lihat Juga
+                {t('contact.seeAlso')}
               </p>
               <div className="space-y-2">
                 {[
-                  { label: 'Loker & Rekrutmen', href: '/career' },
-                  { label: 'Lokasi Kantor Kami', href: '/offices' },
-                  { label: 'Tentang Foundation', href: '/foundation' },
+                  { label: t('contact.jobsRecruitment'), href: '/career' },
+                  { label: t('contact.ourOfficeLocations'), href: '/offices' },
+                  { label: t('contact.aboutFoundation'), href: '/foundation' },
                 ].map((link) => (
                   <a
                     key={link.href}
@@ -124,7 +125,7 @@ export default function ContactClient() {
               <div className="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 border-ignite-primary/10"></div>
 
               <h2 className="text-white font-black text-lg uppercase tracking-tight mb-6">
-                Kirim Pesan
+                {t('contact.sendMessage')}
               </h2>
 
               <form onSubmit={onSubmit} noValidate className="space-y-5">
@@ -132,11 +133,11 @@ export default function ContactClient() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-ignite-gray-400 mb-2">
-                      Nama <span className="text-ignite-primary">*</span>
+                      {t('contact.name')} <span className="text-ignite-primary">*</span>
                     </label>
                     <input
                       {...register('name')}
-                      placeholder="Nama lengkap"
+                      placeholder={t('contact.namePlaceholder')}
                       className="w-full bg-ignite-900 border border-ignite-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-ignite-primary/60 transition-colors placeholder:text-ignite-gray-900"
                     />
                     {errors.name && (
@@ -145,12 +146,12 @@ export default function ContactClient() {
                   </div>
                   <div>
                     <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-ignite-gray-400 mb-2">
-                      Email <span className="text-ignite-primary">*</span>
+                      {t('contact.email')} <span className="text-ignite-primary">*</span>
                     </label>
                     <input
                       {...register('email')}
                       type="email"
-                      placeholder="your@email.com"
+                      placeholder={t('contact.emailPlaceholder')}
                       className="w-full bg-ignite-900 border border-ignite-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-ignite-primary/60 transition-colors placeholder:text-ignite-gray-900"
                     />
                     {errors.email && (
@@ -162,12 +163,12 @@ export default function ContactClient() {
                 {/* Message */}
                 <div>
                   <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-ignite-gray-400 mb-2">
-                    Pesan <span className="text-ignite-primary">*</span>
+                    {t('contact.message')} <span className="text-ignite-primary">*</span>
                   </label>
                   <textarea
                     {...register('message')}
                     rows={6}
-                    placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."
+                    placeholder={t('contact.messagePlaceholder')}
                     className="w-full bg-ignite-900 border border-ignite-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-ignite-primary/60 transition-colors placeholder:text-ignite-gray-900 resize-none"
                   />
                   {errors.message && (
@@ -184,11 +185,11 @@ export default function ContactClient() {
                   {isLoadingCreateInquiry ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
-                      Mengirim...
+                      {t('contact.sending')}
                     </>
                   ) : (
                     <>
-                      Kirim Pesan
+                      {t('contact.sendInquiry')}
                       <ChevronRight size={15} />
                     </>
                   )}

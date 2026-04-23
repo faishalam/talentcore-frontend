@@ -7,10 +7,12 @@ import PlayerCard from './components/PlayerCard';
 import PlayerModal from './components/PlayerModal';
 import CAutoComplete from '@/components/atoms/auto-complete';
 import CInput from '@/components/atoms/input';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export default function Page() {
   const { talentDataList, setPage, search, handleSearchChange, setFilter, filter, gameDataList } =
     useRoasterPublicContext();
+  const { t } = useI18n();
   const containerRef = useReveal([talentDataList]);
 
   return (
@@ -23,17 +25,16 @@ export default function Page() {
           <div className="flex items-center space-x-3 mb-4">
             <div className="w-8 h-[2px] bg-ignite-accent"></div>
             <span className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em]">
-              Team Roster
+              {t('roaster.teamRoster')}
             </span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="w-full">
               <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3">
-                DIGITAL <span className="text-ignite-primary">ROSTER</span>
+                {t('roaster.title1')} <span className="text-ignite-primary">{t('roaster.title2')}</span>
               </h1>
               <p className="text-ignite-gray-600 max-w-xl">
-                Meet the elite athletes of TalentCore Foundation. Filter through our divisions to
-                find your favorite players.
+                {t('roaster.desc')}
               </p>
             </div>
           </div>
@@ -42,7 +43,7 @@ export default function Page() {
             <CInput
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search Roaster"
+              placeholder={t('roaster.searchRoster')}
             />
             <CAutoComplete
               options={
@@ -62,7 +63,7 @@ export default function Page() {
                   game: selected ? (selected as { value: string }).value : null,
                 });
               }}
-              placeholder="Select Game"
+              placeholder={t('roaster.selectGame')}
             />
           </div>
         </div>

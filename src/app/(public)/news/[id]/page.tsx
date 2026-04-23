@@ -4,6 +4,7 @@ import useNewsDetailContext from './hooks';
 import formatDate from '@/utils/formatDate';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Newspaper, User } from 'lucide-react';
+import { useI18n } from '@/i18n/I18nProvider';
 
 function ArticleDetailSkeleton() {
   return (
@@ -38,6 +39,7 @@ function ArticleDetailSkeleton() {
 
 export default function NewsDetailPage() {
   const { newsDataById, isLoadingNewsDataById } = useNewsDetailContext();
+  const { t } = useI18n();
   const containerRef = useReveal([newsDataById]);
 
   return (
@@ -57,13 +59,13 @@ export default function NewsDetailPage() {
               <Newspaper size={28} className="text-ignite-gray-800" />
             </div>
             <p className="text-ignite-gray-700 text-sm font-black uppercase tracking-widest">
-              Artikel tidak ditemukan
+              {t('news.articleNotFound')}
             </p>
             <Link
               href="/news?section=news"
               className="flex items-center gap-2 text-ignite-primary text-xs font-black uppercase tracking-widest hover:gap-3 transition-all"
             >
-              <ArrowLeft size={12} /> Kembali ke News
+              <ArrowLeft size={12} /> {t('news.backToNews')}
             </Link>
           </div>
         ) : (
@@ -75,7 +77,7 @@ export default function NewsDetailPage() {
                 className="group flex items-center gap-2 text-ignite-gray-700 hover:text-ignite-primary text-[10px] font-black uppercase tracking-widest transition-colors"
               >
                 <ArrowLeft size={12} className="group-hover:-translate-x-1 transition-transform" />
-                Media Center
+                {t('news.mediaCenter')}
               </Link>
               <span className="text-ignite-700">/</span>
               <span className="text-ignite-gray-800 text-[10px] font-black uppercase tracking-widest truncate max-w-xs">
@@ -87,7 +89,7 @@ export default function NewsDetailPage() {
             <div className="mb-6 reveal">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 border border-ignite-accent/30 bg-ignite-accent/8 text-ignite-accent text-[9px] font-black uppercase tracking-widest clip-corner">
                 <Newspaper size={9} />
-                {newsDataById.type === 'news' ? 'News' : 'Program'}
+                {newsDataById.type === 'news' ? t('news.typeNews') : t('news.typeProgram')}
               </span>
             </div>
 
@@ -145,7 +147,7 @@ export default function NewsDetailPage() {
                   <div className="absolute -top-px left-0 w-full h-[1px] bg-gradient-to-r from-ignite-primary/40 via-ignite-accent/20 to-transparent" />
                   <div className="absolute top-0 left-0 w-2 h-6 bg-ignite-primary" />
                   <p className="pl-5 text-[9px] font-black uppercase tracking-[0.3em] text-ignite-primary">
-                    Artikel Lengkap
+                    {t('news.fullArticle')}
                   </p>
                 </div>
 
@@ -181,11 +183,11 @@ export default function NewsDetailPage() {
                 className="group flex items-center gap-2 px-5 py-2.5 border border-ignite-700 hover:border-ignite-primary/40 text-ignite-gray-700 hover:text-white text-[10px] font-black uppercase tracking-widest transition-all clip-corner"
               >
                 <ArrowLeft size={11} className="group-hover:-translate-x-1 transition-transform" />
-                Semua Berita
+                {t('news.allArticles')}
               </Link>
               <div className="flex items-center gap-2 text-ignite-gray-900 text-[9px] font-black uppercase tracking-widest">
                 <div className="w-1 h-1 bg-ignite-primary" />
-                TalentCore Media
+                {t('news.talentCoreMedia')}
                 <div className="w-1 h-1 bg-ignite-accent" />
               </div>
             </div>

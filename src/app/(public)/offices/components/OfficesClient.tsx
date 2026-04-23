@@ -3,6 +3,7 @@ import { Building2, ChevronRight, Clock, Mail, MapPin, Phone, Zap } from 'lucide
 import Link from 'next/link';
 import { useReveal } from '@/utils/useReveal';
 import useOfficesPublicContext from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
 
 const staggerDelays = ['delay-100', 'delay-200', 'delay-300', 'delay-400'];
 
@@ -31,6 +32,7 @@ function getMapsEmbedUrl(
 
 export default function OfficesClient() {
   const { officesDataList, isLoadingOfficesDataList } = useOfficesPublicContext();
+  const { t } = useI18n();
   const containerRef = useReveal([officesDataList]);
 
   const headOffice = officesDataList?.head_office;
@@ -45,19 +47,18 @@ export default function OfficesClient() {
         <div className="inline-flex items-center space-x-3 px-4 py-2 bg-ignite-800 border border-ignite-primary/20 clip-corner mb-8 reveal-scale">
           <Building2 size={12} className="text-ignite-primary" />
           <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
-            Our Locations
+            {t('offices.ourLocations')}
           </span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-4 reveal">
-          OFFICE
+          {t('offices.title1')}
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-primary via-ignite-accent to-ignite-secondary">
-            NETWORK
+            {t('offices.title2')}
           </span>
         </h1>
         <p className="text-ignite-gray-400 max-w-xl text-base reveal delay-100">
-          TalentCore berkembang ke seluruh Indonesia, mulai dari Head Office Jakarta hingga rencana
-          ekspansi nasional.
+          {t('offices.desc')}
         </p>
       </div>
 
@@ -78,7 +79,7 @@ export default function OfficesClient() {
             <div className="flex items-center gap-4 mb-10 reveal">
               <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-primary/40 to-transparent"></div>
               <h2 className="text-xs font-black uppercase tracking-[0.3em] text-ignite-primary">
-                Active Offices
+                {t('offices.activeOffices')}
               </h2>
               <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-primary/40 to-transparent"></div>
             </div>
@@ -100,7 +101,7 @@ export default function OfficesClient() {
                       <div>
                         {office.is_head_office && (
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-ignite-primary/10 border border-ignite-primary/30 text-ignite-primary text-[9px] font-black uppercase tracking-widest mb-3">
-                            <Zap size={9} fill="currentColor" /> Head Office
+                            <Zap size={9} fill="currentColor" /> {t('offices.headOffice')}
                           </span>
                         )}
                         <h3 className="text-white font-black text-lg leading-tight">
@@ -158,7 +159,7 @@ export default function OfficesClient() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 text-ignite-primary text-[10px] font-black uppercase tracking-widest hover:gap-3 transition-all mt-2"
                     >
-                      Open in Google Maps <ChevronRight size={10} />
+                      {t('offices.openInGoogleMaps')} <ChevronRight size={10} />
                     </a>
                   </div>
                 </div>
@@ -171,7 +172,7 @@ export default function OfficesClient() {
               <div className="flex items-center gap-4 mb-8 reveal">
                 <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-accent/40 to-transparent"></div>
                 <h2 className="text-xs font-black uppercase tracking-[0.3em] text-ignite-accent">
-                  Head Office - {headOffice.city}
+                  {t('offices.headOffice')} - {headOffice.city}
                 </h2>
                 <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-accent/40 to-transparent"></div>
               </div>
@@ -189,7 +190,7 @@ export default function OfficesClient() {
                 <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-ignite-accent/20 z-10"></div>
                 <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-ignite-accent/20 z-10"></div>
                 <p className="text-ignite-accent text-[10px] uppercase font-black tracking-widest mb-2">
-                  Open map location
+                  {t('offices.openMapLocation')}
                 </p>
                 <h3 className="text-white text-2xl font-black uppercase tracking-tight mb-2">
                   {headOffice.name}
@@ -225,10 +226,10 @@ export default function OfficesClient() {
                 <div className="h-[1px] flex-1 bg-gradient-to-r from-ignite-accent/30 to-transparent"></div>
                 <div className="text-center">
                   <p className="text-ignite-accent text-[10px] font-black uppercase tracking-[0.3em] mb-1">
-                    Coming Soon
+                    {t('offices.comingSoon')}
                   </p>
                   <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
-                    Future Expansions
+                    {t('offices.futureExpansions')}
                   </h2>
                 </div>
                 <div className="h-[1px] flex-1 bg-gradient-to-l from-ignite-accent/30 to-transparent"></div>
@@ -248,7 +249,7 @@ export default function OfficesClient() {
                     <div className="flex items-center gap-2 mb-4">
                       <Clock size={11} className="text-ignite-gray-800" />
                       <span className="text-ignite-gray-800 text-[10px] font-bold uppercase tracking-widest">
-                        Planned
+                        {t('offices.planned')}
                       </span>
                     </div>
                     <div className="w-8 h-8 bg-ignite-800 border border-ignite-700 flex items-center justify-center mb-4">
@@ -268,12 +269,12 @@ export default function OfficesClient() {
 
               <div className="text-center mt-12">
                 <p className="text-ignite-gray-800 text-xs">
-                  Tertarik membawa TalentCore ke kotamu?{' '}
+                  {t('offices.interestedBringing')}{' '}
                   <Link
                     href="/contact"
                     className="text-ignite-primary hover:text-ignite-accent transition-colors font-bold"
                   >
-                    Hubungi kami
+                    {t('offices.contactUs')}
                   </Link>
                 </p>
               </div>
