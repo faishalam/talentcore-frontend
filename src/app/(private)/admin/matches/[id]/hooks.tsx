@@ -69,9 +69,7 @@ const useMatchDetail = () => {
   const isGameInOptions = gameOptions.some((g) => g.id === selectedGameId);
 
   const { data: dataGameById } = useGameById(
-    selectedGameId && !isGameInOptions
-      ? { params: { id: selectedGameId } }
-      : undefined,
+    selectedGameId && !isGameInOptions ? { params: { id: selectedGameId } } : undefined,
   );
 
   const selectedGame = gameOptions.find((g) => g.id === selectedGameId) ?? dataGameById ?? null;
@@ -139,6 +137,7 @@ const useMatchDetail = () => {
     if (selectedGame && !gameSearch) {
       setGameSearch(selectedGame.name);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedGame]);
 
   useEffect(() => {
@@ -146,6 +145,7 @@ const useMatchDetail = () => {
       setValueMatchForm('score_us', null);
       setValueMatchForm('score_opponent', null);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watchMatchForm('status')]);
 
   return {

@@ -112,6 +112,7 @@ const useGameDetail = () => {
         localStorage.removeItem(PERSIST_KEY);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataGameById, mode]);
 
   return {

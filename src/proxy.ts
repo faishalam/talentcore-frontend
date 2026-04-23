@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-export function proxy(request: NextRequest) {
+export function proxy(_request: NextRequest): NextResponse | void {
   // const { pathname } = request.nextUrl;
-  const refreshToken = request.cookies.get('refreshToken')?.value;
+  // const refreshToken = request.cookies.get('refreshToken')?.value;
   // const isAuthenticated = !!refreshToken;
 
   // If accessing login page while authenticated, redirect to admin dashboard
@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
   //   return NextResponse.redirect(loginUrl);
   // }
 
-    return NextResponse.next();
+  return NextResponse.next();
 }
 
 export const config = {

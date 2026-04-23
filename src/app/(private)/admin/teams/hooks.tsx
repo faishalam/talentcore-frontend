@@ -61,7 +61,6 @@ const useTeamManagement = () => {
     fetchNextPage: fetchNextGamePage,
     hasNextPage: hasNextGamePage,
     isFetchingNextPage: isFetchingNextGamePage,
-    isPending: isLoadingGameOptions,
   } = useTalentGameFilter({
     params: { search: debouncedGameSearch, limit: 5 },
   });

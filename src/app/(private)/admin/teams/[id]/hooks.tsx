@@ -9,7 +9,6 @@ import { toast } from 'sonner';
 import useTeamById from '@/services/teams/useTeamById';
 import useTeamCreate from '@/services/teams/useTeamCreate';
 import useTeamUpdate from '@/services/teams/useTeamUpdate';
-import useGameList from '@/services/games/useGameList';
 import useTalentGameFilter from '@/services/talents/useTalentGameFilter';
 import useTalentList from '@/services/talents/useTalentList';
 import { teamFormSchema, TTeamForm, TTeamMember } from './validator';
@@ -187,6 +186,7 @@ const useTeamDetail = () => {
         localStorage.removeItem(PERSIST_KEY);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataTeamById, mode]);
 
   return {

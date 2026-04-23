@@ -6,7 +6,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 
 export default function FounderQuoteSection() {
   const containerRef = useReveal();
-  const { landingFoundationData } = useFoundationPublicContext();
+  useFoundationPublicContext();
   const { t } = useI18n();
   return (
     <>
@@ -42,7 +42,10 @@ export default function FounderQuoteSection() {
               </div>
               <p className="text-2xl md:text-3xl font-bold text-ignite-gray-100 leading-relaxed mb-8">
                 &quot;{t('foundation.founderQuotePart1')}{' '}
-                <span className="text-ignite-accent font-black">{t('foundation.founderQuoteHighlight')}</span> {t('foundation.founderQuotePart2')}&quot;
+                <span className="text-ignite-accent font-black">
+                  {t('foundation.founderQuoteHighlight')}
+                </span>{' '}
+                {t('foundation.founderQuotePart2')}&quot;
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-10 h-[2px] bg-gradient-to-r from-ignite-primary to-transparent"></div>

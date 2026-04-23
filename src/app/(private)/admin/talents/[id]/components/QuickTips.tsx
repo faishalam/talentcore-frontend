@@ -1,15 +1,4 @@
-import {
-  Lightbulb,
-  User,
-  BarChart3,
-  Camera,
-  Award,
-  CheckCircle2,
-  ArrowRight,
-  Eye,
-  Pencil,
-  Plus,
-} from 'lucide-react';
+import { Lightbulb, User, BarChart3, Camera, Award, CheckCircle2, ArrowRight } from 'lucide-react';
 import useTalentDetailContext from '../hooks';
 
 const STEPS = [
@@ -50,32 +39,7 @@ const STEPS = [
   },
 ];
 
-const MODE_INFO = {
-  create: {
-    icon: <Plus size={14} />,
-    label: 'CREATE',
-    desc: 'Register a new talent',
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-500/10',
-    border: 'border-emerald-500/20',
-  },
-  update: {
-    icon: <Pencil size={14} />,
-    label: 'EDIT',
-    desc: 'Update existing talent data',
-    color: 'text-ignite-secondary',
-    bg: 'bg-ignite-secondary/10',
-    border: 'border-ignite-secondary/20',
-  },
-  view: {
-    icon: <Eye size={14} />,
-    label: 'VIEW',
-    desc: 'Melihat detail talent (read-only)',
-    color: 'text-sky-400',
-    bg: 'bg-sky-500/10',
-    border: 'border-sky-500/20',
-  },
-};
+type ModeKey = 'create' | 'update' | 'view';
 
 const TIPS = [
   'IGN must be unique and match the in-game name',
@@ -87,8 +51,7 @@ const TIPS = [
 
 export default function QuickTips() {
   const { mode } = useTalentDetailContext();
-  const modeKey = (mode || 'create') as keyof typeof MODE_INFO;
-//   const modeInfo = MODE_INFO[modeKey];
+  const modeKey = (mode || 'create') as ModeKey;
 
   return (
     <div className="space-y-4 top-6">
@@ -117,7 +80,9 @@ export default function QuickTips() {
         <div className="space-y-1">
           {STEPS.map((step, i) => (
             <div key={i}>
-              <div className={`flex items-center gap-3 p-2.5 border ${step.borderColor} bg-ignite-900/30`}>
+              <div
+                className={`flex items-center gap-3 p-2.5 border ${step.borderColor} bg-ignite-900/30`}
+              >
                 <div className={`flex-shrink-0 ${step.color}`}>{step.icon}</div>
                 <div className="min-w-0">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${step.color}`}>

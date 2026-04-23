@@ -113,6 +113,7 @@ const useTalentDetail = () => {
         localStorage.removeItem(PERSIST_KEY);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataTalentById, mode]);
   return {
     id,

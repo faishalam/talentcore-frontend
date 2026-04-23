@@ -1,7 +1,5 @@
 'use client';
 
-import { Suspense } from 'react';
-import { Box } from '@mui/material';
 import { GlobalProvider } from './hooks';
 import Sidebar from '@/components/molecules/sidebar';
 

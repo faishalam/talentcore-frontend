@@ -14,7 +14,7 @@ const useMatchSocket = () => {
       transports: ['websocket', 'polling'],
     });
 
-    socket.on('matchesUpdated', (data) => {
+    socket.on('matchesUpdated', () => {
       queryClient.invalidateQueries({ queryKey: ['useMatchList'] });
       queryClient.invalidateQueries({ queryKey: ['useMatchStatistics'] });
       queryClient.invalidateQueries({ queryKey: ['useLandingMatches'] });

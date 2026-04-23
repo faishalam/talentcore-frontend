@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import Cookies from 'js-cookie';
 import en from './locales/en.json';
 import id from './locales/id.json';
@@ -30,14 +30,14 @@ const getNested = (obj: unknown, path: string): unknown => {
 };
 
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<TLocale>(DEFAULT_LOCALE);
-
-  useEffect(() => {
+  const [locale, setLocaleState] = useState<TLocale>(() => {
+    if (typeof window === 'undefined') return DEFAULT_LOCALE;
     const saved = Cookies.get(COOKIE_KEY) as TLocale | undefined;
     if (saved && (saved === 'en' || saved === 'id' || saved === 'zh')) {
-      setLocaleState(saved);
+      return saved;
     }
-  }, []);
+    return DEFAULT_LOCALE;
+  });
 
   const setLocale = useCallback((l: TLocale) => {
     setLocaleState(l);

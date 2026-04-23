@@ -12,13 +12,6 @@ import ModalMatchControl from './components/modalUpdateStatus';
 import useGlobalContext from '../../hooks';
 import CAutoComplete from '@/components/atoms/auto-complete';
 
-const statusTabs = [
-  { label: 'All', value: '' },
-  { label: 'Upcoming', value: 'upcoming' },
-  { label: 'Live', value: 'live' },
-  { label: 'Past', value: 'past' },
-];
-
 export default function Page() {
   const {
     dataMatchList,
@@ -44,9 +37,6 @@ export default function Page() {
     fetchNextGamePage,
     hasNextGamePage,
     isFetchingNextGamePage,
-    dataMatchStatistics,
-    isLoadingMatchStatistics,
-    gameSearch,
     setGameSearch,
   } = useMatchManagementContext();
   const { isLoadingDataProfile } = useGlobalContext();
@@ -66,9 +56,7 @@ export default function Page() {
           <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tighter">
             Matches
           </h1>
-          <p className="text-slate-300 text-sm leading-relaxed mt-2">
-            Manage esport match data
-          </p>
+          <p className="text-slate-300 text-sm leading-relaxed mt-2">Manage esport match data</p>
         </div>
         <CButton
           onClick={() => {

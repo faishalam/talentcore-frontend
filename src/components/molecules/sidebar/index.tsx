@@ -13,7 +13,6 @@ import {
   Gamepad2,
   Trophy,
   Newspaper,
-  Briefcase,
   MessageSquare,
   Settings,
   LogOut,
@@ -82,15 +81,14 @@ const Sidebar: React.FC = () => {
   const router = useRouter();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const queryClient = useQueryClient();
-  const { dataProfile, isLoadingDataProfile } = useGlobalContext();
+  const { isLoadingDataProfile } = useGlobalContext();
 
   useEffect(() => {
-    setMounted(true);
     try {
       const saved = JSON.parse(localStorage.getItem('sidebarMinimized') || 'false') as boolean;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsMinimized(saved);
     } catch {
       /* noop */

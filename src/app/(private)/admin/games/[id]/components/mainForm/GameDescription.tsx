@@ -5,7 +5,7 @@ import { useGameDetailContext } from '../../hooks';
 import { TextArea } from '@/components/atoms/input-text-area';
 
 export default function GameDescription() {
-  const { controlGameForm, errorsGameForm, watchGameForm, mode } = useGameDetailContext();
+  const { controlGameForm, errorsGameForm, mode } = useGameDetailContext();
   const isView = mode === 'view';
   return (
     <div className="relative bg-ignite-800 border border-ignite-700 p-8">

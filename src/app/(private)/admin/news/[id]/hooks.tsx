@@ -93,6 +93,7 @@ const useNewsDetail = () => {
         localStorage.removeItem(PERSIST_KEY);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataNewsById, mode]);
 
   return {

@@ -1,12 +1,4 @@
-import {
-  Lightbulb,
-  Users,
-  FileText,
-  Camera,
-  Settings,
-  CheckCircle2,
-  ArrowRight,
-} from 'lucide-react';
+import { Lightbulb, Users, FileText, Settings, CheckCircle2, ArrowRight } from 'lucide-react';
 import useTeamDetailContext from '../hooks';
 
 const STEPS = [

@@ -1,6 +1,6 @@
 'use client';
 
-import { Users, UserCheck, Shield } from 'lucide-react';
+import { Users, Shield } from 'lucide-react';
 import { Skeleton } from '@mui/material';
 import useTeamManagementContext from '../hooks';
 

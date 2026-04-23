@@ -4,9 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { createContext, useContext, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { loginFormSchema, TLoginForm } from './validator';
-import { Schema } from 'zod';
 import useLogin from '@/services/auth/useLogin';
-import { AuthServices } from '@/services/authServices';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 

@@ -41,6 +41,7 @@ export default function ModalMatchControl({
       setScoreOpponent(match.score_opponent ?? null);
       setErrors({});
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [match?.score_us, match?.score_opponent, match?.status]);
 
   if (!isOpen || !match) return null;

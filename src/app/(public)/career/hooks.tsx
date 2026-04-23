@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useMemo, useState } from 'react';
-import { FieldErrors, SubmitHandler, useForm } from 'react-hook-form';
+import { SubmitHandler, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
@@ -37,8 +37,8 @@ const useCareerApplication = () => {
     },
   });
 
-  const watchedGameId = talentForm.watch('game_id');
-  const watchedRoleId = talentForm.watch('role_id');
+  const watchedGameId = useWatch({ control: talentForm.control, name: 'game_id' });
+  const watchedRoleId = useWatch({ control: talentForm.control, name: 'role_id' });
 
   const selectedGame = useMemo<TGameList | null>(
     () => gameOptions.find((g) => g.id === watchedGameId) ?? null,

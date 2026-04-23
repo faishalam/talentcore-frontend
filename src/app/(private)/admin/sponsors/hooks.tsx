@@ -8,7 +8,7 @@ import useSponsorList from '@/services/sponsor/useSponsorList';
 import useSponsorDelete from '@/services/sponsor/useSponsorDelete';
 import useSponsorStatistics from '@/services/sponsor/useSponsorStatistics';
 import { TSponsorList } from '@/services/sponsor/types';
-import { Edit, Trash2, Eye, ExternalLink } from 'lucide-react';
+import { Edit, Trash2, Eye } from 'lucide-react';
 import { IconButton } from '@mui/material';
 import { TColumn } from '@/components/molecules/datatable';
 import useGlobalContext from '../../hooks';
@@ -57,7 +57,11 @@ const useSponsorManagement = () => {
         render: (row) =>
           row.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={row.logo_url} alt="" className="w-10 h-10 object-contain clip-corner bg-ignite-900/50 border border-ignite-700 p-0.5" />
+            <img
+              src={row.logo_url}
+              alt=""
+              className="w-10 h-10 object-contain clip-corner bg-ignite-900/50 border border-ignite-700 p-0.5"
+            />
           ) : (
             <div className="w-10 h-10 bg-ignite-700 clip-corner" />
           ),

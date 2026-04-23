@@ -1,14 +1,5 @@
 import { z } from 'zod';
 
-const achievementSchema = z.object({
-  title: z
-    .string({ message: 'Achievement title is required' })
-    .min(1, 'Achievement title is required'),
-  description: z
-    .string({ message: 'Achievement description is required' })
-    .min(1, 'Achievement description is required'),
-});
-
 export const talentFormSchema = z.object({
   fullname: z.string({ message: 'Full name is required' }).min(1, 'Full name is required'),
   ign: z.string({ message: 'IGN is required' }).min(2, 'IGN must be at least 2 characters'),

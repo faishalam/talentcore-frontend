@@ -2,7 +2,6 @@
 
 import useProfile from '@/services/auth/useProfile';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { z } from 'zod';
 
 type FormMode = 'create' | 'update' | 'view' | '';
 
@@ -71,6 +70,7 @@ const useGlobal = () => {
 
   useEffect(() => {
     const user = localStorage.getItem('talent-form-mode') as FormMode;
+    /* eslint-disable react-hooks/set-state-in-effect */
     if (user) setTalentFormMode(user);
 
     const game = localStorage.getItem('game-form-mode') as FormMode;
@@ -96,6 +96,7 @@ const useGlobal = () => {
 
     const officeMode = localStorage.getItem('office-form-mode') as FormMode;
     if (officeMode) setOfficeFormMode(officeMode);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   return {

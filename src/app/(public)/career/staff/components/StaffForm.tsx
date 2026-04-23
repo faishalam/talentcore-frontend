@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, ChevronRight, Loader2, Save, Shield } from 'lucide-react';
+import { ArrowLeft, Loader2, Save, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { Controller } from 'react-hook-form';
 import CInput from '@/components/atoms/input';
@@ -45,9 +45,7 @@ export default function StaffForm() {
               {t('careerForm.staffTitleHighlight')}
             </span>
           </h1>
-          <p className="text-ignite-gray-400 text-sm">
-            {t('careerForm.staffSubtitle')}
-          </p>
+          <p className="text-ignite-gray-400 text-sm">{t('careerForm.staffSubtitle')}</p>
         </div>
 
         <form

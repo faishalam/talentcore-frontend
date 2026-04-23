@@ -29,7 +29,6 @@ export default function Page() {
     fetchNextGamePage,
     hasNextGamePage,
     isFetchingNextGamePage,
-    gameSearch,
     filter,
     setFilter,
     setGameSearch,

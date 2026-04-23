@@ -117,6 +117,7 @@ const useTalentManagement = () => {
         width: '60px',
         render: (row) =>
           row.photo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img src={row.photo_url} alt="" className="w-8 h-8 object-cover clip-corner" />
           ) : (
             <div className="w-8 h-8 bg-ignite-700 clip-corner" />
@@ -215,7 +216,7 @@ const useTalentManagement = () => {
         ),
       },
     ],
-    [router, mutateDeleteTalent, page, limit],
+    [router, mutateDeleteTalent, page, limit, modalWarningInfo, setTalentFormMode],
   );
 
   return {

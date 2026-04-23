@@ -1,15 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import {
-  X,
-  Search,
-  UserCircle2,
-  Shield,
-  Check,
-  Users,
-  Gamepad2,
-} from 'lucide-react';
+import { X, Search, UserCircle2, Shield, Check, Users, Gamepad2 } from 'lucide-react';
 import { useTeamDetailContext } from '../hooks';
 import { TTeamMember } from '../validator';
 import CAutoComplete from '@/components/atoms/auto-complete';
@@ -23,7 +15,6 @@ export default function AssignTalentModal() {
     setTalentSearch,
     dataTalentList,
     isLoadingTalentList,
-    talentPage,
     setTalentPage,
     formMembers,
     onAddMembers,
@@ -33,7 +24,6 @@ export default function AssignTalentModal() {
     fetchNextGamePage,
     hasNextGamePage,
     isFetchingNextGamePage,
-    gameSearch,
     setGameSearch,
   } = useTeamDetailContext();
 
@@ -77,14 +67,16 @@ export default function AssignTalentModal() {
     setSelections([]);
     setTalentPage(1);
     setTalentSearch('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedGameId]);
 
   // Reset talent page when search changes
   useEffect(() => {
     setTalentPage(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [talentSearch]);
 
-  const talents = dataTalentList?.data ?? [];
+  const talents = useMemo(() => dataTalentList?.data ?? [], [dataTalentList]);
 
   // Filter out talents already assigned to the same game in form
   const existingKeys = useMemo(
@@ -93,14 +85,11 @@ export default function AssignTalentModal() {
   );
   const availableTalents = useMemo(
     () =>
-      selectedGameId
-        ? talents.filter((t) => !existingKeys.has(`${t.id}:${selectedGameId}`))
-        : [],
+      selectedGameId ? talents.filter((t) => !existingKeys.has(`${t.id}:${selectedGameId}`)) : [],
     [talents, existingKeys, selectedGameId],
   );
 
-  const isSelected = (talentId: string) =>
-    selections.some((s) => s.talent_id === talentId);
+  const isSelected = (talentId: string) => selections.some((s) => s.talent_id === talentId);
 
   const getSelectedRole = (talentId: string) =>
     selections.find((s) => s.talent_id === talentId)?.game_role_id ?? '';
@@ -129,17 +118,13 @@ export default function AssignTalentModal() {
     const roleName = roleOptions.find((o) => o.value === roleId)?.name ?? '';
     setSelections((prev) =>
       prev.map((s) =>
-        s.talent_id === talentId
-          ? { ...s, game_role_id: roleId, game_role_name: roleName }
-          : s,
+        s.talent_id === talentId ? { ...s, game_role_id: roleId, game_role_name: roleName } : s,
       ),
     );
   };
 
   const isValid =
-    selections.length > 0 &&
-    !!selectedGameId &&
-    selections.every((s) => s.game_role_id !== '');
+    selections.length > 0 && !!selectedGameId && selections.every((s) => s.game_role_id !== '');
 
   const handleConfirm = () => {
     if (!isValid) return;
@@ -164,10 +149,7 @@ export default function AssignTalentModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-        onClick={handleClose}
-      />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
 
       {/* Modal */}
       <div className="relative w-full max-w-2xl max-h-[85vh] mx-4 bg-ignite-800 border border-ignite-700 flex flex-col">
@@ -334,18 +316,13 @@ export default function AssignTalentModal() {
                       {talent.ign}
                     </p>
                     {talent.fullname && (
-                      <p className="text-slate-400 text-[10px] truncate">
-                        {talent.fullname}
-                      </p>
+                      <p className="text-slate-400 text-[10px] truncate">{talent.fullname}</p>
                     )}
                   </div>
 
                   {/* Role Selector (visible when checked) */}
                   {checked && (
-                    <div
-                      className="flex-shrink-0 w-44"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <div className="flex-shrink-0 w-44" onClick={(e) => e.stopPropagation()}>
                       <CAutoComplete
                         options={roleOptions}
                         value={roleOptions.find((o) => o.value === roleValue) ?? null}
@@ -380,14 +357,10 @@ export default function AssignTalentModal() {
           <p className="text-[10px] text-slate-400 uppercase tracking-widest">
             {selections.length > 0 ? (
               <>
-                <span className="text-ignite-secondary font-bold">
-                  {selections.length}
-                </span>{' '}
-                talent dipilih
+                <span className="text-ignite-secondary font-bold">{selections.length}</span> talent
+                dipilih
                 {selections.some((s) => !s.game_role_id) && (
-                  <span className="text-red-400 ml-2">
-                    — pilih role untuk semua
-                  </span>
+                  <span className="text-red-400 ml-2">— pilih role untuk semua</span>
                 )}
               </>
             ) : selectedGameId ? (
@@ -412,8 +385,7 @@ export default function AssignTalentModal() {
             >
               <Check size={14} />
               <span>
-                Add{' '}
-                {selections.length > 0 ? `${selections.length} ` : ''}
+                Add {selections.length > 0 ? `${selections.length} ` : ''}
                 Member
               </span>
             </button>

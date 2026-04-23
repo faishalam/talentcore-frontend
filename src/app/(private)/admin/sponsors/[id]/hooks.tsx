@@ -95,6 +95,7 @@ const useSponsorDetail = () => {
         localStorage.removeItem(PERSIST_KEY);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataSponsorById, mode]);
 
   return {

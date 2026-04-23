@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -16,7 +16,6 @@ import useGlobalContext from '../../hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import useTalentGameFilter from '@/services/talents/useTalentGameFilter';
 import useMatchSocket from '@/services/matches/useMatchSocket';
-import { TGameList } from '@/services/games/types';
 
 type MatchControlAction = 'set-live' | 'update-score' | 'end-match' | null;
 
@@ -38,7 +37,7 @@ const useMatchManagement = () => {
   const [controlMatchId, setControlMatchId] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<MatchControlAction>(null);
 
-  const openMatchControl = (matchId: string) => setControlMatchId(matchId);
+  const openMatchControl = useCallback((matchId: string) => setControlMatchId(matchId), []);
   const closeMatchControl = () => {
     setControlMatchId(null);
     setPendingAction(null);
@@ -104,7 +103,8 @@ const useMatchManagement = () => {
   const handleSetLive = (id: string) => {
     modalWarningInfo.open({
       title: 'Set Match Live',
-      message: 'Are you sure you want to change match status to LIVE? Make sure all data is correct.',
+      message:
+        'Are you sure you want to change match status to LIVE? Make sure all data is correct.',
       confirmText: 'Set Live',
       cancelText: 'Cancel',
       onConfirm: () => {

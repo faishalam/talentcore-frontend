@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, ChevronRight, Crosshair, Loader2, Save } from 'lucide-react';
+import { ArrowLeft, Crosshair, Loader2, Save } from 'lucide-react';
 import Link from 'next/link';
 import { Controller } from 'react-hook-form';
 import CInput from '@/components/atoms/input';
@@ -54,9 +54,7 @@ export default function TalentForm() {
               {t('careerForm.talentTitleHighlight')}
             </span>
           </h1>
-          <p className="text-ignite-gray-400 text-sm">
-            {t('careerForm.talentSubtitle')}
-          </p>
+          <p className="text-ignite-gray-400 text-sm">{t('careerForm.talentSubtitle')}</p>
         </div>
 
         <form
@@ -127,7 +125,11 @@ export default function TalentForm() {
                   variant="dropdown"
                   inputClassName="bg-ignite-900/30"
                   label={t('careerForm.mainGame')}
-                  placeholder={isLoadingDataGameList ? t('careerForm.loadingGames') : t('careerForm.selectGame')}
+                  placeholder={
+                    isLoadingDataGameList
+                      ? t('careerForm.loadingGames')
+                      : t('careerForm.selectGame')
+                  }
                   options={gameOptions}
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, val) => option.id === val.id}
@@ -153,7 +155,9 @@ export default function TalentForm() {
                   variant="dropdown"
                   inputClassName="bg-ignite-900/30"
                   label={t('careerForm.role')}
-                  placeholder={!selectedGame ? t('careerForm.selectGameFirst') : t('careerForm.selectRole')}
+                  placeholder={
+                    !selectedGame ? t('careerForm.selectGameFirst') : t('careerForm.selectRole')
+                  }
                   options={roleOptions}
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, val) => option.id === val.id}

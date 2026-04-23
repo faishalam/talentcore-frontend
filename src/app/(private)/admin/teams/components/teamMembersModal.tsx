@@ -1,4 +1,4 @@
-import { X, User, Shield, Gamepad2, Calendar } from 'lucide-react';
+import { X, User, Shield, Calendar } from 'lucide-react';
 import { TTeamMember } from '@/services/teams/types';
 
 type TeamMembersModalProps = {
@@ -68,15 +68,14 @@ export default function TeamMembersModal({
                     <span className="text-[10px] text-ignite-secondary font-semibold tracking-wide">
                       {member.game_role_name || '-'}
                     </span>
-                    {member.talent_fullname &&
-                      member.talent_fullname !== member.talent_name && (
-                        <>
-                          <span className="text-[10px] text-slate-600">&#8226;</span>
-                          <span className="text-[10px] text-slate-400 truncate">
-                            {member.talent_fullname}
-                          </span>
-                        </>
-                      )}
+                    {member.talent_fullname && member.talent_fullname !== member.talent_name && (
+                      <>
+                        <span className="text-[10px] text-slate-600">&#8226;</span>
+                        <span className="text-[10px] text-slate-400 truncate">
+                          {member.talent_fullname}
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
                 {member.joined_at && (

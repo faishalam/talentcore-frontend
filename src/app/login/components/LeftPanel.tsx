@@ -1,5 +1,4 @@
 import { Gamepad2, Swords, Trophy, Users } from 'lucide-react';
-import { useEffect, useState } from 'react';
 
 const FloatingParticle = ({
   delay,
@@ -45,16 +44,12 @@ const HudStat = ({
 );
 
 export default function LeftPanel() {
-  const [mounted, setMounted] = useState<boolean>(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
   return (
     <>
       <div className="hidden lg:flex lg:w-[55%] relative flex-col justify-between p-12 overflow-hidden">
         {/* Background image */}
         <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/background-login.png" alt="" className="w-full h-full object-cover" />
         </div>
         {/* Dark overlay layers */}
@@ -65,16 +60,12 @@ export default function LeftPanel() {
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-ignite-accent/6 blur-[150px] rounded-full" />
 
         {/* Animated particles */}
-        {mounted && (
-          <>
-            <FloatingParticle delay={0} x={20} y={30} size={4} />
-            <FloatingParticle delay={1.5} x={70} y={20} size={3} />
-            <FloatingParticle delay={0.8} x={40} y={70} size={5} />
-            <FloatingParticle delay={2.2} x={80} y={60} size={3} />
-            <FloatingParticle delay={1} x={15} y={80} size={4} />
-            <FloatingParticle delay={3} x={60} y={45} size={3} />
-          </>
-        )}
+        <FloatingParticle delay={0} x={20} y={30} size={4} />
+        <FloatingParticle delay={1.5} x={70} y={20} size={3} />
+        <FloatingParticle delay={0.8} x={40} y={70} size={5} />
+        <FloatingParticle delay={2.2} x={80} y={60} size={3} />
+        <FloatingParticle delay={1} x={15} y={80} size={4} />
+        <FloatingParticle delay={3} x={60} y={45} size={3} />
 
         {/* Diagonal accent lines */}
         <div className="absolute top-0 right-0 w-[1px] h-full bg-gradient-to-b from-ignite-primary/20 via-transparent to-ignite-accent/20" />
