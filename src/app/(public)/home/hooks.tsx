@@ -1,9 +1,13 @@
 'use client';
 import useLandingHome from '@/services/landing/useLandingHome';
+import { useI18n } from '@/i18n/I18nProvider';
 import { createContext, useContext } from 'react';
 
 const useHomePublic = () => {
-  const { data: landingHomeData, isPending: isLoadingHomeData } = useLandingHome();
+  const { locale } = useI18n();
+  const { data: landingHomeData, isPending: isLoadingHomeData } = useLandingHome({
+    params: { lang: locale },
+  });
 
   return {
     landingHomeData,

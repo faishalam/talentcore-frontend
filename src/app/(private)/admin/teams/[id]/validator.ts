@@ -16,6 +16,7 @@ export const teamFormSchema = z.object({
   description: z.string({ message: 'Team description is required' }),
   logo_url: z.string({ message: 'Logo URL is required' }).url('Invalid logo URL'),
   team_members: z.array(teamMemberSchema),
+  is_active: z.boolean(),
 });
 
 export type TTeamForm = z.infer<typeof teamFormSchema>;

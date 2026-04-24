@@ -11,7 +11,7 @@ export default function PlayerModal() {
   if (!selectedPlayer) return null;
 
   const firstTeamMember = selectedPlayer.team_members?.[0];
-  const gameName = firstTeamMember?.team?.game?.name;
+  const gameName = firstTeamMember?.game_name;
   const roleName = firstTeamMember?.game_role?.name;
 
   return (
@@ -67,7 +67,11 @@ export default function PlayerModal() {
 
           <div className="grid grid-cols-3 gap-3 mb-10">
             {[
-              { label: t('roaster.kdaRatio'), value: selectedPlayer.kda, icon: <Crosshair size={14} /> },
+              {
+                label: t('roaster.kdaRatio'),
+                value: selectedPlayer.kda,
+                icon: <Crosshair size={14} />,
+              },
               {
                 label: t('roaster.winRate'),
                 value: `${selectedPlayer.winrate}%`,
@@ -91,17 +95,20 @@ export default function PlayerModal() {
             ))}
           </div>
 
-          {selectedPlayer.achievements.length > 0 && (
+          {selectedPlayer.achievements && selectedPlayer.achievements.length > 0 && (
             <div>
               <h4 className="text-white font-black uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
                 <Trophy size={14} className="text-ignite-accent" />
                 {t('roaster.majorAchievements')}
               </h4>
               <ul className="space-y-3">
-                {selectedPlayer.achievements.map((item, idx) => (
-                  <li key={idx} className="flex items-start space-x-3 text-ignite-gray-100 text-sm">
+                {selectedPlayer.achievements.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-start space-x-3 text-ignite-gray-100 text-sm"
+                  >
                     <Star size={12} className="mt-1 text-ignite-primary shrink-0" />
-                    <span>{item}</span>
+                    <span>{item.title}</span>
                   </li>
                 ))}
               </ul>

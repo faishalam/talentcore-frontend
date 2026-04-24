@@ -1,10 +1,13 @@
 'use client';
 import useLandingFoundation from '@/services/landing/useLandingFoundation';
+import { useI18n } from '@/i18n/I18nProvider';
 import { createContext, useContext } from 'react';
 
 const useFoundationPublic = () => {
-  const { data: landingFoundationData, isPending: isLoadingFoundationData } =
-    useLandingFoundation();
+  const { locale } = useI18n();
+  const { data: landingFoundationData, isPending: isLoadingFoundationData } = useLandingFoundation({
+    params: { lang: locale },
+  });
 
   return {
     landingFoundationData,

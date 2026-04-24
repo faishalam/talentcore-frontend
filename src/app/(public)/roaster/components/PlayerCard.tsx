@@ -12,7 +12,7 @@ export default function PlayerCard() {
     <>
       {talentDataList?.data?.map((player, idx) => {
         const firstTeamMember = player.team_members?.[0];
-        const gameName = firstTeamMember?.team?.game?.name;
+        const gameName = firstTeamMember?.game_name;
         const roleName = firstTeamMember?.game_role?.name;
 
         return (

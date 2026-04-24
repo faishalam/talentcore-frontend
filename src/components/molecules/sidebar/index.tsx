@@ -14,7 +14,6 @@ import {
   Trophy,
   Newspaper,
   MessageSquare,
-  Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
@@ -26,6 +25,8 @@ import {
   FileText,
   UserCog,
   Loader2,
+  Sparkles,
+  Megaphone,
 } from 'lucide-react';
 
 type TMenuItem = {
@@ -48,6 +49,18 @@ const menuItems: TMenuItem[] = [
   { label: 'Matches', href: '/admin/matches', icon: <Trophy size={18} />, group: 'Management' },
   { label: 'News', href: '/admin/news', icon: <Newspaper size={18} />, group: 'Content' },
   {
+    label: 'Landing Hero',
+    href: '/admin/landing-headlines',
+    icon: <Megaphone size={18} />,
+    group: 'Content',
+  },
+  {
+    label: 'Foundation',
+    href: '/admin/landing-foundations',
+    icon: <Sparkles size={18} />,
+    group: 'Content',
+  },
+  {
     label: 'Partners & Sponsors',
     href: '/admin/sponsors',
     icon: <Handshake size={18} />,
@@ -68,12 +81,6 @@ const menuItems: TMenuItem[] = [
   },
   { label: 'Offices', href: '/admin/offices', icon: <Building2 size={18} />, group: 'Settings' },
   { label: 'Users', href: '/admin/users', icon: <UserCog size={18} />, group: 'Settings' },
-  {
-    label: 'Site Settings',
-    href: '/admin/site-settings',
-    icon: <Settings size={18} />,
-    group: 'Settings',
-  },
 ];
 
 const Sidebar: React.FC = () => {

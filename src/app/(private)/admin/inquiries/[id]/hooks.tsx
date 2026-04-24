@@ -29,7 +29,7 @@ const useInquiryDetail = () => {
       router.push('/admin/inquiries');
     },
     onError: (error) => {
-      toast.error(error as string);
+      toast.error(error?.message);
     },
   });
 
@@ -40,7 +40,7 @@ const useInquiryDetail = () => {
       queryClient.invalidateQueries({ queryKey: ['useInquiriesById', id] });
     },
     onError: (error) => {
-      toast.error(error as string);
+      toast.error(error?.message);
     },
   });
 

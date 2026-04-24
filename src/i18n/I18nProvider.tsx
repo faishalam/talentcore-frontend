@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import Cookies from 'js-cookie';
 import en from './locales/en.json';
 import id from './locales/id.json';
@@ -30,14 +30,16 @@ const getNested = (obj: unknown, path: string): unknown => {
 };
 
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<TLocale>(() => {
-    if (typeof window === 'undefined') return DEFAULT_LOCALE;
+  const [locale, setLocaleState] = useState<TLocale>(DEFAULT_LOCALE);
+
+  // Read persisted locale only after mount to avoid SSR/CSR hydration mismatch.
+  useEffect(() => {
     const saved = Cookies.get(COOKIE_KEY) as TLocale | undefined;
-    if (saved && (saved === 'en' || saved === 'id' || saved === 'zh')) {
-      return saved;
+    if (saved && (saved === 'en' || saved === 'id' || saved === 'zh') && saved !== locale) {
+      setLocaleState(saved);
     }
-    return DEFAULT_LOCALE;
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const setLocale = useCallback((l: TLocale) => {
     setLocaleState(l);

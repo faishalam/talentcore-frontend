@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { NetworkAPIError, TResponseWithMeta } from '@/utils/response-type';
+import { NetworkAPIError, TResponseType } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TTalentList } from '../talents/types';
 
 type TUseLandingTalentsProps = {
-  onSuccess?: (data: TResponseWithMeta<TTalentList>) => void;
+  onSuccess?: (data: TResponseType<TTalentList[]>) => void;
   onError?: (error: unknown) => void;
   params: {
     page: number;
@@ -19,7 +19,7 @@ type TUseLandingTalentsProps = {
 const useLandingTalents = (props?: TUseLandingTalentsProps) => {
   const useLandingTalentsFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseWithMeta<TTalentList>>(`/landing/talents`, {
+      const response = await HeroServices.get<TResponseType<TTalentList[]>>(`/landing/talents`, {
         params: {
           page: props?.params?.page,
           limit: props?.params?.limit,

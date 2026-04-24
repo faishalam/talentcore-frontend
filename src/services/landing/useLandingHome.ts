@@ -5,10 +5,20 @@ import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
 import { TLandingHome } from './types';
 
-const useLandingHome = () => {
+type TUseLandingHome = {
+  params?: {
+    lang?: string;
+  };
+};
+
+const useLandingHome = (props?: TUseLandingHome) => {
   const useLandingHomeFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseType<TLandingHome>>(`/landing/home`);
+      const response = await HeroServices.get<TResponseType<TLandingHome>>(`/landing/home`, {
+        params: {
+          ...(props?.params?.lang && { lang: props.params.lang }),
+        },
+      });
 
       if (response.status !== 200) return;
 
@@ -21,7 +31,7 @@ const useLandingHome = () => {
   };
 
   const query = useQuery({
-    queryKey: ['useLandingHome'],
+    queryKey: ['useLandingHome', props?.params?.lang],
     queryFn: useLandingHomeFn,
     enabled: true,
     retry: false,

@@ -27,6 +27,12 @@ export type TTalentList = {
   created_at: string;
   updated_at: string;
   team_members: TTalentTeamMember[];
+  achievements?: {
+    id: string;
+    title: string;
+    description: string;
+    date: string;
+  }[];
 };
 
 export type TTalentDetail = TTalentList & {

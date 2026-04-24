@@ -12,6 +12,14 @@ export const talentFormSchema = z.object({
     .min(0, 'Total match must be at least 0'),
   photo_url: z.string({ message: 'Photo URL is required' }).url('Invalid photo URL'),
   bio: z.string({ message: 'Bio is required' }),
+  achievements: z
+    .array(
+      z.object({
+        title: z.string().min(1, 'Title is required'),
+        description: z.string().optional(),
+      }),
+    )
+    .optional(),
 });
 
 export type TTalentForm = z.infer<typeof talentFormSchema>;

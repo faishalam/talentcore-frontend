@@ -21,11 +21,12 @@ export default function FeaturesSection() {
                 </span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight reveal">
-                {landingHomeData?.advantage?.title?.split(' ').slice(0, -1).join(' ')}
+                {/* {landingHomeData?.advantage?.title?.split(' ').slice(0, -1).join(' ')}
                 <br />
                 <span className="text-ignite-accent">
                   {landingHomeData?.advantage?.title?.split(' ').at(-1)}
-                </span>
+                </span> */}
+                {landingHomeData?.advantage?.title}
               </h2>
             </div>
             <p className="text-ignite-gray-600 max-w-md text-sm leading-relaxed reveal delay-100">

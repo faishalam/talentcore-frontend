@@ -41,7 +41,7 @@ const useTeamDetail = () => {
     formState: { errors: errorsTeamForm },
   } = useForm<TTeamForm>({
     resolver: zodResolver(teamFormSchema),
-    defaultValues: { team_members: [] },
+    defaultValues: { team_members: [], is_active: true },
   });
 
   const PERSIST_KEY = 'create-team-form';

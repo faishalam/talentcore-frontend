@@ -33,7 +33,7 @@ const useApplicationDetail = () => {
         router.push('/admin/applications');
       },
       onError: (error) => {
-        toast.error(error as string);
+        toast.error(error?.message as string);
       },
     });
 
@@ -44,7 +44,7 @@ const useApplicationDetail = () => {
       queryClient.invalidateQueries({ queryKey: ['useApplicationById', id] });
     },
     onError: (error) => {
-      toast.error(error as string);
+      toast.error(error?.message as string);
     },
   });
 

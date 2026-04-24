@@ -24,8 +24,8 @@ const MatchListClient = () => {
     setSearch,
     setPage,
     setLimit,
-    statusFilter,
-    setStatusFilter,
+    filter,
+    setFilter,
     router,
     controlMatch,
     controlMatchId,
@@ -50,11 +50,12 @@ const MatchListClient = () => {
           <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter">
             Match Management
           </h1>
-          <p className="text-slate-400 text-sm leading-relaxed mt-2">
-            Manage match data
-          </p>
+          <p className="text-slate-400 text-sm leading-relaxed mt-2">Manage match data</p>
         </div>
-        <CButton onClick={() => router.push('/admin/matches/create')} startIcon={<Plus size={18} />}>
+        <CButton
+          onClick={() => router.push('/admin/matches/create')}
+          startIcon={<Plus size={18} />}
+        >
           Add Match
         </CButton>
       </div>
@@ -65,11 +66,11 @@ const MatchListClient = () => {
           <button
             key={tab.value}
             onClick={() => {
-              setStatusFilter(tab.value);
+              setFilter((prev) => ({ ...prev, status: tab.value }));
               setPage(1);
             }}
             className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest border transition-colors clip-corner ${
-              statusFilter === tab.value
+              filter === tab.value
                 ? 'bg-ignite-primary/10 text-ignite-primary border-ignite-primary/30'
                 : 'text-slate-400 border-ignite-700 hover:text-white hover:border-ignite-600'
             }`}
@@ -80,7 +81,8 @@ const MatchListClient = () => {
       </div>
 
       <div className="max-w-sm">
-        <CInput inputClassName="bg-ignite-900/30"
+        <CInput
+          inputClassName="bg-ignite-900/30"
           icon={<Search size={16} />}
           placeholder="Search matches..."
           value={search}
