@@ -1,8 +1,7 @@
 'use client';
-import CAutoComplete from '@/components/atoms/auto-complete';
 import { useNewsPublicContext } from '../hooks';
 import { TLandingNews } from '@/services/landing/types';
-import { Calendar, ChevronRight, Flame, Newspaper } from 'lucide-react';
+import { Calendar, ChevronRight, Flame, Loader2, Newspaper, X } from 'lucide-react';
 import Link from 'next/link';
 import PublicPagination from '@/components/molecules/public-pagination';
 import formatDate from '@/utils/formatDate';
@@ -146,14 +145,16 @@ export default function NewsSection() {
     handleSetNewsTypeFilter,
     filter,
     newsDataList,
+    isLoadingNewsDataList,
+    isFetchingNewsDataList,
     setNewsPage,
     newsSearch,
     handleNewsSearchChange,
   } = useNewsPublicContext();
 
   const NEWS_TYPE_OPTIONS = [
-    { label: t('news.typeNews'), value: 'news' },
-    { label: t('news.typeProgram'), value: 'program' },
+    { label: t('news.typeNews'), value: 'news', Icon: Newspaper },
+    { label: t('news.typeProgram'), value: 'program', Icon: Flame },
   ];
 
   const articles = newsDataList?.data ?? [];
@@ -162,54 +163,76 @@ export default function NewsSection() {
   return (
     <>
       {/* Filter + Search */}
-      <div className="flex flex-col sm:flex-row gap-3 w-1/2 mb-6 reveal">
+      <div className="flex flex-col sm:flex-row gap-3 mb-6 reveal">
         <CInput
           value={newsSearch}
           onChange={(e) => handleNewsSearchChange(e.target.value)}
           placeholder={t('news.searchArticle')}
           className="sm:max-w-xs"
         />
-        <CAutoComplete
-          variant="dropdown"
-          placeholder={t('news.allTypes')}
-          options={NEWS_TYPE_OPTIONS}
-          value={NEWS_TYPE_OPTIONS.find((o) => o.value === filter.type) ?? null}
-          getOptionLabel={(opt) => opt.label}
-          isOptionEqualToValue={(opt, val) => opt.value === val.value}
-          onChange={(_, val) => handleSetNewsTypeFilter(val)}
-        />
+
+        {/* Type filter pills */}
+        <div className="flex items-center gap-2">
+          {NEWS_TYPE_OPTIONS.map(({ label, value, Icon }) => {
+            const active = filter.type === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                onClick={() => handleSetNewsTypeFilter(active ? null : { label, value })}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-black uppercase tracking-widest transition-all clip-corner border ${
+                  active
+                    ? 'bg-ignite-primary text-ignite-900 border-ignite-primary shadow-[0_0_12px_rgba(255,107,0,0.4)]'
+                    : 'bg-ignite-800 text-ignite-gray-200 border-ignite-700 hover:border-ignite-primary hover:text-ignite-primary'
+                }`}
+              >
+                <Icon size={11} />
+                {label}
+                {active && <X size={10} className="ml-0.5 opacity-70" />}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {articles.length === 0 ? (
-        <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
-          {t('news.noArticles')}
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {/* Row 1: Featured + 2 side cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4 reveal">
-            {featured && <FeaturedCard article={featured} />}
-            {(second || third) && (
-              <div className="flex flex-col gap-4">
-                {second && <SideCard article={second} />}
-                {third && <SideCard article={third} />}
-              </div>
+      <div className="relative">
+        {isFetchingNewsDataList && !isLoadingNewsDataList && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-ignite-900/60 backdrop-blur-sm">
+            <Loader2 size={32} className="animate-spin text-ignite-primary" />
+          </div>
+        )}
+
+        {articles.length === 0 ? (
+          <div className="text-center py-24 text-ignite-gray-800 text-sm font-black uppercase tracking-widest">
+            {t('news.noArticles')}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* Row 1: Featured + 2 side cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-4 reveal">
+              {featured && <FeaturedCard article={featured} />}
+              {(second || third) && (
+                <div className="flex flex-col gap-4">
+                  {second && <SideCard article={second} />}
+                  {third && <SideCard article={third} />}
+                </div>
+              )}
+            </div>
+
+            {/* Row 2: remaining articles */}
+            {rest.length > 0 && (
+              <>
+                <div className="w-full h-[1px] bg-ignite-700" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal delay-100">
+                  {rest.map((article) => (
+                    <SmallCard key={article.id} article={article} />
+                  ))}
+                </div>
+              </>
             )}
           </div>
-
-          {/* Row 2: remaining articles */}
-          {rest.length > 0 && (
-            <>
-              <div className="w-full h-[1px] bg-ignite-700" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal delay-100">
-                {rest.map((article) => (
-                  <SmallCard key={article.id} article={article} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      )}
+        )}
+      </div>
 
       <PublicPagination meta={newsDataList?.meta} onPageChange={setNewsPage} />
     </>

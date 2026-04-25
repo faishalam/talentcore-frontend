@@ -1,13 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Edit, Trash2, Plus, Search } from 'lucide-react';
+import { Edit, Trash2 } from 'lucide-react';
 import { IconButton } from '@mui/material';
 import DataTable, { TColumn } from '@/components/molecules/datatable';
 import TablePagination from '@/components/molecules/pagination';
 import I18nPreview from '@/components/molecules/i18n-preview';
-import CInput from '@/components/atoms/input';
-import CButton from '@/components/atoms/button';
 import useLandingHeadlinesContext from '../hooks';
 import { TLandingAdvantageCms } from '@/services/landing-cms/types';
 
@@ -16,8 +14,6 @@ const AdvantageTab: React.FC = () => {
     router,
     dataAdvantageList,
     isLoadingAdvantageList,
-    advantageSearch,
-    setAdvantageSearch,
     setAdvantagePage,
     setAdvantageLimit,
     confirmDeleteAdvantage,

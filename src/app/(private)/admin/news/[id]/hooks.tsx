@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import useNewsCreate from '@/services/news/useNewsCreate';
 import useNewsUpdate from '@/services/news/useNewsUpdate';
+import useNewsUpload from '@/services/news/useNewsUpload';
 import { newsFormSchema, TNewsForm } from './validator';
 import useGlobalContext from '@/app/(private)/hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
@@ -69,6 +70,16 @@ const useNewsDetail = () => {
     },
   });
 
+  const { mutate: mutateUploadThumbnail, isPending: isLoadingUploadThumbnail } = useNewsUpload({
+    onSuccess: (data) => {
+      setValueNewsForm('thumbnail_url', data.preview_url);
+      toast.success('Thumbnail uploaded');
+    },
+    onError: () => {
+      toast.error('Failed to upload thumbnail');
+    },
+  });
+
   const onSubmitNewsForm = (data: TNewsForm) => {
     modalWarningInfo.open({
       title: mode === 'create' ? 'Create News' : 'Update News',
@@ -113,6 +124,8 @@ const useNewsDetail = () => {
     controlNewsForm,
     errorsNewsForm,
     watchNewsForm,
+    mutateUploadThumbnail,
+    isLoadingUploadThumbnail,
   };
 };
 

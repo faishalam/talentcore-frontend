@@ -27,6 +27,7 @@ import {
   Loader2,
   Sparkles,
   Megaphone,
+  Images,
 } from 'lucide-react';
 
 type TMenuItem = {
@@ -48,6 +49,7 @@ const menuItems: TMenuItem[] = [
   { label: 'Games', href: '/admin/games', icon: <Gamepad2 size={18} />, group: 'Management' },
   { label: 'Matches', href: '/admin/matches', icon: <Trophy size={18} />, group: 'Management' },
   { label: 'News', href: '/admin/news', icon: <Newspaper size={18} />, group: 'Content' },
+  { label: 'Gallery', href: '/admin/gallery', icon: <Images size={18} />, group: 'Content' },
   {
     label: 'Landing Hero',
     href: '/admin/landing-headlines',

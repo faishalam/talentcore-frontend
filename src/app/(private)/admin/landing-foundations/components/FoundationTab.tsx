@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Edit, Trash2, Plus, Search } from 'lucide-react';
+import { Edit } from 'lucide-react';
 import { IconButton } from '@mui/material';
 import DataTable, { TColumn } from '@/components/molecules/datatable';
 import TablePagination from '@/components/molecules/pagination';

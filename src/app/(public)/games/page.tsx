@@ -2,7 +2,6 @@
 import { useReveal } from '@/utils/useReveal';
 import useGamesPublicContext from './hooks';
 import { BookOpen, Crosshair, Gamepad2, Users } from 'lucide-react';
-import Link from 'next/link';
 import PublicPagination from '@/components/molecules/public-pagination';
 import CInput from '@/components/atoms/input';
 import { useI18n } from '@/i18n/I18nProvider';

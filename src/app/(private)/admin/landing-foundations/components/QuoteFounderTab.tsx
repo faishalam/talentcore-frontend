@@ -2,27 +2,17 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Edit, Trash2, Plus, Search, Quote, ImageOff, User } from 'lucide-react';
+import { Edit, Quote, ImageOff, User } from 'lucide-react';
 import { IconButton } from '@mui/material';
 import DataTable, { TColumn } from '@/components/molecules/datatable';
 import TablePagination from '@/components/molecules/pagination';
 import I18nPreview from '@/components/molecules/i18n-preview';
-import CInput from '@/components/atoms/input';
-import CButton from '@/components/atoms/button';
 import useLandingFoundationsContext from '../hooks';
 import { TLandingQuoteFounderCms } from '@/services/landing-cms/types';
 
 const QuoteFounderTab: React.FC = () => {
-  const {
-    router,
-    dataQuoteList,
-    isLoadingQuoteList,
-    quoteSearch,
-    setQuoteSearch,
-    setQuotePage,
-    setQuoteLimit,
-    confirmDeleteQuote,
-  } = useLandingFoundationsContext();
+  const { router, dataQuoteList, isLoadingQuoteList, setQuotePage, setQuoteLimit } =
+    useLandingFoundationsContext();
 
   const columns: TColumn<TLandingQuoteFounderCms>[] = [
     {

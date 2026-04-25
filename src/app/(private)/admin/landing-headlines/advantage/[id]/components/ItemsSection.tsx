@@ -2,7 +2,6 @@
 
 import { ListChecks, Plus, Edit, Trash2, X, Loader2, Save } from 'lucide-react';
 import { Controller } from 'react-hook-form';
-import CButton, { CButtonOutline } from '@/components/atoms/button';
 import I18nPreview from '@/components/molecules/i18n-preview';
 import CButton, { CButtonOutline } from '@/components/atoms/button';
 import I18nInput from '@/components/molecules/i18n-input';

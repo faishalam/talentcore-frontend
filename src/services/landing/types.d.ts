@@ -195,8 +195,8 @@ export type TLandingGallery = {
   id: string;
   type: 'image' | 'video';
   content_url: string | null;
-  title: string;
-  description: string;
+  title: TFoundationI18nText | string;
+  description: TFoundationI18nText | string;
   thumbnail_url: string;
   created_by: string;
   created_at: string;
@@ -298,6 +298,7 @@ export type TLandingTalent = {
 };
 
 export type TLandingGameRole = {
+  id: string;
   name: string;
 };
 

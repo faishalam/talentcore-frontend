@@ -8,8 +8,8 @@ import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/utils/useDebounce';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import useCreateApplication from '@/services/applications/useApplicationCreate';
-import useGameList from '@/services/games/useGameList';
-import { TGameList, TGameRole } from '@/services/games/types';
+import useLandingGame from '@/services/landing/useLandingGames';
+import { TLandingGame, TLandingGameRole } from '@/services/landing/types';
 import { applicationFormTalentSchema, applicationFormStaffSchema } from './validator';
 import type { z } from 'zod';
 
@@ -23,11 +23,11 @@ const useCareerApplication = () => {
   const [gameSearch, setGameSearch] = useState('');
   const debouncedGameSearch = useDebounce(gameSearch, 500);
 
-  const { data: dataGameList, isPending: isLoadingDataGameList } = useGameList({
+  const { data: dataGameList, isPending: isLoadingDataGameList } = useLandingGame({
     params: { page: 1, limit: 50, search: debouncedGameSearch },
   });
 
-  const gameOptions = useMemo<TGameList[]>(() => dataGameList?.data ?? [], [dataGameList]);
+  const gameOptions = useMemo<TLandingGame[]>(() => dataGameList?.data ?? [], [dataGameList]);
 
   const talentForm = useForm<TTalentForm>({
     resolver: zodResolver(applicationFormTalentSchema),
@@ -40,20 +40,23 @@ const useCareerApplication = () => {
   const watchedGameId = useWatch({ control: talentForm.control, name: 'game_id' });
   const watchedRoleId = useWatch({ control: talentForm.control, name: 'role_id' });
 
-  const selectedGame = useMemo<TGameList | null>(
+  const selectedGame = useMemo<TLandingGame | null>(
     () => gameOptions.find((g) => g.id === watchedGameId) ?? null,
     [gameOptions, watchedGameId],
   );
 
-  const roleOptions = useMemo<TGameRole[]>(() => selectedGame?.game_roles ?? [], [selectedGame]);
+  const roleOptions = useMemo<TLandingGameRole[]>(
+    () => selectedGame?.game_roles ?? [],
+    [selectedGame],
+  );
 
-  const onGameChange = (game: TGameList | null) => {
+  const onGameChange = (game: TLandingGame | null) => {
     talentForm.setValue('game_id', game?.id ?? '', { shouldValidate: true });
     talentForm.setValue('role_id', '', { shouldValidate: true });
   };
 
-  const onRoleChange = (role: TGameRole | null) => {
-    talentForm.setValue('role_id', role?.id ?? '', { shouldValidate: true });
+  const onRoleChange = (role: TLandingGameRole | null) => {
+    talentForm.setValue('role_id', role?.name ?? '', { shouldValidate: true });
   };
 
   // ── Staff form ───────────────────────────────────────────────────

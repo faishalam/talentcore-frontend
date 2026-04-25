@@ -1,8 +1,9 @@
-import { Newspaper, Camera, Tag } from 'lucide-react';
+import { Newspaper, Tag } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import SectionHeader from './SectionHeader';
 import CInput from '@/components/atoms/input';
 import CAutoComplete from '@/components/atoms/auto-complete';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 import { useNewsDetailContext } from '../../hooks';
 
 const TYPE_OPTIONS = [
@@ -11,7 +12,14 @@ const TYPE_OPTIONS = [
 ];
 
 export default function NewsInfo() {
-  const { controlNewsForm, errorsNewsForm, watchNewsForm, mode } = useNewsDetailContext();
+  const {
+    controlNewsForm,
+    errorsNewsForm,
+    mode,
+    mutateUploadThumbnail,
+    isLoadingUploadThumbnail,
+    setValueNewsForm,
+  } = useNewsDetailContext();
   const isView = mode === 'view';
 
   return (
@@ -72,33 +80,22 @@ export default function NewsInfo() {
               name="thumbnail_url"
               control={controlNewsForm}
               render={({ field }) => (
-                <CInput
-                  {...field}
+                <CInputImagePreview
+                  label="Thumbnail *"
+                  required
                   value={field.value ?? ''}
-                  inputClassName="bg-ignite-900/30"
-                  label="Thumbnail URL *"
-                  placeholder="https://example.com/thumbnail.jpg"
+                  loading={isLoadingUploadThumbnail}
+                  disabled={isView}
                   error={!!errorsNewsForm.thumbnail_url}
                   helperText={errorsNewsForm.thumbnail_url?.message}
-                  icon={<Camera size={14} />}
-                  disabled={isView}
+                  onChangeFile={(file) => mutateUploadThumbnail({ file })}
+                  onClear={() => setValueNewsForm('thumbnail_url', '')}
+                  maxSize={5 * 1024 * 1024}
+                  description="PNG, JPG, WEBP up to 5MB. Will be uploaded to MinIO."
                 />
               )}
             />
           </div>
-          {watchNewsForm('thumbnail_url') && !errorsNewsForm.thumbnail_url && (
-            <div className="w-40 h-24 flex-shrink-0 bg-ignite-900 border border-ignite-700 clip-corner overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={watchNewsForm('thumbnail_url')}
-                alt="Preview"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </div>
-          )}
         </div>
       </div>
     </div>

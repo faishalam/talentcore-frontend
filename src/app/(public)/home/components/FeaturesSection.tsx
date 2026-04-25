@@ -12,7 +12,10 @@ export default function FeaturesSection() {
   const containerRef = useReveal([landingHomeData?.advantage]);
   return (
     <>
-      <section ref={containerRef} className="relative bg-ignite-900 py-24 overflow-hidden">
+      <section
+        ref={containerRef}
+        className="relative py-24 overflow-hidden bg-ignite-900 -mx-[calc(50vw-50%)] w-screen"
+      >
         <div className="absolute inset-0 bg-grid opacity-20"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">

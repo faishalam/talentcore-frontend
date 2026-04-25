@@ -23,10 +23,10 @@ export default function CareerPage() {
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter mb-6 reveal">
-              JOIN THE
+              {t('career.heroHeading1')}
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-ignite-accent via-ignite-primary to-ignite-secondary">
-                ECOSYSTEM
+                {t('career.heroHeading2')}
               </span>
             </h1>
             <p className="text-ignite-gray-400 max-w-2xl mx-auto text-lg reveal delay-100">
@@ -62,7 +62,10 @@ export default function CareerPage() {
                       t('career.talentBenefit2'),
                       t('career.talentBenefit3'),
                     ].map((item, idx) => (
-                      <li key={idx} className="flex items-center space-x-3 text-sm text-ignite-gray-100">
+                      <li
+                        key={idx}
+                        className="flex items-center space-x-3 text-sm text-ignite-gray-100"
+                      >
                         <CheckCircle2 size={14} className="text-ignite-primary" />
                         <span>{item}</span>
                       </li>
@@ -100,14 +103,19 @@ export default function CareerPage() {
                     {t('career.staffDesc')}
                   </p>
                   <ul className="space-y-3 mb-10">
-                    {['Collaborative Environment', 'Industry Networking', 'Skill Development'].map(
-                      (item, idx) => (
-                        <li key={idx} className="flex items-center space-x-3 text-sm text-ignite-gray-100">
-                          <CheckCircle2 size={14} className="text-ignite-secondary" />
-                          <span>{item}</span>
-                        </li>
-                      ),
-                    )}
+                    {[
+                      t('career.staffBenefit1'),
+                      t('career.staffBenefit2'),
+                      t('career.staffBenefit3'),
+                    ].map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-center space-x-3 text-sm text-ignite-gray-100"
+                      >
+                        <CheckCircle2 size={14} className="text-ignite-secondary" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                   <div className="flex items-center text-ignite-secondary font-black uppercase tracking-widest text-xs">
                     {t('career.applyNow')}{' '}

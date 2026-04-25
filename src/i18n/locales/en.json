@@ -53,8 +53,17 @@
     "contactUs": "Contact Us",
     "faq": "FAQ",
     "privacyPolicy": "Privacy Policy",
+    "terms": "Terms of Service",
     "rights": "© 2024 TalentCore Foundation. All rights reserved.",
-    "location": "Jakarta, Indonesia"
+    "location": "Jakarta, Indonesia",
+    "quickLinks": "Explore",
+    "talents": "Talents",
+    "teams": "Teams",
+    "news": "News",
+    "careers": "Careers",
+    "joinTitle": "Ready to Level Up?",
+    "joinDesc": "Join our growing community of pro athletes, coaches, and esports professionals.",
+    "joinCta": "Join the Movement"
   },
   "career": {
     "heroTitle": "Build Your Career",
@@ -67,6 +76,11 @@
     "openRegistration": "Open Registration",
     "staffTitle": "Staff Recruitment",
     "staffDesc": "For coaches, analysts, content creators, and business professionals supporting our esports operations.",
+    "staffBenefit1": "Collaborative Environment",
+    "staffBenefit2": "Industry Networking",
+    "staffBenefit3": "Skill Development",
+    "heroHeading1": "JOIN THE",
+    "heroHeading2": "ECOSYSTEM",
     "applyNow": "Apply Now"
   },
   "contact": {

@@ -4,7 +4,6 @@ import { useTalentDetailContext } from '../hooks';
 import CButton from '@/components/atoms/button';
 import { CButtonOutline } from '@/components/atoms/button';
 import IdentityInfo from './mainForm/IdentityInfo';
-import GameStatistics from './mainForm/GameStatistics';
 import PhotoAndBio from './mainForm/PhotoAndBio';
 import Achievements from './mainForm/Achievements';
 

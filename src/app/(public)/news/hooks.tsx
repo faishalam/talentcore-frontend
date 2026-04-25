@@ -51,14 +51,22 @@ const useNewsPublic = () => {
     setGalleryPage(1);
   };
 
-  const { data: newsDataList, isPending: isLoadingNewsDataList } = useLandingNews({
+  const {
+    data: newsDataList,
+    isPending: isLoadingNewsDataList,
+    isFetching: isFetchingNewsDataList,
+  } = useLandingNews({
     params: { page: newsPage, limit: 9, type: filter.type ?? 'news', search: debouncedNewsSearch },
   });
 
   const GALLERY_TABS: string[] = ['image', 'video'];
   const galleryType = GALLERY_TABS.includes(activeTab) ? activeTab : null;
 
-  const { data: galleryDataList, isPending: isLoadingGalleryDataList } = useLandingGallery({
+  const {
+    data: galleryDataList,
+    isPending: isLoadingGalleryDataList,
+    isFetching: isFetchingGalleryDataList,
+  } = useLandingGallery({
     params: { page: galleryPage, limit: 9, type: galleryType, search: debouncedGallerySearch },
   });
 
@@ -77,8 +85,10 @@ const useNewsPublic = () => {
     handleGallerySearchChange,
     newsDataList,
     isLoadingNewsDataList,
+    isFetchingNewsDataList,
     galleryDataList,
     isLoadingGalleryDataList,
+    isFetchingGalleryDataList,
   };
 };
 

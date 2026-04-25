@@ -12,7 +12,7 @@ type FaqShowToggleProps = {
   question?: { id?: string; en?: string; zh?: string } | string;
 };
 
-export default function FaqShowToggle({ id, value, question }: FaqShowToggleProps) {
+export default function FaqShowToggle({ id, value }: FaqShowToggleProps) {
   const queryClient = useQueryClient();
   // Optimistic local state — synced with server value when it changes
   const [optimistic, setOptimistic] = useState<boolean>(value);

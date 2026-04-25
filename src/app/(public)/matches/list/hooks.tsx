@@ -1,7 +1,6 @@
 'use client';
 import { createContext, useContext, useState } from 'react';
 import useLandingMatchList from '@/services/landing/useLandingMatchList';
-import { TLandingMatchListItem } from '@/services/landing/types';
 
 type TStatusFilter = 'all' | 'live' | 'upcoming' | 'past';
 

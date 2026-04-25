@@ -2,26 +2,17 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Edit, Trash2, Plus, Search, ImageOff } from 'lucide-react';
+import { Edit, ImageOff } from 'lucide-react';
 import { IconButton } from '@mui/material';
 import DataTable, { TColumn } from '@/components/molecules/datatable';
 import TablePagination from '@/components/molecules/pagination';
 import I18nPreview from '@/components/molecules/i18n-preview';
-import CInput from '@/components/atoms/input';
-import CButton from '@/components/atoms/button';
 import useLandingHeadlinesContext from '../hooks';
 import { TLandingHeadlineCms } from '@/services/landing-cms/types';
 
 const HeadlineTab: React.FC = () => {
-  const {
-    router,
-    dataHeadlineList,
-    isLoadingHeadlineList,
-    headlineSearch,
-    setHeadlineSearch,
-    setHeadlinePage,
-    setHeadlineLimit,
-  } = useLandingHeadlinesContext();
+  const { router, dataHeadlineList, isLoadingHeadlineList, setHeadlinePage, setHeadlineLimit } =
+    useLandingHeadlinesContext();
 
   const columns: TColumn<TLandingHeadlineCms>[] = [
     {

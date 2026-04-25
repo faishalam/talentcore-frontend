@@ -53,8 +53,17 @@
     "contactUs": "Hubungi Kami",
     "faq": "FAQ",
     "privacyPolicy": "Kebijakan Privasi",
+    "terms": "Syarat Layanan",
     "rights": "© 2024 TalentCore Foundation. Hak cipta dilindungi.",
-    "location": "Jakarta, Indonesia"
+    "location": "Jakarta, Indonesia",
+    "quickLinks": "Jelajahi",
+    "talents": "Talenta",
+    "teams": "Tim",
+    "news": "Berita",
+    "careers": "Karier",
+    "joinTitle": "Siap Naik Level?",
+    "joinDesc": "Bergabunglah dengan komunitas atlet pro, pelatih, dan profesional e-sport kami.",
+    "joinCta": "Gabung Sekarang"
   },
   "career": {
     "heroTitle": "Bangun Kariermu",
@@ -67,6 +76,11 @@
     "openRegistration": "Pendaftaran Dibuka",
     "staffTitle": "Rekrutmen Staf",
     "staffDesc": "Untuk pelatih, analis, content creator, dan profesional bisnis yang mendukung operasi e-sport kami.",
+    "staffBenefit1": "Lingkungan Kolaboratif",
+    "staffBenefit2": "Jaringan Industri",
+    "staffBenefit3": "Pengembangan Skill",
+    "heroHeading1": "BERGABUNG",
+    "heroHeading2": "EKOSISTEM",
     "applyNow": "Lamar Sekarang"
   },
   "contact": {

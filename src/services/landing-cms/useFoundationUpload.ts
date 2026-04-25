@@ -31,7 +31,7 @@ const useFoundationUpload = (props?: TUseFoundationUploadProps) => {
       throw new Error('Gagal mendapatkan presigned URL');
     }
 
-    const { presign_url, preview_url, object_key, expires_at } = getPresigned.data.data;
+    const { upload_id, presign_url, preview_url, object_key, expires_at } = getPresigned.data.data;
 
     const upload = await axios.put(presign_url, file, {
       headers: {
@@ -43,7 +43,7 @@ const useFoundationUpload = (props?: TUseFoundationUploadProps) => {
       throw new Error('Gagal upload file');
     }
 
-    return { presign_url, preview_url, object_key, expires_at };
+    return { upload_id, presign_url, preview_url, object_key, expires_at };
   };
 
   const mutation = useMutation({

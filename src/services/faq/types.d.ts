@@ -1,4 +1,4 @@
-import { TI18nText } from '@/utils/pickI18n';
+import { TI18nText } from '@/services/landing-cms/types';
 
 export type TFaqStatistics = {
   total_faqs: number;

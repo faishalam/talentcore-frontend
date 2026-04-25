@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { TLandingGame } from './types';
 
 type TUseLandingGameProps = {
-  onSuccess?: (data: TLandingGame) => void;
+  onSuccess?: (data: TLandingGame[]) => void;
   onError?: (error: unknown) => void;
   params: {
     page: number;

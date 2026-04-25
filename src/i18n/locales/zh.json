@@ -53,8 +53,17 @@
     "contactUs": "联系我们",
     "faq": "常见问题",
     "privacyPolicy": "隐私政策",
+    "terms": "服务条款",
     "rights": "© 2024 TalentCore 基金会 版权所有。",
-    "location": "印尼 雅加达"
+    "location": "印尼 雅加达",
+    "quickLinks": "浏览",
+    "talents": "选手",
+    "teams": "战队",
+    "news": "新闻",
+    "careers": "职业",
+    "joinTitle": "准备好升级了吗?",
+    "joinDesc": "加入我们不断壮大的职业选手、教练和电子竞技专业人士社区。",
+    "joinCta": "立即加入"
   },
   "career": {
     "heroTitle": "开启你的职业生涯",
@@ -67,6 +76,11 @@
     "openRegistration": "报名开放中",
     "staffTitle": "员工招募",
     "staffDesc": "面向支持我们电子竞技运营的教练、分析师、内容创作者与商务专业人士。",
+    "staffBenefit1": "协作环境",
+    "staffBenefit2": "行业人脉",
+    "staffBenefit3": "技能发展",
+    "heroHeading1": "加入",
+    "heroHeading2": "生态系统",
     "applyNow": "立即申请"
   },
   "contact": {

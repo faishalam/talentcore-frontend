@@ -1,4 +1,4 @@
-import { HelpCircle, MessageSquare } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import SectionHeader from './SectionHeader';
 import I18nInput from '@/components/molecules/i18n-input';

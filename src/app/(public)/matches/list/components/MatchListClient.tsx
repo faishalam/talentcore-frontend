@@ -30,7 +30,6 @@ function MatchListCard({ match }: { match: TLandingMatchListItem }) {
   const { t } = useI18n();
   const isLive = match.status === 'live';
   const isUpcoming = match.status === 'upcoming';
-  const isPast = match.status === 'past';
   const hasScore = match.score_us !== null && match.score_opponent !== null;
   const won = hasScore ? (match.score_us ?? 0) > (match.score_opponent ?? 0) : false;
   const statusLabel =

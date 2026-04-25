@@ -32,7 +32,7 @@ const useGameUpload = (props?: TUseGameUploadProps) => {
       throw new Error('Gagal mendapatkan presigned URL');
     }
 
-    const { presign_url, preview_url, object_key, expires_at } = getPresigned.data.data;
+    const { presign_url, preview_url, object_key, expires_at, upload_id } = getPresigned.data.data;
 
     const upload = await axios.put(presign_url, file, {
       headers: {
@@ -44,7 +44,7 @@ const useGameUpload = (props?: TUseGameUploadProps) => {
       throw new Error('Gagal upload file');
     }
 
-    return { presign_url, preview_url, object_key, expires_at };
+    return { presign_url, preview_url, object_key, expires_at, upload_id };
   };
 
   const mutation = useMutation({
