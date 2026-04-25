@@ -1,8 +1,8 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -11,25 +11,11 @@ import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import useFoundationById from '@/services/landing-cms/useFoundationById';
 import useFoundationCreate from '@/services/landing-cms/useFoundationCreate';
 import useFoundationUpdate from '@/services/landing-cms/useFoundationUpdate';
+import useFoundationUpload from '@/services/landing-cms/useFoundationUpload';
 
-import useCoreValueCreate from '@/services/landing-cms/useCoreValueCreate';
-import useCoreValueUpdate from '@/services/landing-cms/useCoreValueUpdate';
-import useCoreValueDelete from '@/services/landing-cms/useCoreValueDelete';
-
-import {
-  foundationFormSchema,
-  TFoundationForm,
-  TCoreValueForm,
-  coreValueFormSchema,
-} from '../../validator';
-import { TLandingCoreValueCms } from '@/services/landing-cms/types';
+import { foundationFormSchema, TFoundationForm } from '../../validator';
 
 const empty = { id: '', en: '', zh: '' };
-
-type CoreValueEditState =
-  | { mode: 'closed' }
-  | { mode: 'create' }
-  | { mode: 'update'; data: TLandingCoreValueCms };
 
 const useFoundationFormState = () => {
   const router = useRouter();
@@ -43,18 +29,26 @@ const useFoundationFormState = () => {
     control,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<TFoundationForm>({
     resolver: zodResolver(foundationFormSchema),
     defaultValues: {
-      title: empty,
-      title_highlight: empty,
+      photo_url: '',
+      preview_url: '',
       description: empty,
       vision: empty,
       mission: empty,
       core_values: [],
     },
   });
+
+  const {
+    fields: coreValuesFields,
+    append: appendCoreValue,
+    remove: removeCoreValue,
+  } = useFieldArray({ control, name: 'core_values' });
 
   const { data: dataFoundation, isPending: isLoadingFoundation } = useFoundationById(
     !isCreate ? { params: { id } } : undefined,
@@ -63,12 +57,16 @@ const useFoundationFormState = () => {
   useEffect(() => {
     if (!isCreate && dataFoundation) {
       reset({
-        title: dataFoundation.title ?? empty,
-        title_highlight: dataFoundation.title_highlight ?? empty,
+        photo_url: dataFoundation.photo_url ?? '',
+        preview_url: dataFoundation.photo_url ?? '',
         description: dataFoundation.description ?? empty,
         vision: dataFoundation.vision ?? empty,
         mission: dataFoundation.mission ?? empty,
-        core_values: [],
+        core_values:
+          dataFoundation.core_values?.map((cv) => ({
+            title: cv.title ?? empty,
+            description: cv.description ?? empty,
+          })) ?? [],
       });
     }
   }, [dataFoundation, isCreate, reset]);
@@ -92,6 +90,17 @@ const useFoundationFormState = () => {
     onError: (e) => toast.error(e?.message),
   });
 
+  const { mutate: mutateUploadPhoto, isPending: isLoadingUploadPhoto } = useFoundationUpload({
+    onSuccess: (data) => {
+      setValue('preview_url', data.preview_url, { shouldDirty: true, shouldValidate: true });
+      setValue('photo_url', data.presign_url, { shouldDirty: true, shouldValidate: true });
+      toast.success('Photo uploaded successfully');
+    },
+    onError: () => {
+      toast.error('Failed to upload photo');
+    },
+  });
+
   const onSubmit = (payload: TFoundationForm) => {
     modalWarningInfo.open({
       title: isCreate ? 'Create Foundation' : 'Update Foundation',
@@ -102,79 +111,11 @@ const useFoundationFormState = () => {
         if (isCreate) {
           mutateCreate(payload);
         } else {
-          const { core_values: _ignore, ...rest } = payload;
-          void _ignore;
+          const { preview_url: _previewUrl, ...rest } = payload;
+          void _previewUrl;
           mutateUpdate({ id, payload: rest });
         }
       },
-    });
-  };
-
-  /* Core values inline editor */
-  const [coreValueEditor, setCoreValueEditor] = useState<CoreValueEditState>({ mode: 'closed' });
-
-  const {
-    control: cvControl,
-    handleSubmit: cvHandleSubmit,
-    reset: cvReset,
-    formState: { errors: cvErrors },
-  } = useForm<TCoreValueForm>({
-    resolver: zodResolver(coreValueFormSchema),
-    defaultValues: { title: empty, description: empty },
-  });
-
-  const openCreateCoreValue = () => {
-    cvReset({ title: empty, description: empty });
-    setCoreValueEditor({ mode: 'create' });
-  };
-
-  const openEditCoreValue = (cv: TLandingCoreValueCms) => {
-    cvReset({ title: cv.title ?? empty, description: cv.description ?? empty });
-    setCoreValueEditor({ mode: 'update', data: cv });
-  };
-
-  const closeCoreValueEditor = () => setCoreValueEditor({ mode: 'closed' });
-
-  const { mutate: mutateCvCreate, isPending: isLoadingCvCreate } = useCoreValueCreate({
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useFoundationById', id] });
-      toast.success('Core value added');
-      closeCoreValueEditor();
-    },
-    onError: (e) => toast.error(e?.message),
-  });
-
-  const { mutate: mutateCvUpdate, isPending: isLoadingCvUpdate } = useCoreValueUpdate({
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useFoundationById', id] });
-      toast.success('Core value updated');
-      closeCoreValueEditor();
-    },
-    onError: (e) => toast.error(e?.message),
-  });
-
-  const { mutate: mutateCvDelete } = useCoreValueDelete({
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useFoundationById', id] });
-      toast.success('Core value deleted');
-    },
-    onError: (e) => toast.error(e?.message),
-  });
-
-  const submitCoreValue = (payload: TCoreValueForm) => {
-    if (coreValueEditor.mode === 'create') {
-      mutateCvCreate({ foundationId: id, payload });
-    } else if (coreValueEditor.mode === 'update') {
-      mutateCvUpdate({ foundationId: id, valueId: coreValueEditor.data.id, payload });
-    }
-  };
-
-  const confirmDeleteCoreValue = (cv: TLandingCoreValueCms) => {
-    modalWarningInfo.open({
-      title: 'Delete Core Value',
-      message: 'Are you sure to delete this core value?',
-      confirmText: 'Delete',
-      onConfirm: () => mutateCvDelete({ foundationId: id, valueId: cv.id }),
     });
   };
 
@@ -186,22 +127,18 @@ const useFoundationFormState = () => {
     control,
     handleSubmit,
     errors,
+    setValue,
+    watch,
     onSubmit,
     isLoadingFoundation,
     isSubmitting: isLoadingCreate || isLoadingUpdate,
-    // foundation data for core values display
-    coreValues: dataFoundation?.core_values ?? [],
-    // core value editor
-    coreValueEditor,
-    openCreateCoreValue,
-    openEditCoreValue,
-    closeCoreValueEditor,
-    cvControl,
-    cvHandleSubmit,
-    cvErrors,
-    submitCoreValue,
-    isLoadingCv: isLoadingCvCreate || isLoadingCvUpdate,
-    confirmDeleteCoreValue,
+    // photo upload
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+    // inline core values
+    coreValuesFields,
+    appendCoreValue,
+    removeCoreValue,
   };
 };
 

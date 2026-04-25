@@ -14,6 +14,7 @@ import { TColumn } from '@/components/molecules/datatable';
 import useGlobalContext from '../../hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import FaqShowToggle from './components/faqShowToggle';
+import I18nPreview from '@/components/molecules/i18n-preview';
 
 const useFaqManagement = () => {
   const queryClient = useQueryClient();
@@ -53,12 +54,12 @@ const useFaqManagement = () => {
       {
         key: 'question',
         header: 'Question',
-        render: (row) => <span className="text-white font-bold line-clamp-2">{row.question}</span>,
+        render: (row) => <I18nPreview value={row.question} />,
       },
       {
         key: 'answer',
         header: 'Jawaban',
-        render: (row) => <span className="text-slate-300 text-xs line-clamp-2">{row.answer}</span>,
+        render: (row) => <I18nPreview value={row.answer} />,
       },
       {
         key: 'is_show',
@@ -101,7 +102,7 @@ const useFaqManagement = () => {
               onClick={() => {
                 modalWarningInfo.open({
                   title: 'Delete FAQ',
-                  message: `Are you sure you want to delete FAQ "${row.question}"? This action cannot be undone.`,
+                  message: `Are you sure you want to delete this FAQ? This action cannot be undone.`,
                   confirmText: 'Delete',
                   cancelText: 'Cancel',
                   onConfirm: () => mutateFaqDelete(row.id),

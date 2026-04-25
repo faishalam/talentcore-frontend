@@ -60,6 +60,30 @@ export type TLandingMatches = {
   past: TLandingMatch[];
 };
 
+export type TLandingMatchListTeam = {
+  id: string;
+  name: string;
+  logo_url: string;
+};
+
+export type TLandingMatchListGame = {
+  id: string;
+  name: string;
+  photo_url: string;
+};
+
+export type TLandingMatchListItem = {
+  id: string;
+  title: string;
+  match_date: string;
+  opponent: string;
+  status: 'live' | 'upcoming' | 'past';
+  score_us: number | null;
+  score_opponent: number | null;
+  team: TLandingMatchListTeam;
+  game: TLandingMatchListGame;
+};
+
 export type TLandingAdvantageItem = {
   id: string;
   advantage_id: string;
@@ -188,23 +212,27 @@ export type TLandingHome = {
   stats: TStats;
 };
 
+export type TFoundationI18nText = {
+  id?: string;
+  en?: string;
+  zh?: string;
+};
+
 export type TFoundationCoreValue = {
   id: string;
   headline_foundation_id: string;
-  title: string;
-  description: string;
+  title: TFoundationI18nText;
+  description: TFoundationI18nText;
 };
 
 export type TFoundationHeadline = {
   id: string;
-  title: string;
-  title_highlight: string;
-  description: string;
-  vision: string;
-  mission: string;
+  photo_url: string;
+  description: TFoundationI18nText;
+  vision: TFoundationI18nText;
+  mission: TFoundationI18nText;
   created_by: string;
   created_at: string;
-  updated_at: string;
   core_values: TFoundationCoreValue[];
 };
 
@@ -232,8 +260,8 @@ export type TFoundationTraining = {
 export type TFoundationQuote = {
   id: string;
   photo_url: string;
-  quote: string;
-  founder_name: string;
+  founder_name: TFoundationI18nText;
+  quote: TFoundationI18nText;
   created_by: string;
   created_at: string;
 };
@@ -241,4 +269,51 @@ export type TFoundationQuote = {
 export type TLandingFoundation = {
   headline: TFoundationHeadline;
   quote: TFoundationQuote;
+};
+
+export type TLandingTalentTeam = {
+  team_name: string;
+  team_logo_url: string;
+  role: string;
+  game: string;
+  game_photo_url: string;
+};
+
+export type TLandingTalentAchievement = {
+  title: string;
+  description: string;
+};
+
+export type TLandingTalent = {
+  id: string;
+  fullname: string;
+  ign: string;
+  photo_url: string;
+  bio: string;
+  achievements: TLandingTalentAchievement[];
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+  teams: TLandingTalentTeam[];
+};
+
+export type TLandingGameRole = {
+  name: string;
+};
+
+export type TLandingGameTeam = {
+  team_name: string;
+  team_logo_url: string;
+};
+
+export type TLandingGame = {
+  id: string;
+  name: string;
+  description: string;
+  photo_url: string;
+  relevance_curriculum: string | null;
+  created_by: string;
+  created_at: string;
+  game_roles: TLandingGameRole[];
+  teams: TLandingGameTeam[];
 };

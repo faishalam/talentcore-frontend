@@ -36,9 +36,11 @@ export default function LandingFoundationsPage() {
             Landing CMS
           </span>
         </div>
-        <h1 className="text-xl font-black text-white tracking-tighter">Foundation & Quotes</h1>
+        <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tighter">
+          Foundation & Quotes
+        </h1>
         <p className="text-slate-300 text-sm leading-relaxed mt-1 max-w-2xl">
-          Manage about / vision / mission section and inspirational founder quotes shown on the
+          Manage about us / vision & mission section and inspirational founder quotes shown on the
           foundation page.
         </p>
       </div>

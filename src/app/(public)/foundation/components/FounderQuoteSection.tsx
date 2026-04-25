@@ -3,11 +3,16 @@ import { Quote } from 'lucide-react';
 import { useReveal } from '@/utils/useReveal';
 import useFoundationPublicContext from '../hooks';
 import { useI18n } from '@/i18n/I18nProvider';
+import { pickI18n } from '@/utils/pickI18n';
 
 export default function FounderQuoteSection() {
   const containerRef = useReveal();
-  useFoundationPublicContext();
-  const { t } = useI18n();
+  const { landingFoundationData } = useFoundationPublicContext();
+  const { t, locale } = useI18n();
+  const founderName = pickI18n(landingFoundationData?.quote?.founder_name, locale);
+  const quoteText = pickI18n(landingFoundationData?.quote?.quote, locale);
+  const photoUrl =
+    landingFoundationData?.quote?.photo_url || 'https://picsum.photos/seed/founder/200/200';
   return (
     <>
       <section
@@ -22,14 +27,8 @@ export default function FounderQuoteSection() {
               <div className="w-48 h-48 clip-corner-lg overflow-hidden border-2 border-ignite-primary/30">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={
-                    // landingFoundationData?.quote.photo_url ??
-                    'https://picsum.photos/seed/founder/200/200'
-                  }
-                  alt={
-                    // landingFoundationData?.quote.quote
-                    'Founder'
-                  }
+                  src={photoUrl}
+                  alt={founderName || 'Founder'}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -41,17 +40,13 @@ export default function FounderQuoteSection() {
                 <div className="w-12 h-[2px] bg-ignite-primary"></div>
               </div>
               <p className="text-2xl md:text-3xl font-bold text-ignite-gray-100 leading-relaxed mb-8">
-                &quot;{t('foundation.founderQuotePart1')}{' '}
-                <span className="text-ignite-accent font-black">
-                  {t('foundation.founderQuoteHighlight')}
-                </span>{' '}
-                {t('foundation.founderQuotePart2')}&quot;
+                &quot;{quoteText}&quot;
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-10 h-[2px] bg-gradient-to-r from-ignite-primary to-transparent"></div>
                 <div>
                   <h4 className="text-white font-black text-base uppercase tracking-wide">
-                    {t('foundation.founderName')}
+                    {founderName || t('foundation.founderName')}
                   </h4>
                   <p className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.2em]">
                     {t('foundation.founderTitle')}

@@ -1,12 +1,20 @@
-import { FileText, Camera } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import SectionHeader from './SectionHeader';
-import CInput from '@/components/atoms/input';
 import { useTeamDetailContext } from '../../hooks';
 import { TextArea } from '@/components/atoms/input-text-area';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 
 export default function TeamDescription() {
-  const { controlTeamForm, errorsTeamForm, watchTeamForm, isView } = useTeamDetailContext();
+  const {
+    controlTeamForm,
+    errorsTeamForm,
+    watchTeamForm,
+    isView,
+    mutateUploadLogo,
+    isLoadingUploadLogo,
+    setValueTeamForm,
+  } = useTeamDetailContext();
 
   return (
     <div className="relative bg-ignite-800 border border-ignite-700 p-8">
@@ -37,40 +45,26 @@ export default function TeamDescription() {
           )}
         />
 
-        <div className="flex flex-col md:flex-row gap-6">
-          <div className="flex-1">
-            <Controller
-              name="logo_url"
-              control={controlTeamForm}
-              render={({ field }) => (
-                <CInput
-                  {...field}
-                  inputClassName="bg-ignite-900/30"
-                  label="Logo URL *"
-                  placeholder="https://example.com/team-logo.jpg"
-                  value={field.value || ''}
-                  error={!!errorsTeamForm.logo_url}
-                  helperText={errorsTeamForm.logo_url?.message}
-                  icon={<Camera size={14} />}
-                  disabled={isView}
-                />
-              )}
+        <Controller
+          name="logo_url"
+          control={controlTeamForm}
+          render={() => (
+            <CInputImagePreview
+              label="Logo Team *"
+              description="Klik atau drag logo team"
+              value={watchTeamForm('preview_url') || watchTeamForm('logo_url') || ''}
+              disabled={isView}
+              loading={isLoadingUploadLogo}
+              error={!!errorsTeamForm.logo_url}
+              helperText={errorsTeamForm.logo_url?.message}
+              onChangeFile={(file) => mutateUploadLogo({ file })}
+              onClear={() => {
+                setValueTeamForm('logo_url', '', { shouldDirty: true, shouldValidate: true });
+                setValueTeamForm('preview_url', '', { shouldDirty: true });
+              }}
             />
-          </div>
-          {watchTeamForm('logo_url') && !errorsTeamForm.logo_url && (
-            <div className="w-28 h-28 flex-shrink-0 bg-ignite-900 border border-ignite-700 clip-corner overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={watchTeamForm('logo_url')}
-                alt="Preview"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </div>
           )}
-        </div>
+        />
       </div>
     </div>
   );

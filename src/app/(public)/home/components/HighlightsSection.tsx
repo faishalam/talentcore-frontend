@@ -66,7 +66,7 @@ export default function HighlightsSection() {
                 {t('home.highlightsLabel')}
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1]">
+            <h2 className="text-4xl md:text-5xl italic font-black text-white uppercase tracking-tight leading-[1]">
               {t('home.highlightsTitle1')}
               <br />
               <span className="text-ignite-accent">{t('home.highlightsTitle2')}</span>
@@ -110,7 +110,9 @@ export default function HighlightsSection() {
                 <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tight mb-3 leading-tight">
                   {featured.title}
                 </h3>
-                <p className="text-ignite-gray-400 text-sm leading-relaxed mb-5">{featured.description}</p>
+                <p className="text-ignite-gray-400 text-sm leading-relaxed mb-5">
+                  {featured.description}
+                </p>
                 <Link
                   href={getHref(featured)}
                   className="inline-flex items-center gap-2 text-ignite-primary text-xs font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"

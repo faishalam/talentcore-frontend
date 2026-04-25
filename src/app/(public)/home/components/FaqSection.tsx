@@ -28,14 +28,12 @@ export default function FaqSection() {
                 {t('home.faqLabel')}
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1] mb-6">
+            <h2 className="text-4xl md:text-5xl italic font-black text-white uppercase tracking-tight leading-[1] mb-6">
               {t('home.faqTitle1')}
               <br />
               <span className="text-ignite-accent">{t('home.faqTitle2')}</span>
             </h2>
-            <p className="text-ignite-gray-600 text-sm leading-relaxed mb-8">
-              {t('home.faqDesc')}
-            </p>
+            <p className="text-ignite-gray-600 text-sm leading-relaxed mb-8">{t('home.faqDesc')}</p>
 
             {/* Decorative icon block */}
             <div className="inline-flex items-center gap-4 p-4 bg-ignite-800 border border-ignite-700 clip-corner">
@@ -84,7 +82,9 @@ export default function FaqSection() {
                       </div>
                       <div
                         className={`flex-shrink-0 w-7 h-7 clip-corner flex items-center justify-center transition-colors duration-300 ${
-                          isOpen ? 'bg-ignite-primary/20 text-ignite-primary' : 'bg-ignite-700 text-ignite-gray-600'
+                          isOpen
+                            ? 'bg-ignite-primary/20 text-ignite-primary'
+                            : 'bg-ignite-700 text-ignite-gray-600'
                         }`}
                       >
                         <ChevronDown
@@ -100,7 +100,9 @@ export default function FaqSection() {
                     >
                       <div className="px-6 pb-6 pl-[3.5rem]">
                         <div className="w-8 h-[1px] bg-ignite-primary/30 mb-3"></div>
-                        <p className="text-ignite-gray-400 text-sm leading-relaxed">{item.answer}</p>
+                        <p className="text-ignite-gray-400 text-sm leading-relaxed">
+                          {item.answer}
+                        </p>
                       </div>
                     </div>
                   </div>

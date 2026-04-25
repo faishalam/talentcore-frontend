@@ -10,8 +10,16 @@ import CInput from '@/components/atoms/input';
 import { useI18n } from '@/i18n/I18nProvider';
 
 export default function Page() {
-  const { talentDataList, setPage, search, handleSearchChange, setFilter, filter, gameDataList } =
-    useRoasterPublicContext();
+  const {
+    talentDataList,
+    setPage,
+    search,
+    handleSearchChange,
+    setFilter,
+    filter,
+    gameDataList,
+    isLoadingTalentDataList,
+  } = useRoasterPublicContext();
   const { t } = useI18n();
   const containerRef = useReveal([talentDataList]);
 
@@ -30,12 +38,11 @@ export default function Page() {
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="w-full">
-              <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3">
-                {t('roaster.title1')} <span className="text-ignite-primary">{t('roaster.title2')}</span>
+              <h1 className="text-5xl italic md:text-7xl font-black text-white uppercase tracking-tighter mb-3">
+                {t('roaster.title1')}{' '}
+                <span className="text-ignite-accent">{t('roaster.title2')}</span>
               </h1>
-              <p className="text-ignite-gray-600 max-w-xl">
-                {t('roaster.desc')}
-              </p>
+              <p className="text-ignite-gray-600 max-w-xl">{t('roaster.desc')}</p>
             </div>
           </div>
 
@@ -52,11 +59,13 @@ export default function Page() {
                   label: game.name,
                 })) || []
               }
+              showClearButton
               className="w-full"
               getOptionLabel={(option) => (option as { label: string }).label}
               isOptionEqualToValue={(option, value) =>
                 (option as { value: string }).value === (value as { value: string }).value
               }
+              value={filter?.game ? { value: filter.game, label: filter.game } : null}
               onChange={(_, selected) => {
                 setFilter({
                   ...filter,
@@ -70,7 +79,13 @@ export default function Page() {
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <PlayerCard />
+          {isLoadingTalentDataList ? (
+            <div className="col-span-full flex justify-center py-20">
+              <div className="w-10 h-10 border-2 border-ignite-700 border-t-ignite-primary rounded-full animate-spin" />
+            </div>
+          ) : (
+            <PlayerCard />
+          )}
         </div>
 
         {/* Pagination */}

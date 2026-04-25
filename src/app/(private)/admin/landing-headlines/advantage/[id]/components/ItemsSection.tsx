@@ -1,11 +1,11 @@
 'use client';
 
-import { ListChecks, Plus, Edit, Trash2, X, Loader2, Save, Sparkles } from 'lucide-react';
+import { ListChecks, Plus, Edit, Trash2, X, Loader2, Save } from 'lucide-react';
 import { Controller } from 'react-hook-form';
-import CInput from '@/components/atoms/input';
-import I18nInput from '@/components/molecules/i18n-input';
+import CButton, { CButtonOutline } from '@/components/atoms/button';
 import I18nPreview from '@/components/molecules/i18n-preview';
 import CButton, { CButtonOutline } from '@/components/atoms/button';
+import I18nInput from '@/components/molecules/i18n-input';
 import { IconButton } from '@mui/material';
 import useAdvantageFormContext from '../hooks';
 
@@ -81,22 +81,6 @@ export default function ItemsSection() {
           </div>
 
           <Controller
-            name="icon"
-            control={itemControl}
-            render={({ field }) => (
-              <CInput
-                {...field}
-                value={field.value ?? ''}
-                inputClassName="bg-ignite-900/30"
-                label="Icon"
-                placeholder="e.g. trophy, users, sparkles"
-                icon={<Sparkles size={14} />}
-                error={!!itemErrors.icon}
-                helperText={itemErrors.icon?.message}
-              />
-            )}
-          />
-          <Controller
             name="title"
             control={itemControl}
             render={({ field }) => (
@@ -154,11 +138,8 @@ export default function ItemsSection() {
               <div className="flex items-start justify-between mb-2 gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-7 h-7 bg-ignite-secondary/10 border border-ignite-secondary/30 flex items-center justify-center flex-shrink-0">
-                    <Sparkles size={12} className="text-ignite-secondary" />
+                    <ListChecks size={12} className="text-ignite-secondary" />
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 truncate">
-                    {it.icon || '—'}
-                  </span>
                 </div>
                 <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
                   <IconButton

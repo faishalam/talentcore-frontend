@@ -1,10 +1,18 @@
 import { z } from 'zod';
 
+const i18nTextSchema = z
+  .object({
+    id: z.string().optional(),
+    en: z.string().optional(),
+    zh: z.string().optional(),
+  })
+  .refine((v) => !!(v.id?.trim() || v.en?.trim() || v.zh?.trim()), {
+    message: 'At least one locale (id / en / zh) must be filled',
+  });
+
 export const faqFormSchema = z.object({
-  question: z
-    .string({ message: 'Question is required' })
-    .min(5, 'Question must be at least 5 characters'),
-  answer: z.string({ message: 'Answer is required' }).min(5, 'Answer must be at least 5 characters'),
+  question: i18nTextSchema,
+  answer: i18nTextSchema,
   is_show: z.boolean({ message: 'Visibility status is required' }),
 });
 

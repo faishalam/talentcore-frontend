@@ -1,15 +1,22 @@
 import { useState } from 'react';
-import { Gamepad2, Camera, Users, Shield, ChevronRight } from 'lucide-react';
+import { Gamepad2, Users, Shield, ChevronRight } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import SectionHeader from './SectionHeader';
 import CInput from '@/components/atoms/input';
 import { useGameDetailContext } from '../../hooks';
 import { TTeams } from '@/services/games/types';
 import TeamMembersModal from '@/app/(private)/admin/games/components/teamMembersModal';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 
 export default function GameInfo() {
-  const { controlGameForm, errorsGameForm, watchGameForm, mode, dataGameById } =
-    useGameDetailContext();
+  const {
+    controlGameForm,
+    errorsGameForm,
+    isLoadingUploadPhoto,
+    mode,
+    dataGameById,
+    mutateUploadPhoto,
+  } = useGameDetailContext();
   const isView = mode === 'view';
   const teams = dataGameById?.teams ?? [];
   const [selectedTeam, setSelectedTeam] = useState<TTeams | null>(null);
@@ -46,36 +53,23 @@ export default function GameInfo() {
         <div className="flex flex-col md:flex-row gap-6">
           <div className="flex-1">
             <Controller
-              name="photo_url"
+              name="preview_url"
               control={controlGameForm}
               render={({ field }) => (
-                <CInput
-                  {...field}
+                <CInputImagePreview
+                  label="Foto Game *"
+                  description="Klik atau drag foto game"
                   value={field.value ?? ''}
-                  inputClassName="bg-ignite-900/30"
-                  label="Photo URL"
-                  placeholder="https://example.com/game-logo.jpg"
+                  disabled={isView}
+                  loading={isLoadingUploadPhoto}
                   error={!!errorsGameForm.photo_url}
                   helperText={errorsGameForm.photo_url?.message}
-                  icon={<Camera size={14} />}
-                  disabled={isView}
+                  onChangeFile={(file) => mutateUploadPhoto({ file })}
+                  onClear={() => field.onChange('')}
                 />
               )}
             />
           </div>
-          {watchGameForm('photo_url') && !errorsGameForm.photo_url && (
-            <div className="w-28 h-28 flex-shrink-0 bg-ignite-900 border border-ignite-700 clip-corner overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={watchGameForm('photo_url')}
-                alt="Preview"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </div>
-          )}
         </div>
 
         {isView && (
@@ -105,11 +99,7 @@ export default function GameInfo() {
                     <div className="flex-shrink-0 w-10 h-10 bg-ignite-800 border border-ignite-700 flex items-center justify-center clip-corner overflow-hidden">
                       {team.logo_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={team.logo_url}
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
+                        <img src={team.logo_url} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <Users size={16} className="text-ignite-primary" />
                       )}

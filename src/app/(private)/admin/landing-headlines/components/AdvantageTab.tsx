@@ -25,21 +25,25 @@ const AdvantageTab: React.FC = () => {
 
   const columns: TColumn<TLandingAdvantageCms>[] = [
     {
-      key: 'label',
-      header: 'Label',
-      render: (row) => <I18nPreview value={row.label} />,
-    },
-    { key: 'title', header: 'Title', render: (row) => <I18nPreview value={row.title} /> },
-    {
-      key: 'description',
-      header: 'Description',
-      render: (row) => <I18nPreview value={row.description} />,
+      key: 'title',
+      header: 'Title',
+      render: (row) => <I18nPreview value={row.title} />,
     },
     {
       key: 'items',
       header: 'Items',
       width: '80px',
       render: (row) => <span className="text-white font-bold">{row.items?.length ?? 0}</span>,
+    },
+    {
+      key: 'updated_at',
+      header: 'Updated',
+      width: '160px',
+      render: (row) => (
+        <span className="text-slate-400 text-xs">
+          {row.updated_at ? new Date(row.updated_at).toLocaleDateString() : '—'}
+        </span>
+      ),
     },
     {
       key: 'actions',
@@ -71,7 +75,7 @@ const AdvantageTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
+      {/* <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
         <div className="w-full sm:w-1/3">
           <CInput
             inputClassName="bg-ignite-900/30"
@@ -91,7 +95,7 @@ const AdvantageTab: React.FC = () => {
             Add Section
           </CButton>
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-ignite-800 border border-ignite-700 overflow-hidden">
         <DataTable

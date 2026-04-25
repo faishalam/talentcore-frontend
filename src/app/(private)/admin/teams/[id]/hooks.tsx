@@ -15,6 +15,7 @@ import { teamFormSchema, TTeamForm, TTeamMember } from './validator';
 import useGlobalContext from '@/app/(private)/hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import { useDebounce } from '@/utils/useDebounce';
+import useTeamUpload from '@/services/teams/useTeamUpload';
 
 const useTeamDetail = () => {
   const router = useRouter();
@@ -127,6 +128,23 @@ const useTeamDetail = () => {
     },
   });
 
+  const { mutate: mutateUploadLogo, isPending: isLoadingUploadLogo } = useTeamUpload({
+    onSuccess: (data) => {
+      setValueTeamForm('preview_url', data.preview_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setValueTeamForm('logo_url', data.presign_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      toast.success('Logo uploaded successfully');
+    },
+    onError: () => {
+      toast.error('Failed to upload logo');
+    },
+  });
+
   const onSubmitTeamForm = (data: TTeamForm) => {
     modalWarningInfo.open({
       title: mode === 'create' ? 'Create Team' : 'Update Team',
@@ -227,6 +245,9 @@ const useTeamDetail = () => {
     isFetchingNextGamePage,
     gameSearch,
     setGameSearch,
+    // Upload logo
+    mutateUploadLogo,
+    isLoadingUploadLogo,
   };
 };
 

@@ -1,9 +1,9 @@
 'use client';
 
-import { Loader2, Save, Image as ImageIcon, Type, MessageSquare } from 'lucide-react';
+import { Loader2, Save, Camera, Type, MessageSquare } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import CButton, { CButtonOutline } from '@/components/atoms/button';
-import CInput from '@/components/atoms/input';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 import I18nInput from '@/components/molecules/i18n-input';
 import useHeadlineFormContext from '../hooks';
 
@@ -28,32 +28,46 @@ const SectionHeader = ({
 );
 
 export default function MainForm() {
-  const { control, errors, handleSubmit, onSubmit, isSubmitting, router, isCreate } =
-    useHeadlineFormContext();
+  const {
+    control,
+    errors,
+    handleSubmit,
+    onSubmit,
+    isSubmitting,
+    router,
+    isCreate,
+    watch,
+    setValue,
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+  } = useHeadlineFormContext();
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Photo */}
       <div className="relative bg-ignite-800 border border-ignite-700 p-8">
         <SectionHeader
-          icon={<ImageIcon size={18} />}
+          icon={<Camera size={18} />}
           title="Photo"
-          subtitle="Hero photo URL and its caption shown on the landing page"
+          subtitle="Hero photo and its caption shown on the landing page"
         />
-        <div className="space-y-6">
+        <div className="space-y-6 w0">
           <Controller
             name="photo_url"
             control={control}
-            render={({ field }) => (
-              <CInput
-                {...field}
-                value={field.value ?? ''}
-                inputClassName="bg-ignite-900/30"
-                label="Photo URL"
-                placeholder="https://cdn.talentcore.id/headline.jpg"
-                icon={<ImageIcon size={14} />}
+            render={() => (
+              <CInputImagePreview
+                label="Headline Photo"
+                description="Click or drag to upload headline photo"
+                value={watch('preview_url') || watch('photo_url') || ''}
+                loading={isLoadingUploadPhoto}
                 error={!!errors.photo_url}
                 helperText={errors.photo_url?.message}
+                onChangeFile={(file) => mutateUploadPhoto({ file })}
+                onClear={() => {
+                  setValue('photo_url', '', { shouldDirty: true, shouldValidate: true });
+                  setValue('preview_url', '', { shouldDirty: true });
+                }}
               />
             )}
           />
@@ -81,7 +95,7 @@ export default function MainForm() {
           title="Title"
           subtitle="Main title and highlighted accent shown on the hero section"
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="w-full gap-6">
           <Controller
             name="title"
             control={control}
@@ -93,20 +107,6 @@ export default function MainForm() {
                 onChange={field.onChange}
                 error={!!errors.title}
                 helperText={errors.title?.message as string | undefined}
-              />
-            )}
-          />
-          <Controller
-            name="title_highlight"
-            control={control}
-            render={({ field }) => (
-              <I18nInput
-                label="Title Highlight"
-                required
-                value={field.value}
-                onChange={field.onChange}
-                error={!!errors.title_highlight}
-                helperText={errors.title_highlight?.message as string | undefined}
               />
             )}
           />

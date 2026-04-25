@@ -16,7 +16,7 @@ const useAdvantageUpdate = (props?: TUseAdvantageUpdate) => {
     payload,
   }: {
     id: string;
-    payload: Partial<Omit<TAdvantageForm, 'items'>>;
+    payload: Partial<TAdvantageForm>;
   }) => {
     try {
       const response = await HeroServices.patch<TResponseType<TLandingAdvantageCms>>(

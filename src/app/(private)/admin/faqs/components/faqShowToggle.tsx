@@ -9,7 +9,7 @@ import useFaqChangeShow from '@/services/faq/useFaqChangeShow';
 type FaqShowToggleProps = {
   id: string;
   value: boolean;
-  question?: string;
+  question?: { id?: string; en?: string; zh?: string } | string;
 };
 
 export default function FaqShowToggle({ id, value, question }: FaqShowToggleProps) {
@@ -26,11 +26,7 @@ export default function FaqShowToggle({ id, value, question }: FaqShowToggleProp
       queryClient.invalidateQueries({ queryKey: ['useFaqList'] });
       queryClient.invalidateQueries({ queryKey: ['useFaqStatistics'] });
       queryClient.invalidateQueries({ queryKey: ['useFaqById', id] });
-      toast.success(
-        data?.is_show
-          ? `FAQ "${question ?? ''}" sekarang ditampilkan`
-          : `FAQ "${question ?? ''}" disembunyikan`,
-      );
+      toast.success(data?.is_show ? `FAQ visibility turned on` : `FAQ visibility turned off`);
     },
     onError: (error) => {
       // revert optimistic

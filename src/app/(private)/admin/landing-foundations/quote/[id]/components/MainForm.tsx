@@ -1,9 +1,9 @@
 'use client';
 
-import { Loader2, Save, Image as ImageIcon, User, Quote } from 'lucide-react';
+import { Loader2, Save, User, Quote, Camera } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import CButton, { CButtonOutline } from '@/components/atoms/button';
-import CInput from '@/components/atoms/input';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 import I18nInput from '@/components/molecules/i18n-input';
 import useQuoteFormContext from '../hooks';
 
@@ -28,49 +28,69 @@ const SectionHeader = ({
 );
 
 export default function MainForm() {
-  const { control, errors, handleSubmit, onSubmit, isSubmitting, router, isCreate } =
-    useQuoteFormContext();
+  const {
+    control,
+    errors,
+    handleSubmit,
+    onSubmit,
+    isSubmitting,
+    router,
+    isCreate,
+    watch,
+    setValue,
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+  } = useQuoteFormContext();
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="relative bg-ignite-800 border border-ignite-700 p-8">
         <SectionHeader
+          icon={<Camera size={18} />}
+          title="Founder Photo"
+          subtitle="Photo of the founder shown above the quote"
+        />
+        <Controller
+          name="photo_url"
+          control={control}
+          render={() => (
+            <CInputImagePreview
+              label="Founder Photo"
+              description="Click or drag to upload founder photo"
+              value={watch('preview_url') || watch('photo_url') || ''}
+              loading={isLoadingUploadPhoto}
+              error={!!errors.photo_url}
+              helperText={errors.photo_url?.message}
+              onChangeFile={(file) => mutateUploadPhoto({ file })}
+              onClear={() => {
+                setValue('photo_url', '', { shouldDirty: true, shouldValidate: true });
+                setValue('preview_url', '', { shouldDirty: true });
+              }}
+            />
+          )}
+        />
+      </div>
+
+      <div className="relative bg-ignite-800 border border-ignite-700 p-8">
+        <SectionHeader
           icon={<User size={18} />}
           title="Founder"
-          subtitle="Founder photo and name shown above the quote"
+          subtitle="Founder name shown above the quote"
         />
-        <div className="space-y-6">
-          <Controller
-            name="photo_url"
-            control={control}
-            render={({ field }) => (
-              <CInput
-                {...field}
-                value={field.value ?? ''}
-                inputClassName="bg-ignite-900/30"
-                label="Photo URL"
-                placeholder="https://cdn.talentcore.id/founder.jpg"
-                icon={<ImageIcon size={14} />}
-                error={!!errors.photo_url}
-                helperText={errors.photo_url?.message}
-              />
-            )}
-          />
-          <Controller
-            name="founder_name"
-            control={control}
-            render={({ field }) => (
-              <I18nInput
-                label="Founder Name"
-                required
-                value={field.value}
-                onChange={field.onChange}
-                error={!!errors.founder_name}
-                helperText={errors.founder_name?.message as string | undefined}
-              />
-            )}
-          />
-        </div>
+        <Controller
+          name="founder_name"
+          control={control}
+          render={({ field }) => (
+            <I18nInput
+              label="Founder Name"
+              required
+              value={field.value}
+              onChange={field.onChange}
+              error={!!errors.founder_name}
+              helperText={errors.founder_name?.message as string | undefined}
+            />
+          )}
+        />
       </div>
 
       <div className="relative bg-ignite-800 border border-ignite-700 p-8">

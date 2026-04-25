@@ -1,8 +1,7 @@
 import { HelpCircle, MessageSquare } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import SectionHeader from './SectionHeader';
-import CInput from '@/components/atoms/input';
-import { TextArea } from '@/components/atoms/input-text-area';
+import I18nInput from '@/components/molecules/i18n-input';
 import { useFaqDetailContext } from '../../hooks';
 
 export default function FaqContent() {
@@ -25,15 +24,13 @@ export default function FaqContent() {
           name="question"
           control={controlFaqForm}
           render={({ field }) => (
-            <CInput
-              {...field}
-              value={field.value ?? ''}
-              inputClassName="bg-ignite-900/30"
-              label="Question *"
-              placeholder="Contoh: Bagaimana cara mendaftar menjadi talent?"
+            <I18nInput
+              label="Question"
+              required
+              value={field.value}
+              onChange={field.onChange}
               error={!!errorsFaqForm.question}
-              helperText={errorsFaqForm.question?.message}
-              icon={<HelpCircle size={14} />}
+              helperText={errorsFaqForm.question?.message as string | undefined}
               disabled={isView}
             />
           )}
@@ -43,17 +40,15 @@ export default function FaqContent() {
           name="answer"
           control={controlFaqForm}
           render={({ field }) => (
-            <TextArea
-              {...field}
-              value={field.value ?? ''}
-              inputClassName="bg-ignite-900/30"
-              label="Jawaban *"
-              placeholder="Tuliskan jawaban yang jelas dan informatif..."
-              rows={6}
-              maxLength={2000}
+            <I18nInput
+              label="Answer"
+              required
+              multiline
+              rows={5}
+              value={field.value}
+              onChange={field.onChange}
               error={!!errorsFaqForm.answer}
-              helperText={errorsFaqForm.answer?.message}
-              icon={<MessageSquare size={14} />}
+              helperText={errorsFaqForm.answer?.message as string | undefined}
               disabled={isView}
             />
           )}

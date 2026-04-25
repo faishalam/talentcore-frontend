@@ -6,8 +6,6 @@ import { IconButton } from '@mui/material';
 import DataTable, { TColumn } from '@/components/molecules/datatable';
 import TablePagination from '@/components/molecules/pagination';
 import I18nPreview from '@/components/molecules/i18n-preview';
-import CInput from '@/components/atoms/input';
-import CButton from '@/components/atoms/button';
 import useLandingFoundationsContext from '../hooks';
 import { TLandingFoundationCms } from '@/services/landing-cms/types';
 
@@ -16,27 +14,48 @@ const FoundationTab: React.FC = () => {
     router,
     dataFoundationList,
     isLoadingFoundationList,
-    foundationSearch,
-    setFoundationSearch,
     setFoundationPage,
     setFoundationLimit,
-    confirmDeleteFoundation,
   } = useLandingFoundationsContext();
 
   const columns: TColumn<TLandingFoundationCms>[] = [
-    { key: 'title', header: 'Title', render: (row) => <I18nPreview value={row.title} /> },
     {
-      key: 'highlight',
-      header: 'Highlight',
-      render: (row) => <I18nPreview value={row.title_highlight} />,
+      key: 'photo_url',
+      header: 'Photo',
+      width: '120px',
+      render: (row) =>
+        row.photo_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={row.photo_url}
+            alt="banner"
+            className="w-24 h-14 object-cover clip-corner border border-ignite-700"
+          />
+        ) : (
+          <div className="w-24 h-14 bg-ignite-900/40 border border-dashed border-ignite-700 flex items-center justify-center">
+            <span className="text-[9px] text-slate-500 uppercase tracking-widest">No photo</span>
+          </div>
+        ),
     },
-    { key: 'vision', header: 'Vision', render: (row) => <I18nPreview value={row.vision} /> },
-    { key: 'mission', header: 'Mission', render: (row) => <I18nPreview value={row.mission} /> },
     {
-      key: 'core_values',
-      header: 'Values',
-      width: '80px',
-      render: (row) => <span className="text-white font-bold">{row.core_values?.length ?? 0}</span>,
+      key: 'vision',
+      header: 'Vision',
+      width: '320px',
+      render: (row) => (
+        <div className="max-w-[300px]">
+          <I18nPreview value={row.vision} className="[&>span]:line-clamp-2" />
+        </div>
+      ),
+    },
+    {
+      key: 'mission',
+      header: 'Mission',
+      width: '320px',
+      render: (row) => (
+        <div className="max-w-[300px]">
+          <I18nPreview value={row.mission} className="[&>span]:line-clamp-2" />
+        </div>
+      ),
     },
     {
       key: 'actions',
@@ -53,14 +72,14 @@ const FoundationTab: React.FC = () => {
           >
             <Edit size={14} />
           </IconButton>
-          <IconButton
+          {/* <IconButton
             size="small"
             color="error"
             title="Delete"
             onClick={() => confirmDeleteFoundation(row)}
           >
             <Trash2 size={14} />
-          </IconButton>
+          </IconButton> */}
         </div>
       ),
     },
@@ -68,7 +87,7 @@ const FoundationTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
+      {/* <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
         <div className="w-full sm:w-1/3">
           <CInput
             inputClassName="bg-ignite-900/30"
@@ -88,7 +107,7 @@ const FoundationTab: React.FC = () => {
             Add Foundation
           </CButton>
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-ignite-800 border border-ignite-700 overflow-hidden">
         <DataTable

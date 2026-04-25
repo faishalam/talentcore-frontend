@@ -3,9 +3,12 @@ import { Globe, ShieldCheck, Target } from 'lucide-react';
 import FeatureCard from './featuresSection/FeatureCard';
 import { useReveal } from '@/utils/useReveal';
 import { useHomePublicContext } from '../hooks';
+import { useI18n } from '@/i18n/I18nProvider';
+import { pickI18n } from '@/utils/pickI18n';
 
 export default function FeaturesSection() {
   const { landingHomeData } = useHomePublicContext();
+  const { t, locale } = useI18n();
   const containerRef = useReveal([landingHomeData?.advantage]);
   return (
     <>
@@ -17,15 +20,10 @@ export default function FeaturesSection() {
               <div className="flex items-center space-x-3 mb-4 reveal-scale">
                 <div className="w-8 h-[2px] bg-ignite-primary"></div>
                 <span className="text-ignite-primary text-[10px] font-black uppercase tracking-[0.3em]">
-                  {landingHomeData?.advantage?.label}
+                  {t('home.whyChooseUs')}
                 </span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight reveal">
-                {/* {landingHomeData?.advantage?.title?.split(' ').slice(0, -1).join(' ')}
-                <br />
-                <span className="text-ignite-accent">
-                  {landingHomeData?.advantage?.title?.split(' ').at(-1)}
-                </span> */}
+              <h2 className="text-4xl md:text-5xl italic font-black text-white uppercase tracking-tight reveal">
                 {landingHomeData?.advantage?.title}
               </h2>
             </div>
@@ -34,28 +32,28 @@ export default function FeaturesSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="reveal delay-100">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <div className="reveal delay-100 flex">
               <FeatureCard
                 icon={<Target size={24} />}
-                title={`${landingHomeData?.advantage?.items?.[0]?.title}`}
-                desc={`${landingHomeData?.advantage?.items?.[0]?.description}`}
+                title={pickI18n(landingHomeData?.advantage?.items?.[0]?.title, locale) ?? ''}
+                desc={pickI18n(landingHomeData?.advantage?.items?.[0]?.description, locale) ?? ''}
                 index={1}
               />
             </div>
-            <div className="reveal delay-200">
+            <div className="reveal delay-200 flex">
               <FeatureCard
                 icon={<ShieldCheck size={24} />}
-                title={`${landingHomeData?.advantage?.items?.[1]?.title}`}
-                desc={`${landingHomeData?.advantage?.items?.[1]?.description}`}
+                title={pickI18n(landingHomeData?.advantage?.items?.[1]?.title, locale) ?? ''}
+                desc={pickI18n(landingHomeData?.advantage?.items?.[1]?.description, locale) ?? ''}
                 index={2}
               />
             </div>
-            <div className="reveal delay-300">
+            <div className="reveal delay-300 flex">
               <FeatureCard
                 icon={<Globe size={24} />}
-                title={`${landingHomeData?.advantage?.items?.[2]?.title}`}
-                desc={`${landingHomeData?.advantage?.items?.[2]?.description}`}
+                title={pickI18n(landingHomeData?.advantage?.items?.[2]?.title, locale) ?? ''}
+                desc={pickI18n(landingHomeData?.advantage?.items?.[2]?.description, locale) ?? ''}
                 index={3}
               />
             </div>

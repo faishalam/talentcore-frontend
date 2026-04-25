@@ -18,8 +18,8 @@ export const coreValueFormSchema = z.object({
 export type TCoreValueForm = z.infer<typeof coreValueFormSchema>;
 
 export const foundationFormSchema = z.object({
-  title: i18nTextSchema,
-  title_highlight: i18nTextSchema,
+  photo_url: z.string().url('Photo URL is invalid').or(z.literal('')).optional(),
+  preview_url: z.string().optional(),
   description: i18nTextSchema,
   vision: i18nTextSchema,
   mission: i18nTextSchema,
@@ -30,6 +30,7 @@ export type TFoundationForm = z.infer<typeof foundationFormSchema>;
 /* ---------- Quote Founders ---------- */
 export const quoteFounderFormSchema = z.object({
   photo_url: z.string().url('Photo URL is invalid').or(z.literal('')).optional(),
+  preview_url: z.string().optional(),
   founder_name: i18nTextSchema,
   quote: i18nTextSchema,
 });

@@ -3,10 +3,10 @@ import { NetworkAPIError, TResponseType } from '@/utils/response-type';
 import { AxiosError } from 'axios';
 import { HeroServices } from '../heroServices';
 import { toast } from 'sonner';
-import { TTalentList } from '../talents/types';
+import { TLandingTalent } from './types';
 
 type TUseLandingTalentsProps = {
-  onSuccess?: (data: TResponseType<TTalentList[]>) => void;
+  onSuccess?: (data: TResponseType<TLandingTalent[]>) => void;
   onError?: (error: unknown) => void;
   params: {
     page: number;
@@ -19,7 +19,7 @@ type TUseLandingTalentsProps = {
 const useLandingTalents = (props?: TUseLandingTalentsProps) => {
   const useLandingTalentsFn = async () => {
     try {
-      const response = await HeroServices.get<TResponseType<TTalentList[]>>(`/landing/talents`, {
+      const response = await HeroServices.get<TResponseType<TLandingTalent[]>>(`/landing/talents`, {
         params: {
           page: props?.params?.page,
           limit: props?.params?.limit,

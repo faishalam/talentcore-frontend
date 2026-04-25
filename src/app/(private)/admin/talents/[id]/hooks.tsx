@@ -1,6 +1,6 @@
 'use client';
 import useFormPersist from 'react-hook-form-persist';
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useFieldArray, useForm } from 'react-hook-form';
@@ -12,6 +12,7 @@ import useTalentUpdate from '@/services/talents/useTalentUpdate';
 import { talentFormSchema, TTalentForm } from './validator';
 import useGlobalContext from '@/app/(private)/hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
+import useTalentUpload from '@/services/talents/useTalentUpload';
 
 const useTalentDetail = () => {
   const router = useRouter();
@@ -20,6 +21,7 @@ const useTalentDetail = () => {
   const { id } = useParams() as { id: string };
   const { talentFormMode: mode } = useGlobalContext();
   const isUpdate = mode === 'update';
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
 
   const {
     handleSubmit: handleSubmitTalentForm,
@@ -73,6 +75,24 @@ const useTalentDetail = () => {
     },
     onError: (error) => {
       toast.error(error?.message);
+    },
+  });
+
+  const { mutate: mutateUploadPhoto, isPending: isLoadingUploadPhoto } = useTalentUpload({
+    onSuccess: (data) => {
+      setValuleTalentForm('preview_url', data.preview_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setValuleTalentForm('photo_url', data.presign_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setPhotoPreviewUrl(data.preview_url);
+      toast.success('Photo uploaded successfully');
+    },
+    onError: () => {
+      toast.error('Failed to upload photo');
     },
   });
 
@@ -135,6 +155,10 @@ const useTalentDetail = () => {
     appendAchievement,
     removeAchievement,
     onAddAchievementRow,
+    // Upload photo
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+    photoPreviewUrl,
   };
 };
 

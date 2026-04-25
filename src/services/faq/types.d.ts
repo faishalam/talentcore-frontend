@@ -1,3 +1,5 @@
+import { TI18nText } from '@/utils/pickI18n';
+
 export type TFaqStatistics = {
   total_faqs: number;
   total_is_show: number;
@@ -5,14 +7,14 @@ export type TFaqStatistics = {
 
 export type TFaqList = {
   id: string;
-  question: string;
-  answer: string;
+  question: TI18nText;
+  answer: TI18nText;
   is_show: boolean;
 };
 
 export type TFaqDetail = {
   id: string;
-  question: string;
-  answer: string;
+  question: TI18nText;
+  answer: TI18nText;
   is_show: boolean;
 };

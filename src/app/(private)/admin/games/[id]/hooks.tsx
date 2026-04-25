@@ -1,6 +1,6 @@
 'use client';
 import useFormPersist from 'react-hook-form-persist';
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useFieldArray, useForm } from 'react-hook-form';
@@ -12,6 +12,7 @@ import useUpdateGame from '@/services/games/useGameUpdate';
 import { gameFormSchema, TGameForm } from './validator';
 import useGlobalContext from '@/app/(private)/hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
+import useUploadPhoto from '@/services/games/useGameUpload';
 
 const useGameDetail = () => {
   const router = useRouter();
@@ -21,6 +22,7 @@ const useGameDetail = () => {
   const isUpdate = mode === 'update';
   const isView = mode === 'view';
   const modalWarningInfo = useModalWarningInfo();
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
 
   const {
     handleSubmit: handleSubmitGameForm,
@@ -75,6 +77,24 @@ const useGameDetail = () => {
     },
   });
 
+  const { mutate: mutateUploadPhoto, isPending: isLoadingUploadPhoto } = useUploadPhoto({
+    onSuccess: (data) => {
+      setValueGameForm('preview_url', data.preview_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setValueGameForm('photo_url', data.presign_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setPhotoPreviewUrl(data.preview_url);
+      toast.success('Photo uploaded successfully');
+    },
+    onError: () => {
+      toast.error('Failed to upload photo');
+    },
+  });
+
   const {
     fields: gameRoleFields,
     append: appendGameRole,
@@ -89,6 +109,7 @@ const useGameDetail = () => {
   };
 
   const onSubmitGameForm = (data: TGameForm) => {
+    console.log(data, '<< data submit game form');
     modalWarningInfo.open({
       title: mode === 'create' ? 'Create Game' : 'Update Game',
       message:
@@ -108,6 +129,10 @@ const useGameDetail = () => {
   useEffect(() => {
     if (dataGameById && (mode === 'view' || mode === 'update')) {
       resetGameForm(dataGameById as unknown as TGameForm);
+      setValueGameForm('preview_url', dataGameById.photo_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
       if (typeof window !== 'undefined') {
         localStorage.removeItem(PERSIST_KEY);
       }
@@ -118,6 +143,9 @@ const useGameDetail = () => {
   return {
     id,
     isUpdate,
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+    photoPreviewUrl,
     isView,
     dataGameById,
     isLoadingGameById,

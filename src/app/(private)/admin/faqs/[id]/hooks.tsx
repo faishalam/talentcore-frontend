@@ -1,5 +1,4 @@
 'use client';
-import useFormPersist from 'react-hook-form-persist';
 import { createContext, useContext, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
@@ -12,6 +11,8 @@ import useFaqUpdate from '@/services/faq/useFaqUpdate';
 import { faqFormSchema, TFaqForm } from './validator';
 import useGlobalContext from '@/app/(private)/hooks';
 import { useModalWarningInfo } from '@/components/atoms/modal-warning';
+
+const empty = { id: '', en: '', zh: '' };
 
 const useFaqDetail = () => {
   const router = useRouter();
@@ -32,18 +33,10 @@ const useFaqDetail = () => {
   } = useForm<TFaqForm>({
     resolver: zodResolver(faqFormSchema),
     defaultValues: {
-      question: '',
-      answer: '',
+      question: empty,
+      answer: empty,
       is_show: true,
     },
-  });
-
-  const PERSIST_KEY = 'create-faq-form';
-
-  useFormPersist(PERSIST_KEY, {
-    watch: watchFaqForm,
-    setValue: setValueFaqForm,
-    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
   });
 
   const { data: dataFaqById, isPending: isLoadingFaqById } = useFaqById(
@@ -55,7 +48,6 @@ const useFaqDetail = () => {
       queryClient.invalidateQueries({ queryKey: ['useFaqList'] });
       queryClient.invalidateQueries({ queryKey: ['useFaqStatistics'] });
       toast.success('FAQ created successfully');
-      if (typeof window !== 'undefined') localStorage.removeItem(PERSIST_KEY);
       router.push('/admin/faqs');
     },
     onError: (error) => {
@@ -95,10 +87,11 @@ const useFaqDetail = () => {
 
   useEffect(() => {
     if (dataFaqById && (mode === 'view' || mode === 'update')) {
-      resetFaqForm(dataFaqById as unknown as TFaqForm);
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem(PERSIST_KEY);
-      }
+      resetFaqForm({
+        question: (dataFaqById.question as TFaqForm['question']) ?? empty,
+        answer: (dataFaqById.answer as TFaqForm['answer']) ?? empty,
+        is_show: dataFaqById.is_show ?? true,
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataFaqById, mode]);

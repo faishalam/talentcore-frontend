@@ -134,7 +134,18 @@
     "details": "详情",
     "statusLive": "直播中",
     "statusUpcoming": "即将开始",
-    "statusPast": "已结束"
+    "statusPast": "已结束",
+    "allMatches": "全部赛事",
+    "allMatchesLabel": "全部赛事",
+    "allMatchesDesc": "查看 TalentCore 战队的所有赛程与比赛记录。",
+    "filterAll": "全部",
+    "filterLive": "直播中",
+    "filterUpcoming": "即将开始",
+    "filterPast": "已结束",
+    "noMatchFound": "未找到比赛。",
+    "viewAllMatches": "查看全部赛事",
+    "allMatchesPrefix": "全部",
+    "allMatchesHighlight": "赛事"
   },
   "home": {
     "seasonActive": "2026 赛季进行中",
@@ -170,10 +181,13 @@
     "ctaDesc": "加入精英行列。与 TalentCore 基金会一起开始你的职业电竞之旅。",
     "ctaApplyNow": "立即申请",
     "ctaLearnMore": "了解更多",
-    "trustedByGlobal": "全球品牌信赖"
+    "trustedByGlobal": "全球品牌信赖",
+    "whyChooseUs": "为何选择我们？"
   },
   "foundation": {
     "aboutLabel": "关于基金会",
+    "aboutTitle": "关于",
+    "aboutTitleHighlight": "我们",
     "founded": "成立年份",
     "headquarters": "总部",
     "studentsTrained": "已培训学员",
@@ -251,7 +265,10 @@
     "kdaRatio": "KDA 比率",
     "winRate": "胜率",
     "totalGames": "总场次",
-    "majorAchievements": "主要成就"
+    "majorAchievements": "主要成就",
+    "bio": "简介",
+    "team": "队伍",
+    "teams": "队伍"
   },
   "games": {
     "gameDivisions": "游戏分部",
@@ -264,7 +281,11 @@
     "avgWr": "平均胜率",
     "divisionPrefix": "分部",
     "rolesWeTrain": "我们培训的角色",
-    "curriculumFocus": "课程重点"
+    "curriculumFocus": "课程重点",
+    "gameDivisionBadge": "游戏部门",
+    "activeTeams": "活跃队伍",
+    "noTeamsRegistered": "暂无注册队伍。",
+    "teamsLabel": "队伍"
   },
   "offices": {
     "ourLocations": "我们的位置",

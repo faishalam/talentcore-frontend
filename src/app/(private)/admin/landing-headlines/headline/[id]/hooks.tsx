@@ -11,6 +11,7 @@ import { useModalWarningInfo } from '@/components/atoms/modal-warning';
 import useHeadlineById from '@/services/landing-cms/useHeadlineById';
 import useHeadlineCreate from '@/services/landing-cms/useHeadlineCreate';
 import useHeadlineUpdate from '@/services/landing-cms/useHeadlineUpdate';
+import useFoundationUpload from '@/services/landing-cms/useFoundationUpload';
 import { headlineFormSchema, THeadlineForm } from '../../validator';
 
 const empty = { id: '', en: '', zh: '' };
@@ -27,14 +28,16 @@ const useHeadlineForm = () => {
     control,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<THeadlineForm>({
     resolver: zodResolver(headlineFormSchema),
     defaultValues: {
       photo_url: '',
+      preview_url: '',
       photo_description: empty,
       title: empty,
-      title_highlight: empty,
       description: empty,
     },
   });
@@ -47,9 +50,9 @@ const useHeadlineForm = () => {
     if (!isCreate && dataHeadline) {
       reset({
         photo_url: dataHeadline.photo_url ?? '',
+        preview_url: dataHeadline.photo_url ?? '',
         photo_description: dataHeadline.photo_description ?? empty,
         title: dataHeadline.title ?? empty,
-        title_highlight: dataHeadline.title_highlight ?? empty,
         description: dataHeadline.description ?? empty,
       });
     }
@@ -74,6 +77,17 @@ const useHeadlineForm = () => {
     onError: (e) => toast.error(e?.message),
   });
 
+  const { mutate: mutateUploadPhoto, isPending: isLoadingUploadPhoto } = useFoundationUpload({
+    onSuccess: (data) => {
+      setValue('preview_url', data.preview_url, { shouldDirty: true, shouldValidate: true });
+      setValue('photo_url', data.presign_url, { shouldDirty: true, shouldValidate: true });
+      toast.success('Photo uploaded successfully');
+    },
+    onError: () => {
+      toast.error('Failed to upload photo');
+    },
+  });
+
   const onSubmit = (payload: THeadlineForm) => {
     modalWarningInfo.open({
       title: isCreate ? 'Create Headline' : 'Update Headline',
@@ -81,8 +95,10 @@ const useHeadlineForm = () => {
         ? 'Are you sure you want to create this headline?'
         : 'Are you sure you want to update this headline?',
       onConfirm: () => {
-        if (isCreate) mutateCreate(payload);
-        else mutateUpdate({ id, payload });
+        const { preview_url: _previewUrl, ...rest } = payload;
+        void _previewUrl;
+        if (isCreate) mutateCreate(rest);
+        else mutateUpdate({ id, payload: rest });
       },
     });
   };
@@ -95,9 +111,13 @@ const useHeadlineForm = () => {
     control,
     handleSubmit,
     errors,
+    setValue,
+    watch,
     onSubmit,
     isLoadingHeadline,
     isSubmitting: isLoadingCreate || isLoadingUpdate,
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
   };
 };
 

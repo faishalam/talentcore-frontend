@@ -1,7 +1,7 @@
 'use client';
 import { useDebounce } from '@/utils/useDebounce';
 import { createContext, useContext, useState } from 'react';
-import { TTalentList } from '@/services/talents/types';
+import { TLandingTalent } from '@/services/landing/types';
 import useLandingGame from '@/services/landing/useLandingGames';
 import useLandingTalents from '@/services/landing/useLandingTalents';
 
@@ -10,7 +10,7 @@ const LIMIT = 4;
 const useRoasterPublic = () => {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>('');
-  const [selectedPlayer, setSelectedPlayer] = useState<TTalentList | null>(null);
+  const [selectedPlayer, setSelectedPlayer] = useState<TLandingTalent | null>(null);
   const debouncedSearch = useDebounce(search, 500);
 
   const [filter, setFilter] = useState<{ game: string | null }>({

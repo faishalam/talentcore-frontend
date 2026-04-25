@@ -75,14 +75,14 @@ const QuoteFounderTab: React.FC = () => {
           >
             <Edit size={14} />
           </IconButton>
-          <IconButton
+          {/* <IconButton
             size="small"
             color="error"
             title="Delete"
             onClick={() => confirmDeleteQuote(row)}
           >
             <Trash2 size={14} />
-          </IconButton>
+          </IconButton> */}
         </div>
       ),
     },
@@ -90,7 +90,7 @@ const QuoteFounderTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
+      {/* <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
         <div className="w-full sm:w-1/3">
           <CInput
             inputClassName="bg-ignite-900/30"
@@ -110,7 +110,7 @@ const QuoteFounderTab: React.FC = () => {
             Add Quote
           </CButton>
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-ignite-800 border border-ignite-700 overflow-hidden">
         <DataTable

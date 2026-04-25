@@ -1,11 +1,26 @@
 'use client';
 import useLandingMatches from '@/services/landing/useLandingMatches';
+import useLandingMatchList from '@/services/landing/useLandingMatchList';
 import useMatchSocket from '@/services/matches/useMatchSocket';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
+
+type TStatusFilter = 'all' | 'live' | 'upcoming' | 'past';
 
 const useMatchesPublic = () => {
   useMatchSocket();
   const { data: matchesData, isPending: isLoadingMatches } = useLandingMatches();
+
+  const [listPage, setListPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState<TStatusFilter>('all');
+
+  const { data: matchListData, isPending: isLoadingMatchList } = useLandingMatchList({
+    params: {
+      page: listPage,
+      limit: 10,
+      ...(statusFilter !== 'all' && { status: statusFilter }),
+    },
+    enabled: true,
+  });
 
   return {
     matchesData,
@@ -13,6 +28,12 @@ const useMatchesPublic = () => {
     liveMatches: matchesData?.live ?? [],
     upcomingMatches: matchesData?.upcoming ?? [],
     pastMatches: matchesData?.past ?? [],
+    matchListData,
+    isLoadingMatchList,
+    listPage,
+    setListPage,
+    statusFilter,
+    setStatusFilter,
   };
 };
 

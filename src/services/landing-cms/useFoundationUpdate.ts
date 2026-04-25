@@ -16,7 +16,7 @@ const useFoundationUpdate = (props?: TUseFoundationUpdate) => {
     payload,
   }: {
     id: string;
-    payload: Partial<Omit<TFoundationForm, 'core_values'>>;
+    payload: Partial<TFoundationForm>;
   }) => {
     try {
       const response = await HeroServices.patch<TResponseType<TLandingFoundationCms>>(

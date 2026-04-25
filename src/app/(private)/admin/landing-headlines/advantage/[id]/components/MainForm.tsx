@@ -1,6 +1,6 @@
 'use client';
 
-import { Loader2, Save, Tag, MessageSquare, ListChecks } from 'lucide-react';
+import { Loader2, Save, Type, ListChecks } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import CButton, { CButtonOutline } from '@/components/atoms/button';
 import I18nInput from '@/components/molecules/i18n-input';
@@ -27,83 +27,75 @@ const SectionHeader = ({
 );
 
 export default function MainForm() {
-  const { control, errors, handleSubmit, onSubmit, isSubmitting, router, isCreate } =
+  const { control, errors, handleSubmit, onSubmit, isSubmitting, router, isCreate, itemFields } =
     useAdvantageFormContext();
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="relative bg-ignite-800 border border-ignite-700 p-8">
-        <SectionHeader
-          icon={<Tag size={18} />}
-          title="Label & Title"
-          subtitle="Small label badge above and the main section title"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Controller
-            name="label"
-            control={control}
-            render={({ field }) => (
-              <I18nInput
-                label="Label"
-                required
-                value={field.value}
-                onChange={field.onChange}
-                error={!!errors.label}
-                helperText={errors.label?.message as string | undefined}
-              />
-            )}
-          />
-          <Controller
-            name="title"
-            control={control}
-            render={({ field }) => (
-              <I18nInput
-                label="Title"
-                required
-                value={field.value}
-                onChange={field.onChange}
-                error={!!errors.title}
-                helperText={errors.title?.message as string | undefined}
-              />
-            )}
-          />
-        </div>
-      </div>
-
-      <div className="relative bg-ignite-800 border border-ignite-700 p-8">
-        <SectionHeader
-          icon={<MessageSquare size={18} />}
-          title="Description"
-          subtitle="Short paragraph supporting the section title"
-        />
+        <SectionHeader icon={<Type size={18} />} title="Title" subtitle="Main section title" />
         <Controller
-          name="description"
+          name="title"
           control={control}
           render={({ field }) => (
             <I18nInput
-              label="Description"
+              label="Title"
               required
-              multiline
-              rows={4}
               value={field.value}
               onChange={field.onChange}
-              error={!!errors.description}
-              helperText={errors.description?.message as string | undefined}
+              error={!!errors.title}
+              helperText={errors.title?.message as string | undefined}
             />
           )}
         />
       </div>
 
-      {isCreate && (
-        <div className="bg-ignite-secondary/5 border border-ignite-secondary/20 p-4 flex items-start gap-3">
-          <ListChecks size={16} className="text-ignite-secondary mt-0.5 flex-shrink-0" />
-          <p className="text-xs text-slate-300 leading-relaxed">
-            <span className="text-ignite-secondary font-black uppercase tracking-widest">Tip:</span>{' '}
-            After saving, you can add feature items (icon + title + description) to this section on
-            the same edit page.
-          </p>
+      <div className="relative bg-ignite-800 border border-ignite-700 p-8">
+        <SectionHeader
+          icon={<ListChecks size={18} />}
+          title="Items"
+          subtitle="Exactly 3 feature items — all are required"
+        />
+        <div className="space-y-6">
+          {itemFields.map((field, index) => (
+            <div key={field.id} className="bg-ignite-900/40 border border-ignite-700 p-5 space-y-4">
+              <p className="text-[10px] font-black uppercase tracking-widest text-ignite-secondary">
+                Item {index + 1}
+              </p>
+              <Controller
+                name={`items.${index}.title`}
+                control={control}
+                render={({ field: f }) => (
+                  <I18nInput
+                    label="Title"
+                    required
+                    value={f.value}
+                    onChange={f.onChange}
+                    error={!!errors.items?.[index]?.title}
+                    helperText={errors.items?.[index]?.title?.message as string | undefined}
+                  />
+                )}
+              />
+              <Controller
+                name={`items.${index}.description`}
+                control={control}
+                render={({ field: f }) => (
+                  <I18nInput
+                    label="Description"
+                    required
+                    multiline
+                    rows={3}
+                    value={f.value}
+                    onChange={f.onChange}
+                    error={!!errors.items?.[index]?.description}
+                    helperText={errors.items?.[index]?.description?.message as string | undefined}
+                  />
+                )}
+              />
+            </div>
+          ))}
         </div>
-      )}
+      </div>
 
       <div className="flex items-center justify-end gap-4 bg-ignite-800 border border-ignite-700 p-6">
         <CButtonOutline onClick={() => router.push('/admin/landing-headlines')}>

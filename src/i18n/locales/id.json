@@ -134,7 +134,18 @@
     "details": "Detail",
     "statusLive": "live",
     "statusUpcoming": "akan datang",
-    "statusPast": "selesai"
+    "statusPast": "selesai",
+    "allMatches": "SEMUA PERTANDINGAN",
+    "allMatchesLabel": "Semua Pertandingan",
+    "allMatchesDesc": "Lihat seluruh riwayat dan jadwal pertandingan tim TalentCore.",
+    "filterAll": "Semua",
+    "filterLive": "Live",
+    "filterUpcoming": "Upcoming",
+    "filterPast": "Past",
+    "noMatchFound": "Tidak ada pertandingan ditemukan.",
+    "viewAllMatches": "Lihat Semua Pertandingan",
+    "allMatchesPrefix": "SEMUA",
+    "allMatchesHighlight": "PERTANDINGAN"
   },
   "home": {
     "seasonActive": "Season 2026 Aktif",
@@ -170,10 +181,13 @@
     "ctaDesc": "Bergabung dengan yang elit. Mulai perjalanan e-sport profesional bersama TalentCore Foundation.",
     "ctaApplyNow": "Daftar Sekarang",
     "ctaLearnMore": "Pelajari Lebih Lanjut",
-    "trustedByGlobal": "Dipercaya Oleh Pemimpin Global"
+    "trustedByGlobal": "Dipercaya Oleh Pemimpin Global",
+    "whyChooseUs": "Mengapa Pilih Kami?"
   },
   "foundation": {
     "aboutLabel": "Tentang Foundation",
+    "aboutTitle": "Tentang",
+    "aboutTitleHighlight": "Kami",
     "founded": "Berdiri",
     "headquarters": "Markas Pusat",
     "studentsTrained": "Siswa Terlatih",
@@ -251,7 +265,10 @@
     "kdaRatio": "Rasio KDA",
     "winRate": "Win Rate",
     "totalGames": "Total Game",
-    "majorAchievements": "Pencapaian Utama"
+    "majorAchievements": "Pencapaian Utama",
+    "bio": "Bio",
+    "team": "Tim",
+    "teams": "Tim"
   },
   "games": {
     "gameDivisions": "Divisi Game",
@@ -264,7 +281,11 @@
     "avgWr": "Rata-rata WR",
     "divisionPrefix": "Divisi",
     "rolesWeTrain": "Role yang Kami Latih",
-    "curriculumFocus": "Fokus Kurikulum"
+    "curriculumFocus": "Fokus Kurikulum",
+    "gameDivisionBadge": "DIVISI GAME",
+    "activeTeams": "TIM AKTIF",
+    "noTeamsRegistered": "Belum ada tim yang terdaftar untuk divisi ini.",
+    "teamsLabel": "Tim"
   },
   "offices": {
     "ourLocations": "Lokasi Kami",

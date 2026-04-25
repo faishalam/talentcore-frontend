@@ -36,7 +36,9 @@ export default function LandingHeadlinesPage() {
             Landing CMS
           </span>
         </div>
-        <h1 className="text-xl font-black text-white tracking-tighter">Headlines & Advantages</h1>
+        <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tighter">
+          Headlines & Advantages
+        </h1>
         <p className="text-slate-300 text-sm leading-relaxed mt-1 max-w-2xl">
           Manage hero headlines and the advantages section displayed on the landing page. All
           translatable fields support Indonesian, English, and Chinese.

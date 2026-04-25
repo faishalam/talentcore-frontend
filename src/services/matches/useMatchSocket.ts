@@ -15,8 +15,6 @@ const useMatchSocket = () => {
     });
 
     socket.on('matchesUpdated', () => {
-      queryClient.invalidateQueries({ queryKey: ['useMatchList'] });
-      queryClient.invalidateQueries({ queryKey: ['useMatchStatistics'] });
       queryClient.invalidateQueries({ queryKey: ['useLandingMatches'] });
     });
 

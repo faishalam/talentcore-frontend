@@ -134,7 +134,18 @@
     "details": "Details",
     "statusLive": "live",
     "statusUpcoming": "upcoming",
-    "statusPast": "past"
+    "statusPast": "past",
+    "allMatches": "ALL MATCHES",
+    "allMatchesLabel": "All Matches",
+    "allMatchesDesc": "View all match history and schedule of TalentCore teams.",
+    "filterAll": "All",
+    "filterLive": "Live",
+    "filterUpcoming": "Upcoming",
+    "filterPast": "Past",
+    "noMatchFound": "No matches found.",
+    "viewAllMatches": "View All Matches",
+    "allMatchesPrefix": "ALL",
+    "allMatchesHighlight": "MATCHES"
   },
   "home": {
     "seasonActive": "Season 2026 Active",
@@ -170,10 +181,13 @@
     "ctaDesc": "Join the elite. Begin your professional esports journey with TalentCore Foundation.",
     "ctaApplyNow": "Apply Now",
     "ctaLearnMore": "Learn More",
-    "trustedByGlobal": "Trusted by Global Leaders"
+    "trustedByGlobal": "Trusted by Global Leaders",
+    "whyChooseUs": "Why Choose Us?"
   },
   "foundation": {
     "aboutLabel": "About the Foundation",
+    "aboutTitle": "About",
+    "aboutTitleHighlight": "Us",
     "founded": "Founded",
     "headquarters": "Headquarters",
     "studentsTrained": "Students Trained",
@@ -251,7 +265,10 @@
     "kdaRatio": "KDA Ratio",
     "winRate": "Win Rate",
     "totalGames": "Total Games",
-    "majorAchievements": "Major Achievements"
+    "majorAchievements": "Major Achievements",
+    "bio": "Bio",
+    "team": "Team",
+    "teams": "Teams"
   },
   "games": {
     "gameDivisions": "Game Divisions",
@@ -264,7 +281,11 @@
     "avgWr": "Avg WR",
     "divisionPrefix": "Division",
     "rolesWeTrain": "Roles We Train",
-    "curriculumFocus": "Curriculum Focus"
+    "curriculumFocus": "Curriculum Focus",
+    "gameDivisionBadge": "GAME DIVISION",
+    "activeTeams": "ACTIVE TEAMS",
+    "noTeamsRegistered": "No teams registered for this division.",
+    "teamsLabel": "Teams"
   },
   "offices": {
     "ourLocations": "Our Locations",

@@ -39,7 +39,9 @@ function MatchCard({ match }: { match: TLandingMatch }) {
   return (
     <div
       className={`relative bg-ignite-800 border overflow-hidden transition-all group hover-lift ${
-        isLive ? 'border-ignite-secondary/40 glow-pulse' : 'border-ignite-700 hover:border-ignite-primary/30'
+        isLive
+          ? 'border-ignite-secondary/40 glow-pulse'
+          : 'border-ignite-700 hover:border-ignite-primary/30'
       }`}
     >
       {/* Corner accents */}
@@ -58,7 +60,11 @@ function MatchCard({ match }: { match: TLandingMatch }) {
         </div>
         <div
           className={`flex items-center gap-2 text-[10px] font-black uppercase tracking-widest flex-shrink-0 ${
-            isLive ? 'text-ignite-secondary' : isUpcoming ? 'text-ignite-accent' : 'text-ignite-gray-600'
+            isLive
+              ? 'text-ignite-secondary'
+              : isUpcoming
+                ? 'text-ignite-accent'
+                : 'text-ignite-gray-600'
           }`}
         >
           {isLive && (
@@ -123,7 +129,9 @@ function MatchCard({ match }: { match: TLandingMatch }) {
           ) : (
             <div className="text-center">
               <Swords size={24} className="text-ignite-600 mx-auto mb-2" />
-              <div className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">{t('matches.vs')}</div>
+              <div className="text-[8px] text-ignite-gray-600 font-black uppercase tracking-widest">
+                {t('matches.vs')}
+              </div>
             </div>
           )}
           {isPast && hasScore && (
@@ -164,12 +172,6 @@ function MatchCard({ match }: { match: TLandingMatch }) {
             <span className="text-[10px] font-medium">{formatMatchTime(match.match_date)}</span>
           </div>
         </div>
-        <Link
-          href={`/matches/${match.id}`}
-          className="flex items-center text-ignite-primary text-[10px] font-black uppercase tracking-widest hover:text-ignite-accent transition-colors"
-        >
-          {t('matches.details')} <ChevronRight size={12} className="ml-1" />
-        </Link>
       </div>
     </div>
   );
@@ -193,12 +195,23 @@ export default function MatchesClient() {
               {t('matches.battleSchedule')}
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3 reveal">
-            {t('matches.matchCenterPrefix')} <span className="text-ignite-primary">{t('matches.matchCenterHighlight')}</span>
+          <h1 className="text-5xl md:text-7xl italic font-black text-white uppercase tracking-tighter mb-3 reveal">
+            {t('matches.matchCenterPrefix')}{' '}
+            <span className="text-ignite-accent">{t('matches.matchCenterHighlight')}</span>
           </h1>
           <p className="text-ignite-gray-600 max-w-xl reveal delay-100">
             {t('matches.matchCenterDesc')}
           </p>
+          <div className="mt-6 reveal delay-200 w-full justify-end items-center flex">
+            <Link
+              href="/matches/list"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-ignite-800 border border-ignite-700 hover:border-ignite-primary/40 text-white clip-corner font-bold text-xs uppercase tracking-widest transition-all"
+            >
+              <Swords size={13} className="text-ignite-primary" />
+              {t('matches.viewAllMatches')}
+              <ChevronRight size={13} className="text-ignite-primary" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -211,10 +224,14 @@ export default function MatchesClient() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ignite-secondary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-ignite-secondary"></span>
               </span>
-              <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">{t('matches.liveNow')}</h2>
+              <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">
+                {t('matches.liveNow')}
+              </h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-secondary/30 to-transparent"></div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 ${liveMatches.length > 1 ? 'lg:grid-cols-2' : ''} gap-6`}
+            >
               {liveMatches.map((match, idx) => (
                 <div key={match.id} className={`reveal ${idx === 0 ? '' : 'delay-100'}`}>
                   <MatchCard match={match} />
@@ -234,7 +251,9 @@ export default function MatchesClient() {
               </h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-accent/20 to-transparent"></div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 ${upcomingMatches.length > 1 ? 'lg:grid-cols-2' : ''} gap-6`}
+            >
               {upcomingMatches.map((match, idx) => (
                 <div key={match.id} className={`reveal ${idx === 0 ? 'delay-100' : 'delay-200'}`}>
                   <MatchCard match={match} />
@@ -254,7 +273,9 @@ export default function MatchesClient() {
               </h2>
               <div className="flex-grow h-[1px] bg-gradient-to-r from-ignite-accent/20 to-transparent"></div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 ${pastMatches.length > 1 ? 'lg:grid-cols-2' : ''} gap-6`}
+            >
               {pastMatches.map((match, idx) => (
                 <div key={match.id} className={`reveal ${idx === 0 ? 'delay-100' : 'delay-200'}`}>
                   <MatchCard match={match} />

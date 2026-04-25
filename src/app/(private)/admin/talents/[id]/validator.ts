@@ -11,6 +11,7 @@ export const talentFormSchema = z.object({
     .int('Total match must be an integer')
     .min(0, 'Total match must be at least 0'),
   photo_url: z.string({ message: 'Photo URL is required' }).url('Invalid photo URL'),
+  preview_url: z.string().optional(),
   bio: z.string({ message: 'Bio is required' }),
   achievements: z
     .array(

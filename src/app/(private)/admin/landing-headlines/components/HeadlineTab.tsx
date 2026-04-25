@@ -21,7 +21,6 @@ const HeadlineTab: React.FC = () => {
     setHeadlineSearch,
     setHeadlinePage,
     setHeadlineLimit,
-    confirmDeleteHeadline,
   } = useLandingHeadlinesContext();
 
   const columns: TColumn<TLandingHeadlineCms>[] = [
@@ -40,12 +39,7 @@ const HeadlineTab: React.FC = () => {
           </div>
         ),
     },
-    { key: 'title', header: 'Title', render: (row) => <I18nPreview value={row.title} /> },
-    {
-      key: 'highlight',
-      header: 'Highlight',
-      render: (row) => <I18nPreview value={row.title_highlight} />,
-    },
+    { key: 'title', header: 'Headline', render: (row) => <I18nPreview value={row.title} /> },
     {
       key: 'description',
       header: 'Description',
@@ -66,14 +60,6 @@ const HeadlineTab: React.FC = () => {
           >
             <Edit size={14} />
           </IconButton>
-          <IconButton
-            size="small"
-            color="error"
-            title="Delete"
-            onClick={() => confirmDeleteHeadline(row)}
-          >
-            <Trash2 size={14} />
-          </IconButton>
         </div>
       ),
     },
@@ -81,7 +67,7 @@ const HeadlineTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
+      {/* <div className="relative w-full flex flex-col sm:flex-row gap-4 bg-ignite-800 p-4 border border-ignite-700">
         <div className="w-full sm:w-1/3">
           <CInput
             inputClassName="bg-ignite-900/30"
@@ -101,7 +87,7 @@ const HeadlineTab: React.FC = () => {
             Add Headline
           </CButton>
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-ignite-800 border border-ignite-700 overflow-hidden">
         <DataTable

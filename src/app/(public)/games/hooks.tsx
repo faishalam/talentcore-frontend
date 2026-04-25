@@ -2,16 +2,16 @@
 import { createContext, useContext, useState } from 'react';
 import { useDebounce } from '@/utils/useDebounce';
 import useLandingGame from '@/services/landing/useLandingGames';
-
-const LIMIT = 2;
+import { TLandingGame } from '@/services/landing/types';
 
 const useGamesPublic = () => {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>('');
+  const [selectedGame, setSelectedGame] = useState<TLandingGame | null>(null);
   const debouncedSearch = useDebounce(search, 500);
 
   const { data: gamesDataList, isPending: isLoadingGamesDataList } = useLandingGame({
-    params: { page, limit: LIMIT, search: debouncedSearch },
+    params: { page, limit: 4, search: debouncedSearch },
   });
 
   const handleSearchChange = (value: string) => {
@@ -26,6 +26,8 @@ const useGamesPublic = () => {
     setPage,
     search,
     handleSearchChange,
+    selectedGame,
+    setSelectedGame,
   };
 };
 

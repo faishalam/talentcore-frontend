@@ -25,7 +25,7 @@ export default function MainForm() {
         <form onSubmit={handleSubmitTalentForm(onSubmitTalentForm)} className="space-y-6">
           <IdentityInfo />
 
-          <GameStatistics />
+          {/* <GameStatistics /> */}
 
           <PhotoAndBio />
 

@@ -1,12 +1,20 @@
-import { Camera, FileText } from 'lucide-react';
+import { FileText, Camera } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-import CInput from '@/components/atoms/input';
 import { TextArea } from '@/components/atoms/input-text-area';
 import useTalentDetailContext from '../../hooks';
 import { Controller } from 'react-hook-form';
+import CInputImagePreview from '@/components/atoms/input-image-preview';
 
 export default function PhotoAndBio() {
-  const { watchTalentForm, controlTalentForm, errorsTalentForm, mode } = useTalentDetailContext();
+  const {
+    watchTalentForm,
+    controlTalentForm,
+    errorsTalentForm,
+    mode,
+    mutateUploadPhoto,
+    isLoadingUploadPhoto,
+    setValuleTalentForm,
+  } = useTalentDetailContext();
   const isView = mode === 'view';
   return (
     <>
@@ -21,39 +29,31 @@ export default function PhotoAndBio() {
         />
 
         <div className="space-y-6">
-          {/* Photo URL with Preview */}
-          <div className="flex flex-col md:flex-row gap-6">
-            <div className="flex-1">
-              <Controller
-                name="photo_url"
-                control={controlTalentForm}
-                render={({ field }) => (
-                  <CInput
-                    {...field}
-                    inputClassName="bg-ignite-900/30"
-                    label="Photo URL *"
-                    placeholder="https://example.com/photo.jpg"
-                    error={!!errorsTalentForm.photo_url}
-                    helperText={errorsTalentForm.photo_url?.message}
-                    icon={<Camera size={14} />}
-                    disabled={isView}
-                  />
-                )}
-              />
-            </div>
-            {watchTalentForm('photo_url') && !errorsTalentForm.photo_url && (
-              <div className="w-28 h-28 flex-shrink-0 bg-ignite-900 border border-ignite-700 clip-corner overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={watchTalentForm('photo_url')}
-                  alt="Preview"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
+          {/* Photo Upload with Preview */}
+          <div>
+            <Controller
+              name="photo_url"
+              control={controlTalentForm}
+              render={() => (
+                <CInputImagePreview
+                  label="Foto Talent *"
+                  description="Klik atau drag foto talent"
+                  value={watchTalentForm('preview_url') || watchTalentForm('photo_url') || ''}
+                  disabled={isView}
+                  loading={isLoadingUploadPhoto}
+                  error={!!errorsTalentForm.photo_url}
+                  helperText={errorsTalentForm.photo_url?.message}
+                  onChangeFile={(file) => mutateUploadPhoto({ file })}
+                  onClear={() => {
+                    setValuleTalentForm('photo_url', '', {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    });
+                    setValuleTalentForm('preview_url', '', { shouldDirty: true });
                   }}
                 />
-              </div>
-            )}
+              )}
+            />
           </div>
 
           {/* Bio */}
